@@ -257,7 +257,7 @@
             <section id="tab-pengaturan" class="hidden">
                 <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm max-w-2xl">
                     <h2 class="font-display text-lg font-bold mb-1">Pengaturan Ujian</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Atur judul ujian, durasi timer, dan token aktif yang otomatis diterapkan di halaman siswa (<code>index.html</code>).</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Atur judul ujian, durasi timer, token aktif, dan aturan pengerjaan yang otomatis diterapkan di halaman siswa (<code>index.html</code>).</p>
                     <form onsubmit="savePengaturan(event)" class="space-y-4">
                         <div>
                             <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Judul Ujian</label>
@@ -272,6 +272,24 @@
                                 <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Token Aktif (Opsional)</label>
                                 <input type="text" id="cfg-token" placeholder="Kosong = Bebas Token" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm uppercase font-mono outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-600 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/40">
+                                <input type="checkbox" id="cfg-acak-soal" class="w-4 h-4 accent-indigo-600 rounded">
+                                <div><div class="text-xs font-bold">Acak Urutan Soal</div><div class="text-[11px] text-slate-400">Nomor soal berbeda tiap siswa</div></div>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-600 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/40">
+                                <input type="checkbox" id="cfg-acak-opsi" class="w-4 h-4 accent-indigo-600 rounded">
+                                <div><div class="text-xs font-bold">Acak Pilihan Ganda</div><div class="text-[11px] text-slate-400">Opsi A/B/C/D ikut diacak</div></div>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-600 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/40">
+                                <input type="checkbox" id="cfg-tampil-skor" checked class="w-4 h-4 accent-indigo-600 rounded">
+                                <div><div class="text-xs font-bold">Tampilkan Skor ke Siswa</div><div class="text-[11px] text-slate-400">Matikan jika nilai dirahasiakan</div></div>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-600 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/40">
+                                <input type="checkbox" id="cfg-batasi-nisn" class="w-4 h-4 accent-indigo-600 rounded">
+                                <div><div class="text-xs font-bold">Batasi 1x per NISN</div><div class="text-[11px] text-slate-400">Tolak NISN yang sudah selesai</div></div>
+                            </label>
                         </div>
                         <div id="cfg-status-msg" class="hidden text-xs font-semibold pt-1"></div>
                         <button type="submit" id="btn-save-cfg" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
@@ -501,6 +519,10 @@
                 document.getElementById('cfg-judul').value = data.judul_ujian || 'CBT Nusantara';
                 document.getElementById('cfg-durasi').value = data.durasi_menit || 60;
                 document.getElementById('cfg-token').value = data.token_aktif || '';
+                document.getElementById('cfg-acak-soal').checked = !!data.acak_soal;
+                document.getElementById('cfg-acak-opsi').checked = !!data.acak_opsi;
+                document.getElementById('cfg-tampil-skor').checked = data.tampil_skor !== false;
+                document.getElementById('cfg-batasi-nisn').checked = !!data.batasi_nisn;
             }
         }
         async function savePengaturan(e) {
@@ -510,7 +532,11 @@
                 id: 1,
                 judul_ujian: document.getElementById('cfg-judul').value.trim(),
                 durasi_menit: Number(document.getElementById('cfg-durasi').value) || 60,
-                token_aktif: document.getElementById('cfg-token').value.trim().toUpperCase()
+                token_aktif: document.getElementById('cfg-token').value.trim().toUpperCase(),
+                acak_soal: document.getElementById('cfg-acak-soal').checked,
+                acak_opsi: document.getElementById('cfg-acak-opsi').checked,
+                tampil_skor: document.getElementById('cfg-tampil-skor').checked,
+                batasi_nisn: document.getElementById('cfg-batasi-nisn').checked
             };
             const { error } = await supabaseClient.from('pengaturan').upsert([payload]);
             if (error) {
