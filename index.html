@@ -40,46 +40,19 @@
     </script>
 
     <style>
-        /* Variabel Tema Dinamis berdasarkan Jenjang */
-        /* SD: Merah-Ceria */
-        [data-theme="sd"] {
-            --brand-50: #fef2f2;
-            --brand-100: #fee2e2;
-            --brand-200: #fecaca;
-            --brand-500: #ef4444;
-            --brand-600: #dc2626;
-            --brand-700: #b91c1c;
-        }
-        /* SMP: Biru-Modern (Default) */
-        :root, [data-theme="smp"] {
-            --brand-50: #eff6ff;
-            --brand-100: #dbeafe;
-            --brand-200: #bfdbfe;
-            --brand-500: #3b82f6;
-            --brand-600: #2563eb;
-            --brand-700: #1d4ed8;
-        }
-        /* SMA: Indigo-Elegan */
-        [data-theme="sma"] {
-            --brand-50: #eef2ff;
-            --brand-100: #e0e7ff;
-            --brand-200: #c7d2fe;
-            --brand-500: #6366f1;
-            --brand-600: #4f46e5;
-            --brand-700: #4338ca;
-        }
-
-        /* Custom Scrollbar */
+        [data-theme="sd"] { --brand-50: #fef2f2; --brand-100: #fee2e2; --brand-200: #fecaca; --brand-500: #ef4444; --brand-600: #dc2626; --brand-700: #b91c1c; }
+        :root, [data-theme="smp"] { --brand-50: #eff6ff; --brand-100: #dbeafe; --brand-200: #bfdbfe; --brand-500: #3b82f6; --brand-600: #2563eb; --brand-700: #1d4ed8; }
+        [data-theme="sma"] { --brand-50: #eef2ff; --brand-100: #e0e7ff; --brand-200: #c7d2fe; --brand-500: #6366f1; --brand-600: #4f46e5; --brand-700: #4338ca; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
-
-        /* Animasi Halus */
         .fade-in { animation: fadeIn 0.25s ease-out forwards; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media print {
+            body { background: #fff !important; color: #000 !important; }
+            .no-print { display: none !important; }
+            #result-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; max-width: 100% !important; }
         }
     </style>
 </head>
@@ -88,23 +61,19 @@
     <!-- ================= 1. HALAMAN LOGIN & TOKEN PESERTA ================= -->
     <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-brand-50 to-slate-200 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900">
         <div class="w-full max-w-4xl bg-white dark:bg-slate-800 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-slate-200/60 dark:border-slate-700 fade-in">
-            
-            <!-- Sisi Kiri: Branding & Pilihan Jenjang -->
             <div class="md:col-span-5 bg-brand-600 text-white p-8 flex flex-col justify-between relative overflow-hidden transition-colors duration-300">
                 <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
                 <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-black/10 blur-2xl"></div>
-                
                 <div class="relative z-10">
                     <div class="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-sm font-medium mb-6 border border-white/20">
                         <i class="ph-fill ph-sparkle text-yellow-300"></i>
                         <span>ANBK / TKA Next-Gen</span>
                     </div>
-                    <h1 class="font-display text-3xl font-extrabold leading-tight mb-3">CBT Nusantara</h1>
+                    <h1 id="exam-title-display" class="font-display text-3xl font-extrabold leading-tight mb-3">CBT Nusantara</h1>
                     <p class="text-white/90 text-sm leading-relaxed">
                         Platform asesmen berbasis komputer yang modern, cepat, dan terintegrasi langsung dengan database Supabase untuk jenjang SD, SMP, dan SMA/SMK.
                     </p>
                 </div>
-
                 <div class="relative z-10 mt-8 pt-6 border-t border-white/20">
                     <p class="text-xs text-white/80 mb-2.5 font-semibold uppercase tracking-wider">Pilih Jenjang (Tema Warna):</p>
                     <div class="grid grid-cols-3 gap-2">
@@ -121,7 +90,6 @@
                 </div>
             </div>
 
-            <!-- Sisi Kanan: Form Login Peserta -->
             <div class="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
                 <div class="flex items-start justify-between gap-3 mb-5">
                     <div>
@@ -133,7 +101,6 @@
                     </button>
                 </div>
 
-                <!-- Indikator Status Koneksi Supabase -->
                 <div id="connection-badge" class="mb-5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2.5 bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-900/30 dark:border-amber-700/50 dark:text-amber-300">
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
                     <span>Memeriksa koneksi database...</span>
@@ -144,17 +111,16 @@
                         <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap Peserta</label>
                         <div class="relative">
                             <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-                            <input type="text" id="input-nama" required placeholder="Contoh: Budi Santoso" 
+                            <input type="text" id="input-nama" required placeholder="Contoh: Budi Santoso"
                                 class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
                         </div>
                     </div>
-
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">NISN / No. Peserta</label>
                             <div class="relative">
                                 <i class="ph ph-identification-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-                                <input type="text" id="input-nisn" required placeholder="Contoh: 0012345678" 
+                                <input type="text" id="input-nisn" required placeholder="Contoh: 0012345678"
                                     class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
                             </div>
                         </div>
@@ -167,13 +133,10 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Pesan Error Validasi -->
                     <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-700/50 text-rose-700 dark:text-rose-300 text-xs font-medium items-center gap-2">
                         <i class="ph-fill ph-warning-circle text-base shrink-0"></i>
                         <span id="login-error-text"></span>
                     </div>
-
                     <button type="submit" id="btn-start-exam" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-brand-500/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
                         <span>Mulai Ujian</span>
                         <i class="ph-bold ph-arrow-right"></i>
@@ -185,62 +148,44 @@
 
     <!-- ================= 2. HALAMAN UJIAN UTAMA ================= -->
     <div id="exam-screen" class="hidden flex-col min-h-screen">
-        
-        <!-- Header Atas Sticky -->
         <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-                <!-- Kiri: Logo & Identitas Peserta -->
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-display font-bold shadow-sm shrink-0">
                         <i class="ph-fill ph-exam text-xl"></i>
                     </div>
                     <div class="hidden sm:block truncate">
-                        <h1 class="font-display font-bold text-sm leading-tight text-slate-900 dark:text-white truncate">CBT Nusantara</h1>
+                        <h1 id="header-exam-title" class="font-display font-bold text-sm leading-tight text-slate-900 dark:text-white truncate">CBT Nusantara</h1>
                         <p class="text-xs text-slate-500 dark:text-slate-400 truncate" id="student-info">Peserta</p>
                     </div>
                 </div>
-
-                <!-- Tengah: Timer -->
                 <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 shrink-0">
                     <i class="ph-fill ph-timer text-brand-600 dark:text-brand-400 text-lg"></i>
                     <span id="timer-display" class="font-mono font-bold text-sm sm:text-base tracking-wider text-slate-800 dark:text-white">60:00</span>
                 </div>
-
-                <!-- Kanan: Kontrol Alat & Daftar Soal -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <!-- Pengatur Ukuran Font -->
                     <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-700 rounded-xl p-1 border border-slate-200 dark:border-slate-600">
                         <button onclick="changeFontSize(-1)" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-600 transition" title="Perkecil Teks">A-</button>
                         <button onclick="changeFontSize(0)" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-600 transition" title="Ukuran Normal">A</button>
                         <button onclick="changeFontSize(1)" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-600 transition" title="Perbesar Teks">A+</button>
                     </div>
-
-                    <!-- Dark Mode Toggle -->
                     <button onclick="toggleDarkMode()" title="Mode Gelap/Terang" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">
                         <i id="exam-theme-icon" class="ph-fill ph-moon text-lg"></i>
                     </button>
-
-                    <!-- Tombol Buka Drawer Daftar Soal -->
                     <button onclick="toggleDrawer()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
                         <i class="ph-bold ph-squares-four text-lg"></i>
                         <span class="hidden sm:inline">Daftar Soal</span>
                     </button>
                 </div>
             </div>
-            <!-- Progress Bar Tipis -->
             <div class="w-full h-1 bg-slate-200 dark:bg-slate-700">
                 <div id="progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
             </div>
         </header>
 
-        <!-- Konten Utama -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
-            <!-- Area Soal -->
             <div class="lg:col-span-9 flex flex-col">
                 <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-700 p-5 sm:p-8 flex-1 flex flex-col fade-in">
-                    
-                    <!-- Info Nomor & Tipe Soal -->
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-700">
                         <div class="flex items-center gap-3">
                             <span class="px-3.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-500/20 text-brand-700 dark:text-brand-200 font-display font-bold text-sm">
@@ -254,29 +199,21 @@
                             <i class="ph-fill ph-cloud-check text-base"></i> Tersimpan otomatis
                         </span>
                     </div>
-
-                    <!-- Teks / Wacana Soal -->
                     <div id="question-container" class="flex-1 space-y-6 text-base leading-relaxed">
                         <div id="q-text" class="text-slate-800 dark:text-slate-100 font-medium"></div>
                         <div id="q-image-wrapper" class="hidden">
                             <img id="q-image" src="" alt="Ilustrasi Soal" class="max-h-72 rounded-2xl border border-slate-200 dark:border-slate-700 object-contain mx-auto">
                         </div>
-                        <!-- Wadah Opsi Jawaban -->
                         <div id="options-container" class="space-y-3 pt-2"></div>
                     </div>
-
-                    <!-- Tombol Navigasi Bawah -->
                     <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
                         <button onclick="prevQuestion()" id="btn-prev" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-semibold text-sm flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">
                             <i class="ph-bold ph-caret-left"></i> Sebelumnya
                         </button>
-
-                        <!-- Tombol Ragu-Ragu -->
                         <label class="cursor-pointer select-none px-5 py-3 rounded-xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/50 text-amber-700 dark:text-amber-300 font-semibold text-sm flex items-center gap-2.5 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">
                             <input type="checkbox" id="check-doubt" onchange="toggleDoubt()" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
                             <span>Ragu-ragu</span>
                         </label>
-
                         <button onclick="nextQuestion()" id="btn-next" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
                             Berikutnya <i class="ph-bold ph-caret-right"></i>
                         </button>
@@ -284,24 +221,19 @@
                 </div>
             </div>
 
-            <!-- Panel Daftar Nomor Soal (Desktop Sidebar) -->
             <aside class="hidden lg:flex lg:col-span-3 flex-col gap-4">
                 <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-700 p-5 sticky top-20">
                     <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-4 flex items-center justify-between">
                         <span>Navigasi Soal</span>
                         <span id="answered-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">0/0</span>
                     </h3>
-                    
                     <div id="question-grid-desktop" class="grid grid-cols-5 gap-2 mb-5"></div>
-
-                    <!-- Legenda Warna -->
                     <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-100 dark:border-slate-700 mb-5">
                         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Terjawab</div>
                         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
                         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-600 inline-block"></span> Belum</div>
                         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Aktif</div>
                     </div>
-
                     <button onclick="openSubmitModal()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
                         <i class="ph-bold ph-paper-plane-right"></i> Selesai Ujian
                     </button>
@@ -329,20 +261,19 @@
 
     <!-- ================= 3. KARTU HASIL UJIAN ================= -->
     <div id="result-screen" class="hidden min-h-screen items-center justify-center p-4 bg-slate-50 dark:bg-slate-900">
-        <div class="max-w-lg w-full bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 p-8 text-center fade-in">
+        <div id="result-card" class="max-w-lg w-full bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 p-8 text-center fade-in">
             <div class="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
                 <i class="ph-fill ph-check-circle text-5xl"></i>
             </div>
             <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-1">Ujian Selesai!</h2>
+            <p id="result-exam-title" class="text-xs font-semibold text-brand-600 dark:text-brand-400 mb-1"></p>
             <p class="text-sm text-slate-500 dark:text-slate-400 mb-5" id="result-subtitle"></p>
 
-            <!-- Skor Utama -->
             <div class="mb-6 p-5 rounded-2xl bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/30">
                 <div class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300 mb-1">Skor Akhir Anda</div>
                 <div class="text-5xl font-display font-extrabold text-brand-600 dark:text-brand-400" id="res-score">0</div>
             </div>
-            
-            <!-- Rincian -->
+
             <div class="grid grid-cols-3 gap-3 mb-5">
                 <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-700/50 border border-slate-100 dark:border-slate-600">
                     <div class="text-2xl font-display font-bold text-emerald-600 dark:text-emerald-400" id="res-correct">0</div>
@@ -358,14 +289,18 @@
                 </div>
             </div>
 
-            <!-- Status Penyimpanan Database -->
-            <div id="db-save-status" class="mb-6 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+            <div id="db-save-status" class="no-print mb-6 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
                 <i class="ph ph-spinner animate-spin text-base"></i> Menyimpan hasil...
             </div>
 
-            <button onclick="resetAndRestart()" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shadow-sm">
-                Kembali ke Halaman Awal
-            </button>
+            <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="window.print()" class="w-full py-3.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 font-semibold text-sm transition flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-printer text-lg"></i> Cetak Hasil (PDF)
+                </button>
+                <button onclick="resetAndRestart()" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shadow-sm">
+                    Kembali ke Awal
+                </button>
+            </div>
         </div>
     </div>
 
@@ -389,43 +324,31 @@
     </div>
 
     <!-- ================= TOAST PERINGATAN ANTI-CHEAT ================= -->
-    <div id="toast-warning" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-rose-600 text-white px-5 py-3 rounded-2xl shadow-xl items-center gap-3 text-sm font-medium fade-in">
+    <div id="toast-warning" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-rose-600 text-white px-5 py-3 rounded-2xl shadow-xl items-center gap-3 text-sm font-medium fade-in">
         <i class="ph-fill ph-shield-warning text-xl"></i>
         <span id="toast-warning-text">Peringatan: Terdeteksi keluar dari tab ujian!</span>
     </div>
 
     <!-- ================= JAVASCRIPT LOGIC & SUPABASE ================= -->
     <script>
-        // =====================================================================
-        // KONFIGURASI SUPABASE
-        // =====================================================================
         const SUPABASE_URL = 'https://aieeyhdtftlaoyfnrbst.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpZWV5aGR0ZnRsYW95Zm5yYnN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MDY5NzcsImV4cCI6MjExNDA4Mjk3N30.GAiCdy6rnwVprT-fgOKYDJlmA3b7TKAZkxhv3UJ-1y4';
-        // =====================================================================
 
-        // Deteksi otomatis apakah URL & Key sudah diisi atau masih placeholder
         const isSupabaseConfigured =
             SUPABASE_URL &&
             SUPABASE_ANON_KEY &&
             !SUPABASE_URL.includes('ISI_DENGAN') &&
             !SUPABASE_ANON_KEY.includes('ISI_DENGAN') &&
             SUPABASE_URL.startsWith('http');
-        // Inisialisasi Supabase Client jika sudah dikonfigurasi
+
         let supabaseClient = null;
         if (isSupabaseConfigured && window.supabase) {
-            try {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            } catch (e) {
-                console.error("Gagal menginisialisasi Supabase:", e);
-            }
+            try { supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
         }
 
-        // Bank Soal Demo (Dipakai jika Mode Demo aktif atau gagal mengambil dari Supabase)
         const DEMO_QUESTIONS = [
             {
-                id: 1,
-                type: "pg",
-                typeLabel: "Pilihan Ganda",
+                id: 1, type: "pg", typeLabel: "Pilihan Ganda",
                 text: "Sebuah perpustakaan digital mencatat peningkatan jumlah pembaca buku literasi sains sebesar 20% setiap bulannya. Jika pada bulan Januari terdapat 150 pembaca, berapakah jumlah pembaca pada bulan Maret?",
                 image: "",
                 options: [
@@ -437,9 +360,7 @@
                 answer_key: "C"
             },
             {
-                id: 2,
-                type: "pgk",
-                typeLabel: "PG Kompleks (Pilih > 1)",
+                id: 2, type: "pgk", typeLabel: "PG Kompleks (Pilih > 1)",
                 text: "Manakah dari tindakan berikut yang termasuk dalam upaya penghematan energi listrik di lingkungan sekolah? (Pilih semua jawaban yang benar)",
                 image: "",
                 options: [
@@ -451,9 +372,7 @@
                 answer_key: ["A", "C", "D"]
             },
             {
-                id: 3,
-                type: "bs",
-                typeLabel: "Benar / Salah",
+                id: 3, type: "bs", typeLabel: "Benar / Salah",
                 text: "Perhatikan pernyataan berikut mengenai penggunaan internet sehat. Tentukan apakah pernyataan tersebut <b>Benar</b> atau <b>Salah</b>!",
                 image: "",
                 statements: [
@@ -464,9 +383,7 @@
                 answer_key: { S1: "S", S2: "B", S3: "B" }
             },
             {
-                id: 4,
-                type: "isian",
-                typeLabel: "Isian Singkat",
+                id: 4, type: "isian", typeLabel: "Isian Singkat",
                 text: "Hasil dari 15 + 25 × 4 adalah ...",
                 image: "",
                 placeholder: "Ketik jawaban angka di sini...",
@@ -474,44 +391,56 @@
             }
         ];
 
-        // State Utama Aplikasi
         let state = {
+            config: { judul_ujian: "CBT Nusantara", durasi_menit: 60, token_aktif: "" },
             student: { name: "", nisn: "", level: "smp", token: "DEMO26" },
             questions: DEMO_QUESTIONS,
             currentIndex: 0,
             answers: {},
             doubts: {},
-            timeLeft: 60 * 60, // 60 menit
+            timeLeft: 60 * 60,
             timerInterval: null,
             tabSwitchCount: 0,
             isExamActive: false,
             usingSupabase: false
         };
 
-        // Tampilkan badge status koneksi saat halaman dimuat
-        function updateConnectionBadge() {
+        async function loadExamSettings() {
             const badge = document.getElementById('connection-badge');
-            if (supabaseClient) {
-                badge.className = "mb-5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2.5 bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-900/30 dark:border-emerald-700/50 dark:text-emerald-300";
-                badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>Terhubung ke Supabase (Siap mengambil soal & menyimpan nilai)</span>`;
-            } else {
+            if (!supabaseClient) {
                 badge.className = "mb-5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2.5 bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-900/30 dark:border-amber-700/50 dark:text-amber-300";
                 badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span><span>Mode Demo Aktif — Gunakan token <b>DEMO26</b></span>`;
+                return;
             }
-        }
-        updateConnectionBadge();
+            badge.className = "mb-5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2.5 bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-900/30 dark:border-emerald-700/50 dark:text-emerald-300";
+            badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>Terhubung ke Supabase (Siap mengambil soal & menyimpan nilai)</span>`;
 
-        // Pengaturan Tema Jenjang (SD: Merah, SMP: Biru, SMA: Indigo)
+            try {
+                const { data, error } = await supabaseClient.from('pengaturan').select('*').eq('id', 1).maybeSingle();
+                if (!error && data) {
+                    state.config.judul_ujian = data.judul_ujian || "CBT Nusantara";
+                    state.config.durasi_menit = Number(data.durasi_menit) || 60;
+                    state.config.token_aktif = String(data.token_aktif || "").trim().toUpperCase();
+                    state.timeLeft = state.config.durasi_menit * 60;
+                    document.getElementById('exam-title-display').textContent = state.config.judul_ujian;
+                    document.getElementById('header-exam-title').textContent = state.config.judul_ujian;
+                    if (state.config.token_aktif) {
+                        document.getElementById('input-token').value = "";
+                        document.getElementById('input-token').placeholder = "Masukkan Token dari Pengawas";
+                    }
+                }
+            } catch (e) { console.warn("Tabel pengaturan belum dibuat, memakai default."); }
+        }
+        loadExamSettings();
+
         function setLevelTheme(level) {
             state.student.level = level;
             document.documentElement.setAttribute('data-theme', level);
             ['sd', 'smp', 'sma'].forEach(lvl => {
                 const btn = document.getElementById(`btn-theme-${lvl}`);
-                if (lvl === level) {
-                    btn.className = "px-3 py-2.5 rounded-xl text-xs font-bold bg-white text-brand-700 shadow-sm transition border border-white flex flex-col items-center gap-1";
-                } else {
-                    btn.className = "px-3 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 transition border border-white/20 flex flex-col items-center gap-1";
-                }
+                btn.className = lvl === level
+                    ? "px-3 py-2.5 rounded-xl text-xs font-bold bg-white text-brand-700 shadow-sm transition border border-white flex flex-col items-center gap-1"
+                    : "px-3 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 transition border border-white/20 flex flex-col items-center gap-1";
             });
         }
 
@@ -525,9 +454,7 @@
         function changeFontSize(level) {
             const container = document.getElementById('question-container');
             container.classList.remove('text-sm', 'text-base', 'text-lg', 'text-xl');
-            if (level === -1) container.classList.add('text-sm');
-            else if (level === 0) container.classList.add('text-base');
-            else container.classList.add('text-lg');
+            container.classList.add(level === -1 ? 'text-sm' : level === 0 ? 'text-base' : 'text-lg');
         }
 
         function showLoginError(msg) {
@@ -537,18 +464,17 @@
             errBox.classList.add('flex');
         }
 
-        // Proses Login & Ambil Soal dari Supabase (atau Fallback Demo)
         async function handleLogin(e) {
             e.preventDefault();
             document.getElementById('login-error').classList.add('hidden');
-
             const nama = document.getElementById('input-nama').value.trim();
             const nisn = document.getElementById('input-nisn').value.trim();
             const token = document.getElementById('input-token').value.trim().toUpperCase();
 
-            if (!nama || !nisn || !token) {
-                showLoginError("Semua kolom wajib diisi!");
-                return;
+            if (!nama || !nisn || !token) return showLoginError("Semua kolom wajib diisi!");
+
+            if (state.config.token_aktif && token !== state.config.token_aktif) {
+                return showLoginError(`Token ujian tidak valid! Hubungi pengawas untuk token yang aktif.`);
             }
 
             const btn = document.getElementById('btn-start-exam');
@@ -559,10 +485,10 @@
             state.student.name = nama;
             state.student.nisn = nisn;
             state.student.token = token;
+            state.timeLeft = (state.config.durasi_menit || 60) * 60;
             state.usingSupabase = false;
             state.questions = DEMO_QUESTIONS;
 
-            // Jika terhubung ke Supabase, ambil soal dari tabel 'soal'
             if (supabaseClient) {
                 try {
                     const { data, error } = await supabaseClient
@@ -571,52 +497,41 @@
                         .order('id', { ascending: true });
 
                     if (!error && Array.isArray(data) && data.length > 0) {
-                        // Filter berdasarkan jenjang/token jika kolom tersedia
                         const filtered = data.filter(row => {
-                            const matchJenjang = !row.jenjang || String(row.jenjang).toLowerCase() === state.student.level;
-                            const matchToken = !row.token || String(row.token).toUpperCase() === token;
+                            const matchJenjang = !row.jenjang || String(row.jenjang).toUpperCase() === 'SEMUA' || String(row.jenjang).toLowerCase() === state.student.level;
+                            const matchToken = !row.token || String(row.token).trim().toUpperCase() === token;
                             return matchJenjang && matchToken;
                         });
                         const finalRows = filtered.length > 0 ? filtered : data;
-
                         state.questions = finalRows.map((row, idx) => ({
                             id: row.id ?? (idx + 1),
                             type: row.type || 'pg',
                             typeLabel: row.type_label || (row.type === 'pgk' ? 'PG Kompleks' : row.type === 'bs' ? 'Benar / Salah' : row.type === 'isian' ? 'Isian Singkat' : 'Pilihan Ganda'),
-                            text: row.text || row.pertanyaan || '',
+                            text: row.text || '',
                             image: row.image || '',
                             options: row.options || [],
                             statements: row.statements || [],
                             placeholder: row.placeholder || 'Ketik jawaban di sini...',
-                            answer_key: row.answer_key ?? row.kunci_jawaban ?? null
+                            answer_key: row.answer_key ?? null
                         }));
                         state.usingSupabase = true;
                     }
                 } catch (err) {
-                    console.warn("Gagal mengambil soal dari Supabase, beralih ke bank soal demo:", err);
+                    console.warn("Gagal mengambil soal dari bank_soal, memakai soal demo:", err);
                 }
-            } else if (token !== 'DEMO26') {
-                // Validasi sederhana pada Mode Demo
-                btn.disabled = false;
-                btn.innerHTML = originalText;
-                showLoginError("Mode Demo aktif: silakan gunakan token DEMO26.");
-                return;
             }
 
             btn.disabled = false;
             btn.innerHTML = originalText;
 
-            // Pulihkan auto-save jika NISN sama
             try {
                 const saved = localStorage.getItem('cbt_nusantara_state');
                 if (saved) {
                     const parsed = JSON.parse(saved);
-                    if (parsed.nisn === nisn) {
+                    if (parsed.nisn === nisn && parsed.token === token) {
                         state.answers = parsed.answers || {};
                         state.doubts = parsed.doubts || {};
-                        if (typeof parsed.timeLeft === 'number' && parsed.timeLeft > 0) {
-                            state.timeLeft = parsed.timeLeft;
-                        }
+                        if (typeof parsed.timeLeft === 'number' && parsed.timeLeft > 0) state.timeLeft = parsed.timeLeft;
                         state.tabSwitchCount = parsed.tabSwitchCount || 0;
                     }
                 }
@@ -633,7 +548,6 @@
             renderGrid();
         }
 
-        // Timer Mundur
         function startTimer() {
             clearInterval(state.timerInterval);
             const updateText = () => {
@@ -643,35 +557,24 @@
             };
             updateText();
             state.timerInterval = setInterval(() => {
-                if (state.timeLeft <= 0) {
-                    clearInterval(state.timerInterval);
-                    finishExam();
-                    return;
-                }
+                if (state.timeLeft <= 0) { clearInterval(state.timerInterval); finishExam(); return; }
                 state.timeLeft--;
                 updateText();
                 if (state.timeLeft % 10 === 0) saveLocal(false);
             }, 1000);
         }
 
-        // Render Soal Berdasarkan Tipe
         function renderQuestion() {
             const q = state.questions[state.currentIndex];
             document.getElementById('current-q-num').textContent = state.currentIndex + 1;
             document.getElementById('current-q-type').textContent = q.typeLabel;
             document.getElementById('q-text').innerHTML = q.text;
-
             const imgWrap = document.getElementById('q-image-wrapper');
-            if (q.image) {
-                document.getElementById('q-image').src = q.image;
-                imgWrap.classList.remove('hidden');
-            } else {
-                imgWrap.classList.add('hidden');
-            }
+            if (q.image) { document.getElementById('q-image').src = q.image; imgWrap.classList.remove('hidden'); }
+            else imgWrap.classList.add('hidden');
 
             document.getElementById('check-doubt').checked = !!state.doubts[q.id];
             document.getElementById('btn-prev').disabled = state.currentIndex === 0;
-
             const btnNext = document.getElementById('btn-next');
             if (state.currentIndex === state.questions.length - 1) {
                 btnNext.innerHTML = `Selesai Ujian <i class="ph-bold ph-check"></i>`;
@@ -691,13 +594,8 @@
                 (q.options || []).forEach(opt => {
                     const isSelected = currentAns === opt.key;
                     optContainer.innerHTML += `
-                        <div onclick="selectPG(${q.id}, '${opt.key}')" 
-                            class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-start gap-3.5 
-                            ${isSelected ? 'border-brand-600 bg-brand-50 dark:bg-brand-500/20' : 'border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-slate-500'}">
-                            <span class="w-8 h-8 shrink-0 rounded-xl font-bold text-sm flex items-center justify-center transition
-                                ${isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">
-                                ${opt.key}
-                            </span>
+                        <div onclick="selectPG(${q.id}, '${opt.key}')" class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${isSelected ? 'border-brand-600 bg-brand-50 dark:bg-brand-500/20' : 'border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-slate-500'}">
+                            <span class="w-8 h-8 shrink-0 rounded-xl font-bold text-sm flex items-center justify-center transition ${isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${opt.key}</span>
                             <span class="pt-1 text-slate-800 dark:text-slate-100">${opt.text}</span>
                         </div>`;
                 });
@@ -706,91 +604,51 @@
                 (q.options || []).forEach(opt => {
                     const isSelected = arr.includes(opt.key);
                     optContainer.innerHTML += `
-                        <div onclick="selectPGK(${q.id}, '${opt.key}')" 
-                            class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-start gap-3.5 
-                            ${isSelected ? 'border-brand-600 bg-brand-50 dark:bg-brand-500/20' : 'border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-slate-500'}">
-                            <span class="w-6 h-6 mt-0.5 shrink-0 rounded-lg border-2 flex items-center justify-center transition
-                                ${isSelected ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-500'}">
-                                ${isSelected ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
-                            </span>
+                        <div onclick="selectPGK(${q.id}, '${opt.key}')" class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${isSelected ? 'border-brand-600 bg-brand-50 dark:bg-brand-500/20' : 'border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-slate-500'}">
+                            <span class="w-6 h-6 mt-0.5 shrink-0 rounded-lg border-2 flex items-center justify-center transition ${isSelected ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-500'}">${isSelected ? '<i class="ph-bold ph-check text-xs"></i>' : ''}</span>
                             <span class="text-slate-800 dark:text-slate-100">${opt.text}</span>
                         </div>`;
                 });
             } else if (q.type === 'bs') {
                 const map = (typeof currentAns === 'object' && currentAns !== null) ? currentAns : {};
-                let tableHtml = `<div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-100 dark:bg-slate-700/70 text-xs uppercase text-slate-600 dark:text-slate-300">
-                                <th class="p-3.5">Pernyataan</th>
-                                <th class="p-3.5 text-center w-24">Benar</th>
-                                <th class="p-3.5 text-center w-24">Salah</th>
-                            </tr>
-                        </thead><tbody class="divide-y divide-slate-200 dark:divide-slate-700">`;
+                let tableHtml = `<div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700"><table class="w-full text-left border-collapse"><thead><tr class="bg-slate-100 dark:bg-slate-700/70 text-xs uppercase text-slate-600 dark:text-slate-300"><th class="p-3.5">Pernyataan</th><th class="p-3.5 text-center w-24">Benar</th><th class="p-3.5 text-center w-24">Salah</th></tr></thead><tbody class="divide-y divide-slate-200 dark:divide-slate-700">`;
                 (q.statements || []).forEach(st => {
                     const val = map[st.key];
-                    tableHtml += `
-                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30">
-                            <td class="p-3.5">${st.text}</td>
-                            <td class="p-3.5 text-center">
-                                <input type="radio" name="bs-${q.id}-${st.key}" ${val === 'B' ? 'checked' : ''} onchange="selectBS(${q.id}, '${st.key}', 'B')" class="w-5 h-5 accent-emerald-600 cursor-pointer">
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <input type="radio" name="bs-${q.id}-${st.key}" ${val === 'S' ? 'checked' : ''} onchange="selectBS(${q.id}, '${st.key}', 'S')" class="w-5 h-5 accent-rose-600 cursor-pointer">
-                            </td>
-                        </tr>`;
+                    tableHtml += `<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30"><td class="p-3.5">${st.text}</td><td class="p-3.5 text-center"><input type="radio" name="bs-${q.id}-${st.key}" ${val === 'B' ? 'checked' : ''} onchange="selectBS(${q.id}, '${st.key}', 'B')" class="w-5 h-5 accent-emerald-600 cursor-pointer"></td><td class="p-3.5 text-center"><input type="radio" name="bs-${q.id}-${st.key}" ${val === 'S' ? 'checked' : ''} onchange="selectBS(${q.id}, '${st.key}', 'S')" class="w-5 h-5 accent-rose-600 cursor-pointer"></td></tr>`;
                 });
-                tableHtml += `</tbody></table></div>`;
-                optContainer.innerHTML = tableHtml;
+                optContainer.innerHTML = tableHtml + `</tbody></table></div>`;
             } else if (q.type === 'isian') {
-                const val = currentAns || "";
-                optContainer.innerHTML = `
-                    <input type="text" value="${val}" oninput="selectIsian(${q.id}, this.value)" placeholder="${q.placeholder || 'Ketik jawaban...'}"
-                        class="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/40 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none font-medium transition">`;
+                optContainer.innerHTML = `<input type="text" value="${currentAns || ""}" oninput="selectIsian(${q.id}, this.value)" placeholder="${q.placeholder || 'Ketik jawaban...'}" class="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/40 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none font-medium transition">`;
             }
-
             updateProgress();
         }
 
-        // Auto-save ke localStorage
         function saveLocal(showFeedback = true) {
             try {
                 localStorage.setItem('cbt_nusantara_state', JSON.stringify({
-                    nisn: state.student.nisn,
-                    answers: state.answers,
-                    doubts: state.doubts,
-                    timeLeft: state.timeLeft,
-                    tabSwitchCount: state.tabSwitchCount
+                    nisn: state.student.nisn, token: state.student.token,
+                    answers: state.answers, doubts: state.doubts,
+                    timeLeft: state.timeLeft, tabSwitchCount: state.tabSwitchCount
                 }));
             } catch (e) {}
             if (showFeedback) {
                 document.getElementById('save-status').innerHTML = `<i class="ph-fill ph-check-circle text-base"></i> Tersimpan`;
-                renderGrid();
-                updateProgress();
+                renderGrid(); updateProgress();
             }
         }
 
         function selectPG(qId, key) { state.answers[qId] = key; renderQuestion(); saveLocal(); }
         function selectPGK(qId, key) {
             let arr = Array.isArray(state.answers[qId]) ? [...state.answers[qId]] : [];
-            if (arr.includes(key)) arr = arr.filter(k => k !== key);
-            else arr.push(key);
-            state.answers[qId] = arr;
-            renderQuestion(); saveLocal();
+            arr = arr.includes(key) ? arr.filter(k => k !== key) : [...arr, key];
+            state.answers[qId] = arr; renderQuestion(); saveLocal();
         }
         function selectBS(qId, sKey, val) {
             let map = (typeof state.answers[qId] === 'object' && state.answers[qId] !== null) ? { ...state.answers[qId] } : {};
-            map[sKey] = val;
-            state.answers[qId] = map;
-            saveLocal();
+            map[sKey] = val; state.answers[qId] = map; saveLocal();
         }
         function selectIsian(qId, val) { state.answers[qId] = val; saveLocal(); }
-        function toggleDoubt() {
-            const qId = state.questions[state.currentIndex].id;
-            state.doubts[qId] = document.getElementById('check-doubt').checked;
-            saveLocal();
-        }
-
+        function toggleDoubt() { state.doubts[state.questions[state.currentIndex].id] = document.getElementById('check-doubt').checked; saveLocal(); }
         function isAnswered(q) {
             const a = state.answers[q.id];
             if (a === undefined || a === null || a === "") return false;
@@ -798,66 +656,44 @@
             if (typeof a === 'object') return q.statements && Object.keys(a).length === q.statements.length;
             return true;
         }
-
-        // Navigasi & Grid Nomor Soal (Hijau = terjawab, Kuning = ragu-ragu, Abu = belum, Biru = aktif)
         function prevQuestion() { if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); renderGrid(); } }
         function nextQuestion() { if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderQuestion(); renderGrid(); } }
         function jumpTo(idx) {
-            state.currentIndex = idx;
-            renderQuestion();
-            renderGrid();
+            state.currentIndex = idx; renderQuestion(); renderGrid();
             if (!document.getElementById('drawer-panel').classList.contains('translate-x-full')) toggleDrawer();
         }
-
         function renderGrid() {
             const containers = [document.getElementById('question-grid-desktop'), document.getElementById('question-grid-mobile')];
-            let html = "";
-            let answeredCount = 0;
-
+            let html = "", answeredCount = 0;
             state.questions.forEach((q, idx) => {
-                const answered = isAnswered(q);
-                const doubt = !!state.doubts[q.id];
-                const active = idx === state.currentIndex;
+                const answered = isAnswered(q), doubt = !!state.doubts[q.id], active = idx === state.currentIndex;
                 if (answered) answeredCount++;
-
-                let cls = "bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-200"; // Abu = belum dijawab
-                if (doubt) cls = "bg-amber-400 text-slate-900 font-bold"; // Kuning = ragu-ragu
-                else if (answered) cls = "bg-emerald-500 text-white font-bold"; // Hijau = terjawab
-                if (active) cls = "bg-blue-600 text-white font-bold ring-2 ring-offset-2 ring-blue-500 dark:ring-offset-slate-800"; // Biru = aktif
-
+                let cls = "bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-200";
+                if (doubt) cls = "bg-amber-400 text-slate-900 font-bold";
+                else if (answered) cls = "bg-emerald-500 text-white font-bold";
+                if (active) cls = "bg-blue-600 text-white font-bold ring-2 ring-offset-2 ring-blue-500 dark:ring-offset-slate-800";
                 html += `<button onclick="jumpTo(${idx})" class="h-10 rounded-xl text-sm transition hover:scale-105 ${cls}">${idx + 1}</button>`;
             });
-
             containers.forEach(c => { if (c) c.innerHTML = html; });
             document.getElementById('answered-count').textContent = `${answeredCount}/${state.questions.length}`;
         }
-
         function updateProgress() {
             const answered = state.questions.filter(q => isAnswered(q)).length;
-            const pct = state.questions.length > 0 ? (answered / state.questions.length) * 100 : 0;
-            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${state.questions.length > 0 ? (answered / state.questions.length) * 100 : 0}%`;
         }
-
         function toggleDrawer() {
             document.getElementById('drawer-overlay').classList.toggle('hidden');
             document.getElementById('drawer-panel').classList.toggle('translate-x-full');
         }
-
-        // Hitung Skor Otomatis
         function calculateScore() {
-            let correct = 0;
-            let wrong = 0;
-            let totalGradable = 0;
-
+            let correct = 0, wrong = 0, totalGradable = 0;
             state.questions.forEach(q => {
                 if (q.answer_key === null || q.answer_key === undefined || q.answer_key === '') return;
                 totalGradable++;
                 const ans = state.answers[q.id];
                 let isCorrect = false;
-
-                if (q.type === 'pg') {
-                    isCorrect = String(ans || '').toUpperCase() === String(q.answer_key).toUpperCase();
-                } else if (q.type === 'pgk') {
+                if (q.type === 'pg') isCorrect = String(ans || '').toUpperCase() === String(q.answer_key).toUpperCase();
+                else if (q.type === 'pgk') {
                     const userArr = Array.isArray(ans) ? [...ans].sort() : [];
                     const keyArr = Array.isArray(q.answer_key) ? [...q.answer_key].sort() : [];
                     isCorrect = userArr.length === keyArr.length && userArr.every((v, i) => v === keyArr[i]);
@@ -866,102 +702,66 @@
                     const keyMap = (typeof q.answer_key === 'object' && q.answer_key !== null) ? q.answer_key : {};
                     const keys = Object.keys(keyMap);
                     isCorrect = keys.length > 0 && keys.every(k => userMap[k] === keyMap[k]);
-                } else if (q.type === 'isian') {
-                    isCorrect = String(ans || '').trim().toLowerCase() === String(q.answer_key).trim().toLowerCase();
-                }
-
-                if (isCorrect) correct++;
-                else wrong++;
+                } else if (q.type === 'isian') isCorrect = String(ans || '').trim().toLowerCase() === String(q.answer_key).trim().toLowerCase();
+                if (isCorrect) correct++; else wrong++;
             });
-
-            const score = totalGradable > 0 ? Math.round((correct / totalGradable) * 100) : 0;
-            return { score, correct, wrong };
+            return { score: totalGradable > 0 ? Math.round((correct / totalGradable) * 100) : 0, correct, wrong };
         }
-
         function openSubmitModal() {
-            const total = state.questions.length;
-            const answered = state.questions.filter(q => isAnswered(q)).length;
-            const unanswered = total - answered;
+            const total = state.questions.length, unanswered = total - state.questions.filter(q => isAnswered(q)).length;
             document.getElementById('submit-modal-text').textContent = unanswered > 0
                 ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri ujian sekarang?`
                 : `Semua soal (${total}) telah dijawab. Yakin ingin mengumpulkan jawaban sekarang?`;
             document.getElementById('submit-modal').classList.remove('hidden');
             document.getElementById('submit-modal').classList.add('flex');
         }
-
         function closeSubmitModal() {
             document.getElementById('submit-modal').classList.add('hidden');
             document.getElementById('submit-modal').classList.remove('flex');
         }
-
-        // Selesai Ujian & Kirim ke Supabase (tabel hasil_ujian)
         async function finishExam() {
-            state.isExamActive = false;
-            clearInterval(state.timerInterval);
-            closeSubmitModal();
-
+            state.isExamActive = false; clearInterval(state.timerInterval); closeSubmitModal();
             const { score, correct, wrong } = calculateScore();
             document.getElementById('res-score').textContent = score;
             document.getElementById('res-correct').textContent = correct;
             document.getElementById('res-wrong').textContent = wrong;
             document.getElementById('res-violations').textContent = state.tabSwitchCount;
-            document.getElementById('result-subtitle').textContent = `${state.student.name} (${state.student.nisn}) • Jenjang ${state.student.level.toUpperCase()}`;
-
+            document.getElementById('result-exam-title').textContent = state.config.judul_ujian;
+            document.getElementById('result-subtitle').textContent = `${state.student.name} (${state.student.nisn}) • Jenjang ${state.student.level.toUpperCase()} • Token ${state.student.token}`;
             document.getElementById('exam-screen').classList.add('hidden');
             document.getElementById('result-screen').classList.remove('hidden');
             document.getElementById('result-screen').classList.add('flex');
-
             const statusEl = document.getElementById('db-save-status');
-
             if (supabaseClient) {
                 try {
-                    const payload = {
-                        nama: state.student.name,
-                        nisn: state.student.nisn,
-                        jenjang: state.student.level.toUpperCase(),
-                        token: state.student.token,
-                        skor: score,
-                        benar: correct,
-                        salah: wrong,
-                        pelanggaran: state.tabSwitchCount,
-                        jawaban_json: state.answers,
+                    const { error } = await supabaseClient.from('hasil_ujian').insert([{
+                        nama: state.student.name, nisn: state.student.nisn,
+                        jenjang: state.student.level.toUpperCase(), token: state.student.token,
+                        skor: score, benar: correct, salah: wrong,
+                        pelanggaran: state.tabSwitchCount, jawaban_json: state.answers,
                         waktu_selesai: new Date().toISOString()
-                    };
-                    const { error } = await supabaseClient.from('hasil_ujian').insert([payload]);
+                    }]);
                     if (error) throw error;
-
-                    statusEl.className = "mb-6 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700/50 text-emerald-700 dark:text-emerald-300";
+                    statusEl.className = "no-print mb-6 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700/50 text-emerald-700 dark:text-emerald-300";
                     statusEl.innerHTML = `<i class="ph-fill ph-cloud-check text-base"></i> Berhasil tersimpan di Supabase`;
                 } catch (err) {
-                    console.error("Error insert Supabase:", err);
-                    statusEl.className = "mb-6 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-700/50 text-rose-700 dark:text-rose-300";
-                    statusEl.innerHTML = `<i class="ph-fill ph-warning-circle text-base"></i> Gagal kirim ke Supabase (pastikan tabel hasil_ujian & policy INSERT sudah dibuat)`;
+                    statusEl.className = "no-print mb-6 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-700/50 text-rose-700 dark:text-rose-300";
+                    statusEl.innerHTML = `<i class="ph-fill ph-warning-circle text-base"></i> Gagal kirim ke Supabase: ${err.message}`;
                 }
             } else {
-                statusEl.className = "mb-6 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/50 text-amber-800 dark:text-amber-300";
+                statusEl.className = "no-print mb-6 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/50 text-amber-800 dark:text-amber-300";
                 statusEl.innerHTML = `<i class="ph-fill ph-info text-base"></i> Mode Demo — Hasil tidak dikirim ke database`;
             }
-
             localStorage.removeItem('cbt_nusantara_state');
         }
-
-        function resetAndRestart() {
-            location.reload();
-        }
-
-        // Anti-Cheat Ringan: Deteksi Pindah Tab
+        function resetAndRestart() { location.reload(); }
         document.addEventListener('visibilitychange', () => {
             if (document.hidden && state.isExamActive) {
-                state.tabSwitchCount++;
-                saveLocal(false);
+                state.tabSwitchCount++; saveLocal(false);
                 const toast = document.getElementById('toast-warning');
                 document.getElementById('toast-warning-text').textContent = `Peringatan #${state.tabSwitchCount}: Anda terdeteksi berpindah tab!`;
-                toast.classList.remove('hidden');
-                toast.classList.add('flex');
-                setTimeout(() => {
-                    toast.classList.add('hidden');
-                    toast.classList.remove('flex');
-                }, 4000);
+                toast.classList.remove('hidden'); toast.classList.add('flex');
+                setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 4000);
             }
         });
     </script>
