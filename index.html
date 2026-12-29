@@ -3,11 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4f46e5">
     <title>CBT Nusantara Pro - Portal Ujian Siswa</title>
     <link rel="icon" type="image/png" href="CBT%20Garuda.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Optimasi Fast Loading (Preconnect & DNS Prefetch) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://aieeyhdtftlaoyfnrbst.supabase.co">
+
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19,34 +27,90 @@
                     fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] },
                     animation: {
                         'fade-in-up': 'fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'scale-in': 'scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'scale-in': 'scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'float-slow': 'floatSlow 6s ease-in-out infinite',
+                        'float-delayed': 'floatSlow 8s ease-in-out 1.5s infinite',
+                        'float-reverse': 'floatReverse 7s ease-in-out infinite',
                     },
                     keyframes: {
                         fadeInUp: { '0%': { opacity: '0', transform: 'translateY(12px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-                        scaleIn: { '0%': { opacity: '0', transform: 'scale(0.95)' }, '100%': { opacity: '1', transform: 'scale(1)' } }
+                        scaleIn: { '0%': { opacity: '0', transform: 'scale(0.86)' }, '100%': { opacity: '1', transform: 'scale(0.9)' } },
+                        floatSlow: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(-14px) rotate(4deg)' } },
+                        floatReverse: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(12px) rotate(-4deg)' } }
                     }
                 }
             }
         }
     </script>
     <style>
-        body { user-select: none; -webkit-user-select: none; }
-        input, textarea { user-select: text; -webkit-user-select: text; }
+        body { user-select: none; -webkit-user-select: none; overflow-x: hidden; }
+        input, textarea, select { user-select: text; -webkit-user-select: text; }
+
+        /* Animated Mesh Background Ringan (GPU Accelerated) */
         .bg-mesh {
-            background: radial-gradient(at 0% 0%, rgba(99,102,241,0.16) 0px, transparent 50%),
-                        radial-gradient(at 100% 0%, rgba(16,185,129,0.14) 0px, transparent 50%),
-                        radial-gradient(at 100% 100%, rgba(59,130,246,0.14) 0px, transparent 50%),
-                        radial-gradient(at 0% 100%, rgba(168,85,247,0.12) 0px, transparent 50%);
+            background: radial-gradient(at 0% 0%, rgba(99,102,241,0.18) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(16,185,129,0.16) 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(59,130,246,0.16) 0px, transparent 50%),
+                        radial-gradient(at 0% 100%, rgba(168,85,247,0.14) 0px, transparent 50%);
         }
         .dark .bg-mesh {
-            background: radial-gradient(at 0% 0%, rgba(99,102,241,0.22) 0px, transparent 50%),
-                        radial-gradient(at 100% 100%, rgba(16,185,129,0.14) 0px, transparent 50%);
+            background: radial-gradient(at 0% 0%, rgba(99,102,241,0.24) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(16,185,129,0.12) 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(59,130,246,0.18) 0px, transparent 50%);
         }
+
+        /* Skala 90% Khusus Kartu Login agar pas di layar browser normal */
+        .login-scale-90 {
+            transform: scale(0.9);
+            transform-origin: center center;
+            will-change: transform;
+        }
+        @media (max-height: 640px) {
+            .login-scale-90 { transform: scale(0.84); }
+        }
+
+        /* Efek Shimmer Ringan pada Tombol Utama */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer 3.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            45%, 100% { left: 160%; }
+        }
+
+        /* Elemen Dekoratif Edukasi */
+        .edu-icon {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform;
+            opacity: 0.16;
+        }
+        .dark .edu-icon { opacity: 0.12; }
+
+        /* Konten Soal */
         .soal-content img { max-height: 280px; border-radius: 0.75rem; margin: 0.5rem 0; display: block; }
         .soal-content audio { width: 100%; max-width: 360px; height: 38px; margin: 0.5rem 0; display: block; }
         .opsi-content img { max-height: 160px; border-radius: 0.5rem; margin: 0.35rem 0; display: block; }
+
         @keyframes pulse-border { 0%, 100% { border-color: #f43f5e; } 50% { border-color: #fda4af; } }
         .locked-pulse { animation: pulse-border 1.2s infinite; }
+
+        /* Hormati preferensi hemat baterai / reduce motion */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float-slow, .animate-float-delayed, .animate-float-reverse, .btn-shimmer::after {
+                animation: none !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
@@ -54,13 +118,34 @@
     <!-- TOAST -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- 1. HALAMAN LOGIN SISWA -->
-    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-mesh">
-        <div class="w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/60 dark:border-slate-800 p-7 sm:p-8 animate-scale-in">
-            <div class="text-center mb-6">
-                <img src="CBT%20Garuda.png" alt="Logo CBT" class="w-16 h-16 object-contain rounded-2xl bg-white p-1.5 mx-auto mb-3 border border-slate-200 shadow-md">
-                <h1 id="login-judul-ujian" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">CBT Nusantara Pro</h1>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masukkan identitas dan Token Sesi untuk memulai ujian</p>
+    <!-- 1. HALAMAN LOGIN SISWA (SKALA 90% + VISUAL EDUKASI) -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-2 sm:p-4 bg-mesh relative overflow-hidden">
+
+        <!-- Ambient Glowing Orbs (Halus & Ringan) -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 bg-indigo-400/20 dark:bg-indigo-600/20 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 bg-emerald-400/20 dark:bg-emerald-600/15 rounded-full blur-3xl"></div>
+
+        <!-- Visual Ikon Edukasi Melayang -->
+        <i class="ph-duotone ph-graduation-cap edu-icon text-7xl text-indigo-600 dark:text-indigo-400 top-[8%] left-[7%] animate-float-slow hidden sm:block"></i>
+        <i class="ph-duotone ph-book-open-text edu-icon text-6xl text-emerald-600 dark:text-emerald-400 bottom-[12%] left-[10%] animate-float-delayed hidden sm:block"></i>
+        <i class="ph-duotone ph-atom edu-icon text-7xl text-violet-600 dark:text-violet-400 top-[14%] right-[8%] animate-float-reverse hidden sm:block"></i>
+        <i class="ph-duotone ph-pencil-ruler edu-icon text-6xl text-blue-600 dark:text-blue-400 bottom-[10%] right-[11%] animate-float-slow hidden sm:block"></i>
+        <i class="ph-duotone ph-trophy edu-icon text-5xl text-amber-500 top-[50%] left-[4%] animate-float-reverse hidden lg:block"></i>
+        <i class="ph-duotone ph-calculator edu-icon text-5xl text-teal-600 top-[52%] right-[5%] animate-float-delayed hidden lg:block"></i>
+
+        <!-- KARTU LOGIN (SKALA 90%) -->
+        <div class="login-scale-90 relative z-10 w-full max-w-[430px] bg-white/92 dark:bg-slate-900/92 backdrop-blur-xl rounded-[2rem] shadow-2xl shadow-indigo-950/10 dark:shadow-black/50 border border-white/70 dark:border-slate-700/70 p-6 sm:p-7">
+            <!-- Header Logo -->
+            <div class="text-center mb-5">
+                <div class="relative inline-block">
+                    <div class="absolute inset-0 bg-indigo-500/20 blur-xl rounded-full"></div>
+                    <img src="CBT%20Garuda.png" alt="Logo CBT" class="relative w-16 h-16 object-contain rounded-2xl bg-white p-1.5 mx-auto mb-2.5 border border-slate-200/80 shadow-md animate-float-slow">
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Portal Ujian Digital
+                </div>
+                <h1 id="login-judul-ujian" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">CBT Nusantara Pro</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Masukkan identitas dan Token Sesi untuk memulai ujian</p>
             </div>
 
             <!-- Banner Pengumuman di Login -->
@@ -69,28 +154,38 @@
                 <span id="login-pengumuman-text"></span>
             </div>
 
-            <form onsubmit="handleStudentLogin(event)" class="space-y-3.5">
+            <!-- Form Login Siswa -->
+            <form onsubmit="handleStudentLogin(event)" class="space-y-3">
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nama Lengkap</label>
-                    <input type="text" id="stu-nama" required placeholder="Nama sesuai absensi"
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">NISN</label>
-                        <input type="text" id="stu-nisn" required placeholder="Nomor NISN"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Kelas</label>
-                        <input type="text" id="stu-kelas" required placeholder="Mis: 7A / 10A"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm uppercase outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Nama Lengkap</label>
+                    <div class="relative">
+                        <i class="ph-bold ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="stu-nama" required autocomplete="name" placeholder="Nama sesuai absensi"
+                            class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Jenjang</label>
-                        <select id="stu-jenjang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">NISN</label>
+                        <div class="relative">
+                            <i class="ph-bold ph-identification-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="stu-nisn" required inputmode="numeric" placeholder="Nomor NISN"
+                                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm font-mono outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Kelas</label>
+                        <div class="relative">
+                            <i class="ph-bold ph-chalkboard absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="stu-kelas" required placeholder="Mis: 7A / 10A"
+                                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm uppercase outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Jenjang</label>
+                        <select id="stu-jenjang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500 transition">
                             <option value="SD">SD</option>
                             <option value="SMP" selected>SMP</option>
                             <option value="SMA">SMA</option>
@@ -99,20 +194,28 @@
                     <div>
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Token Ujian</label>
                         <input type="text" id="stu-token" required placeholder="TOKEN"
-                            class="w-full px-4 py-2.5 rounded-xl border border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-900/20 text-sm font-mono font-bold uppercase tracking-widest text-center outline-none focus:ring-2 focus:ring-indigo-500">
+                            class="w-full px-3.5 py-2.5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-900/25 text-sm font-mono font-bold uppercase tracking-widest text-center text-indigo-700 dark:text-indigo-300 outline-none focus:ring-2 focus:ring-indigo-500 transition">
                     </div>
                 </div>
 
-                <button type="submit" id="btn-mulai-ujian" class="w-full mt-2 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition active:scale-[0.98] flex items-center justify-center gap-2">
-                    <i class="ph-bold ph-play-circle text-lg"></i> Mulai Ujian
+                <button type="submit" id="btn-mulai-ujian" class="btn-shimmer w-full mt-2 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-play-circle text-lg"></i> Mulai Ujian Sekarang
                 </button>
             </form>
 
-            <div id="login-error" class="hidden mt-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-xs text-rose-600 dark:text-rose-400 font-semibold text-center"></div>
+            <div id="login-error" class="hidden mt-3.5 p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-xs text-rose-600 dark:text-rose-400 font-semibold text-center animate-fade-in-up"></div>
 
-            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                <a href="admin.html" class="hover:text-indigo-600 font-semibold flex items-center gap-1"><i class="ph-bold ph-shield-check"></i> Panel Admin/Guru</a>
-                <button onclick="toggleDarkMode()" class="hover:text-indigo-600 flex items-center gap-1"><i id="theme-icon-login" class="ph-fill ph-moon"></i> Tema</button>
+            <!-- Footer Mini + Info Keamanan -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                <a href="admin.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold flex items-center gap-1 transition">
+                    <i class="ph-bold ph-shield-check"></i> Panel Admin/Guru
+                </a>
+                <span class="hidden sm:inline-flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                    <i class="ph-fill ph-lock-simple"></i> Anti-Curang Aktif
+                </span>
+                <button type="button" onclick="toggleDarkMode()" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1 transition">
+                    <i id="theme-icon-login" class="ph-fill ph-moon"></i> Tema
+                </button>
             </div>
         </div>
     </div>
@@ -179,13 +282,13 @@
 
                     <!-- TOMBOL NAVIGASI BAWAH -->
                     <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                        <button onclick="prevSoal()" id="btn-prev" class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-sm font-semibold flex items-center gap-1.5 disabled:opacity-40">
+                        <button onclick="prevSoal()" id="btn-prev" class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-sm font-semibold flex items-center gap-1.5 disabled:opacity-40 transition">
                             <i class="ph-bold ph-arrow-left"></i> Sebelumnya
                         </button>
-                        <button onclick="nextSoal()" id="btn-next" class="px-4 sm:px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm">
+                        <button onclick="nextSoal()" id="btn-next" class="px-4 sm:px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
                             Selanjutnya <i class="ph-bold ph-arrow-right"></i>
                         </button>
-                        <button onclick="confirmSubmitExam()" id="btn-finish-inline" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm">
+                        <button onclick="confirmSubmitExam()" id="btn-finish-inline" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
                             <i class="ph-bold ph-check-circle text-lg"></i> Selesai Ujian
                         </button>
                     </div>
@@ -204,7 +307,7 @@
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Ragu</span>
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Kosong</span>
                 </div>
-                <button onclick="confirmSubmitExam()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2">
+                <button onclick="confirmSubmitExam()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
                     <i class="ph-bold ph-paper-plane-right"></i> Kumpulkan Ujian
                 </button>
             </aside>
@@ -212,8 +315,11 @@
     </div>
 
     <!-- 3. HALAMAN SELESAI -->
-    <div id="finish-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-mesh">
-        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-5 animate-scale-in">
+    <div id="finish-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-mesh relative overflow-hidden">
+        <i class="ph-duotone ph-trophy edu-icon text-8xl text-amber-500 top-[15%] left-[12%] animate-float-slow hidden sm:block"></i>
+        <i class="ph-duotone ph-seal-check edu-icon text-7xl text-emerald-500 bottom-[15%] right-[12%] animate-float-delayed hidden sm:block"></i>
+
+        <div class="relative z-10 w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-5 animate-fade-in-up">
             <div class="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center mx-auto">
                 <i class="ph-fill ph-check-circle text-5xl"></i>
             </div>
@@ -229,7 +335,7 @@
             <div id="finish-hidden-score" class="hidden p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300 font-semibold">
                 Jawaban Anda telah tersimpan dengan aman di server. Nilai akan diumumkan oleh guru/panitia.
             </div>
-            <button onclick="location.reload()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm">
+            <button onclick="location.reload()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm transition active:scale-[0.98]">
                 Kembali ke Halaman Awal
             </button>
         </div>
@@ -249,7 +355,7 @@
 
     <!-- MODAL PERINGATAN PENGAWAS -->
     <div id="modal-warning" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] hidden items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-amber-400 space-y-4 animate-scale-in">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-amber-400 space-y-4 animate-fade-in-up">
             <i class="ph-fill ph-warning text-5xl text-amber-500"></i>
             <h3 class="font-display font-bold text-lg">Peringatan Pengawas!</h3>
             <p id="warning-message-text" class="text-sm text-slate-600 dark:text-slate-300 font-medium"></p>
@@ -284,12 +390,15 @@
         let timerSeconds = 3600, timerInterval = null, monitorInterval = null;
         let pelanggaran = 0, isLocked = false, examStarted = false, lastWarningShown = '';
 
-        // Dark mode
+        // Dark mode (Otomatis ikut preferensi jika belum diset)
         if (localStorage.getItem('cbt_stu_theme') === 'dark') document.documentElement.classList.add('dark');
         function syncThemeIcons() {
             const isDark = document.documentElement.classList.contains('dark');
             const cls = isDark ? 'ph-fill ph-sun text-amber-400' : 'ph-fill ph-moon';
-            ['theme-icon-login', 'theme-icon-exam'].forEach(id => { const el = document.getElementById(id); if (el) el.className = cls + (id === 'theme-icon-exam' ? ' text-lg' : ''); });
+            ['theme-icon-login', 'theme-icon-exam'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = cls + (id === 'theme-icon-exam' ? ' text-lg' : '');
+            });
         }
         syncThemeIcons();
         function toggleDarkMode() {
@@ -323,7 +432,6 @@
             return a;
         }
 
-        // Load Pengaturan Global saat halaman dibuka
         async function fetchGlobalConfig() {
             try {
                 const { data } = await supabaseClient.from('pengaturan').select('*').eq('id', 1).maybeSingle();
@@ -348,7 +456,7 @@
         }
         fetchGlobalConfig();
 
-        // ================= LOGIN SISWA & DETEKSI JADWAL/TOKEN =================
+        // ================= LOGIN SISWA =================
         async function handleStudentLogin(e) {
             e.preventDefault();
             const errEl = document.getElementById('login-error');
@@ -364,7 +472,6 @@
             try {
                 await fetchGlobalConfig();
 
-                // 1. Cek Token di tabel jadwal_ujian (per Mapel) terlebih dahulu
                 let matchedJadwal = null;
                 try {
                     const { data: jData } = await supabaseClient.from('jadwal_ujian')
@@ -380,27 +487,14 @@
                         token: token
                     };
                 } else if (globalConfig.token_aktif && token === String(globalConfig.token_aktif).toUpperCase()) {
-                    // 2. Fallback ke Token Global di Pengaturan
-                    activeSession = {
-                        mapel: 'UMUM',
-                        judul: globalConfig.judul_ujian,
-                        durasi: Number(globalConfig.durasi_menit) || 60,
-                        token: token
-                    };
+                    activeSession = { mapel: 'UMUM', judul: globalConfig.judul_ujian, durasi: Number(globalConfig.durasi_menit) || 60, token: token };
                 } else if (!globalConfig.token_aktif) {
-                    // 3. Jika token global kosong dan jadwal tidak cocok, izinkan mode bebas (sesuai token soal)
-                    activeSession = {
-                        mapel: 'UMUM',
-                        judul: globalConfig.judul_ujian,
-                        durasi: Number(globalConfig.durasi_menit) || 60,
-                        token: token
-                    };
+                    activeSession = { mapel: 'UMUM', judul: globalConfig.judul_ujian, durasi: Number(globalConfig.durasi_menit) || 60, token: token };
                 } else {
                     errEl.textContent = 'Token Ujian tidak valid atau sesi sudah ditutup!';
                     errEl.classList.remove('hidden'); btn.disabled = false; return;
                 }
 
-                // Cek batasan 1x per NISN/Token
                 if (globalConfig.batasi_nisn) {
                     const { data: existing } = await supabaseClient.from('hasil_ujian')
                         .select('id').eq('nisn', nisn).eq('token', token).maybeSingle();
@@ -410,23 +504,18 @@
                     }
                 }
 
-                // Ambil Soal Aktif
                 const { data: rawSoal, error: sErr } = await supabaseClient.from('bank_soal').select('*').order('id', { ascending: true });
                 if (sErr) throw sErr;
 
                 let filtered = (rawSoal || []).filter(s => {
                     if (s.is_archived) return false;
-                    // Filter Mapel jika dari Jadwal Ujian
                     if (activeSession.mapel !== 'UMUM' && s.mapel && String(s.mapel).toUpperCase() !== 'UMUM') {
                         if (String(s.mapel).toUpperCase() !== activeSession.mapel) return false;
                     }
-                    // Filter Jenjang
                     const sj = String(s.jenjang || 'SEMUA').toUpperCase();
                     if (sj !== 'SEMUA' && sj !== jenjang) return false;
-                    // Filter Token (jika soal dikunci ke token tertentu)
                     const st = String(s.token || '').trim().toUpperCase();
                     if (st && st !== token) return false;
-                    // Filter Kelas
                     const sk = String(s.kelas || 'SEMUA').trim().toUpperCase();
                     if (sk !== 'SEMUA' && sk !== '') {
                         const allowed = sk.split(',').map(x => x.trim());
@@ -440,7 +529,6 @@
                     errEl.classList.remove('hidden'); btn.disabled = false; return;
                 }
 
-                // Acak Soal / Opsi
                 if (globalConfig.acak_soal) filtered = shuffleArray(filtered);
                 if (globalConfig.acak_opsi) {
                     filtered = filtered.map(s => {
@@ -456,7 +544,6 @@
                 timerSeconds = activeSession.durasi * 60;
                 examStarted = true;
 
-                // Pulihkan jawaban sementara jika refresh (opsional)
                 const savedKey = `cbt_draft_${nisn}_${token}`;
                 const saved = localStorage.getItem(savedKey);
                 if (saved) { try { answers = JSON.parse(saved); } catch {} }
@@ -594,7 +681,7 @@
             }, 1000);
         }
 
-        // ================= ANTI-CURANG & MONITORING REAL-TIME =================
+        // ================= ANTI-CURANG & MONITORING =================
         document.addEventListener('visibilitychange', () => {
             if (document.hidden && examStarted && !isLocked) registerViolation('Terdeteksi keluar tab / berpindah aplikasi!');
         });
@@ -627,7 +714,6 @@
         async function syncMonitoring(reasonOverride = null) {
             if (!examStarted) return;
             try {
-                // Upsert status peserta ke monitoring_ujian
                 await supabaseClient.from('monitoring_ujian').upsert([{
                     nisn: student.nisn, token: student.token, nama: student.nama,
                     kelas: student.kelas, jenjang: student.jenjang, mapel: activeSession.mapel,
@@ -637,7 +723,6 @@
                     updated_at: new Date().toISOString()
                 }], { onConflict: 'nisn,token' });
 
-                // Cek instruksi dari Pengawas & Pengumuman Global
                 const [{ data: mon }, { data: cfg }] = await Promise.all([
                     supabaseClient.from('monitoring_ujian').select('*').eq('nisn', student.nisn).eq('token', student.token).maybeSingle(),
                     supabaseClient.from('pengaturan').select('pengumuman').eq('id', 1).maybeSingle()
