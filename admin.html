@@ -68,7 +68,6 @@
                         radial-gradient(at 0% 100%, rgba(30,58,138,0.28) 0px, transparent 50%);
         }
 
-        /* Skala 90% & Animasi Login Edukasi (Senada dengan index.html) */
         .login-scale-90 {
             transform: scale(0.9);
             transform-origin: center center;
@@ -603,11 +602,36 @@
                     </div>
                 </section>
 
-                <!-- TAB: PENGATURAN -->
-                <section id="tab-pengaturan" class="hidden animate-fade-in-up">
+                <!-- TAB: PENGATURAN (SUDAH DITAMBAH TOKEN OTOMATIS 3 MENIT) -->
+                <section id="tab-pengaturan" class="hidden animate-fade-in-up space-y-6">
+                    <!-- KARTU TOKEN OTOMATIS 3 MENIT -->
+                    <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl p-6 shadow-xl border border-blue-800/60 max-w-2xl relative overflow-hidden">
+                        <div class="pointer-events-none absolute -right-12 -top-12 w-40 h-40 bg-sky-500/20 rounded-full blur-2xl"></div>
+                        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase tracking-wider mb-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Token Otomatis Aktif (3 Menit)
+                                </div>
+                                <h3 class="font-display text-sm font-bold text-sky-100">Token Ujian Saat Ini</h3>
+                                <div class="flex items-center gap-3 mt-1.5">
+                                    <span id="live-auto-token" class="font-mono text-3xl sm:text-4xl font-extrabold tracking-[0.22em] text-amber-300 select-all">------</span>
+                                    <button type="button" onclick="copyLiveToken()" title="Salin Token" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition active:scale-95">
+                                        <i class="ph-bold ph-copy text-lg"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-sky-200/80 mt-2">Otomatis berubah setiap 3 menit dan langsung sinkron dengan halaman login siswa.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-5 py-3.5 text-center shrink-0">
+                                <div class="text-[10px] uppercase tracking-wider text-sky-200 font-semibold">Berubah Dalam</div>
+                                <div id="live-token-countdown" class="font-mono text-2xl font-extrabold text-white mt-0.5">03:00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FORM PENGATURAN -->
                     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm max-w-2xl">
                         <h2 class="font-display text-lg font-bold mb-1">Pengaturan Ujian &amp; Keamanan</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Atur judul ujian, durasi timer, token aktif, batas toleransi pelanggaran (auto-lock + alarm keras), dan aturan pengerjaan.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Atur judul ujian, durasi timer, token cadangan manual, batas toleransi pelanggaran (auto-lock + alarm keras), dan aturan pengerjaan.</p>
                         <form onsubmit="savePengaturan(event)" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Judul Ujian</label>
@@ -619,8 +643,8 @@
                                     <input type="number" id="cfg-durasi" required min="5" max="300" value="60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Token Aktif (Opsional)</label>
-                                    <input type="text" id="cfg-token" placeholder="Kosong = Bebas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm uppercase font-mono outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Token Cadangan (Manual)</label>
+                                    <input type="text" id="cfg-token" placeholder="Otomatis 3 Menit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm uppercase font-mono outline-none focus:ring-2 focus:ring-indigo-500">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold uppercase text-rose-600 dark:text-rose-400 mb-1">Batas Toleransi (Lock)</label>
@@ -640,35 +664,28 @@
             </main>
         </div>
     </div>
-    <!-- MODAL POPUP TAMBAH / EDIT SOAL -->
-    <div id="modal-soal" class="no-print fixed inset-0 bg-black/60 backdrop-blur-xs z-[95] hidden items-center justify-center p-3 sm:p-5">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 animate-scale-in overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/70 dark:bg-slate-800/40">
-                <div>
-                    <h2 id="form-soal-title" class="font-display text-lg font-bold">Tambah Soal Baru</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Mendukung format teks lengkap, pangkat/kuadrat, gambar, audio, opsi E (SMA), &amp; multi-kunci jawaban.</p>
-                </div>
-                <button type="button" onclick="closeSoalModal()" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition">
-                    <i class="ph-bold ph-x text-xl"></i>
-                </button>
+    <!-- MODAL TAMBAH / EDIT SOAL -->
+    <div id="modal-soal" class="no-print fixed inset-0 bg-black/60 backdrop-blur-xs z-[90] hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 animate-scale-in overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+                <h3 id="modal-soal-title" class="font-display font-bold text-base">Tambah Soal Baru</h3>
+                <button type="button" onclick="closeSoalModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i class="ph-bold ph-x text-lg"></i></button>
             </div>
-
-            <form id="form-soal" onsubmit="saveSoal(event)" class="flex-1 overflow-y-auto p-6 space-y-5">
-                <input type="hidden" id="edit-soal-id" value="">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <form onsubmit="saveSoal(event)" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <input type="hidden" id="soal-edit-id">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Tipe Soal</label>
-                        <select id="soal-type" onchange="toggleSoalFields()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Tipe Soal</label>
+                        <select id="soal-type" onchange="renderSoalFormInputs()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none">
                             <option value="pg">Pilihan Ganda (PG)</option>
-                            <option value="pgk">PG Kompleks (Multi Jawaban)</option>
-                            <option value="bs">Benar / Salah (BS)</option>
+                            <option value="pgk">PG Kompleks (&gt;1 Benar)</option>
+                            <option value="bs">Benar / Salah</option>
                             <option value="isian">Isian Singkat</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Jenjang</label>
-                        <select id="soal-jenjang" onchange="toggleOpsiEVisibility()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Jenjang</label>
+                        <select id="soal-jenjang" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none">
                             <option value="SEMUA">SEMUA</option>
                             <option value="SD">SD</option>
                             <option value="SMP">SMP</option>
@@ -676,107 +693,68 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Kelas (Pisah Koma)</label>
-                        <input type="text" id="soal-kelas" placeholder="SEMUA (7A,7B)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm uppercase outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Kelas (Opsional)</label>
+                        <input type="text" id="soal-kelas" placeholder="SEMUA / 7A,7B" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs uppercase outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Token (Opsional)</label>
-                        <input type="text" id="soal-token" placeholder="Semua Token" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm uppercase font-mono outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Link Gambar Utama</label>
-                        <input type="url" id="soal-image" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Token (Opsional)</label>
+                        <input type="text" id="soal-token" placeholder="Kosong = Umum" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs uppercase font-mono outline-none">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1.5">Pertanyaan / Wacana Soal</label>
-                    <div class="rte-wrapper" data-rte="soal-text-editor">
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Teks Pertanyaan</label>
+                    <div class="rte-wrapper">
                         <div class="rte-toolbar">
-                            <button type="button" class="rte-btn" title="Tebal (Bold)" onclick="execRte('soal-text-editor', 'bold')"><b>B</b></button>
-                            <button type="button" class="rte-btn" title="Miring (Italic)" onclick="execRte('soal-text-editor', 'italic')"><i>I</i></button>
-                            <button type="button" class="rte-btn" title="Garis Bawah (Underline)" onclick="execRte('soal-text-editor', 'underline')"><u>U</u></button>
-                            <button type="button" class="rte-btn" title="Teks Dicoret (Strikethrough)" onclick="execRte('soal-text-editor', 'strikeThrough')"><s>S</s></button>
-                            <span class="w-px h-5 bg-slate-300 dark:bg-slate-700 mx-1 self-center"></span>
-                            <button type="button" class="rte-btn" title="Pangkat / Kuadrat (Superscript)" onclick="execRte('soal-text-editor', 'superscript')">x<sup>2</sup></button>
-                            <button type="button" class="rte-btn" title="Indeks Bawah (Subscript)" onclick="execRte('soal-text-editor', 'subscript')">x<sub>2</sub></button>
-                            <span class="w-px h-5 bg-slate-300 dark:bg-slate-700 mx-1 self-center"></span>
-                            <button type="button" class="rte-btn gap-1" title="Insert Gambar (URL)" onclick="insertRteImage('soal-text-editor')"><i class="ph-bold ph-image text-sm"></i> Gambar</button>
-                            <button type="button" class="rte-btn gap-1" title="Insert Audio (URL .mp3/.wav)" onclick="insertRteAudio('soal-text-editor')"><i class="ph-bold ph-speaker-high text-sm"></i> Audio</button>
+                            <button type="button" onclick="execRte('bold')" class="rte-btn" title="Tebal">B</button>
+                            <button type="button" onclick="execRte('italic')" class="rte-btn italic" title="Miring">I</button>
+                            <button type="button" onclick="execRte('underline')" class="rte-btn underline" title="Garis Bawah">U</button>
+                            <button type="button" onclick="execRte('insertUnorderedList')" class="rte-btn" title="List"><i class="ph-bold ph-list-bullets"></i></button>
                         </div>
-                        <div id="soal-text-editor" class="rte-editor" contenteditable="true" data-placeholder="Ketik teks pertanyaan atau wacana soal di sini..."></div>
+                        <div id="soal-text-editor" contenteditable="true" data-placeholder="Tulis pertanyaan di sini..." class="rte-editor"></div>
                     </div>
                 </div>
 
-                <div id="pg-options-group" class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">Opsi Jawaban (A – D, serta E untuk SMA / Opsional)</label>
-                    </div>
-                    <div class="grid grid-cols-1 gap-3" id="pg-options-list"></div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">URL Gambar Soal (Opsional)</label>
+                    <input type="url" id="soal-image" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none">
                 </div>
 
-                <div id="bs-statements-group" class="hidden space-y-2.5">
-                    <p class="text-xs text-slate-500 font-medium">Isi maksimal 3 pernyataan beserta kunci masing-masing (Benar / Salah):</p>
-                    <div class="flex gap-2 items-center"><input type="text" id="bs-s1" placeholder="Pernyataan 1 (S1)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none"><select id="bs-k1" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold"><option value="B">Benar</option><option value="S">Salah</option></select></div>
-                    <div class="flex gap-2 items-center"><input type="text" id="bs-s2" placeholder="Pernyataan 2 (S2)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none"><select id="bs-k2" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold"><option value="B">Benar</option><option value="S">Salah</option></select></div>
-                    <div class="flex gap-2 items-center"><input type="text" id="bs-s3" placeholder="Pernyataan 3 (S3)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none"><select id="bs-k3" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold"><option value="B">Benar</option><option value="S">Salah</option></select></div>
-                </div>
+                <div id="soal-dynamic-inputs" class="space-y-3"></div>
 
-                <div id="answer-key-wrapper" class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/60 space-y-2">
-                    <label class="block text-xs font-semibold uppercase text-indigo-700 dark:text-indigo-300">Kunci Jawaban</label>
-                    <div id="key-checkboxes-wrap" class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="text-xs text-slate-500 mr-1">Klik cepat (bisa pilih 1–3):</span>
-                        <button type="button" onclick="toggleQuickKey('A')" id="qkey-A" class="qkey-btn w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 font-bold text-xs transition">A</button>
-                        <button type="button" onclick="toggleQuickKey('B')" id="qkey-B" class="qkey-btn w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 font-bold text-xs transition">B</button>
-                        <button type="button" onclick="toggleQuickKey('C')" id="qkey-C" class="qkey-btn w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 font-bold text-xs transition">C</button>
-                        <button type="button" onclick="toggleQuickKey('D')" id="qkey-D" class="qkey-btn w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 font-bold text-xs transition">D</button>
-                        <button type="button" onclick="toggleQuickKey('E')" id="qkey-E" class="qkey-btn w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 font-bold text-xs transition">E</button>
-                    </div>
-                    <input type="text" id="soal-key" required placeholder="Contoh: A atau multi: A,C,E" oninput="syncQuickKeyButtons()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-semibold uppercase outline-none focus:ring-2 focus:ring-indigo-500">
-                    <p id="soal-key-hint" class="text-[11px] text-slate-500 dark:text-slate-400">Untuk 1 jawaban isi misal <b>A</b>. Untuk 2–3 jawaban pisahkan dengan koma (misal: <b>A,C</b> atau <b>A,C,E</b>).</p>
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeSoalModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Batal</button>
+                    <button type="submit" id="btn-save-soal" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                        <i class="ph-bold ph-floppy-disk"></i> Simpan Soal
+                    </button>
                 </div>
             </form>
-
-            <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-end gap-2.5 shrink-0">
-                <button type="button" onclick="closeSoalModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-xs font-semibold transition">Batal</button>
-                <button type="submit" form="form-soal" id="btn-save-soal" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition active:scale-95 flex items-center gap-2">
-                    <i class="ph-bold ph-floppy-disk text-lg"></i> <span id="btn-save-label">Simpan Soal ke Supabase</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL KIRIM PERINGATAN KE SISWA -->
-    <div id="modal-peringatan" class="no-print fixed inset-0 bg-black/50 backdrop-blur-xs z-[90] hidden items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 animate-scale-in">
-            <h3 class="font-display font-bold text-lg mb-1 flex items-center gap-2"><i class="ph-fill ph-megaphone text-amber-500"></i> Kirim Peringatan</h3>
-            <p id="modal-peringatan-target" class="text-xs text-slate-500 mb-4"></p>
-            <input type="hidden" id="peringatan-nisn">
-            <input type="hidden" id="peringatan-token">
-            <textarea id="peringatan-pesan" rows="3" placeholder="Contoh: Harap fokus ke layar ujian, jangan menoleh atau membuka tab lain!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-amber-500 mb-4"></textarea>
-            <div class="flex justify-end gap-2">
-                <button onclick="closePeringatanModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Batal</button>
-                <button onclick="submitKirimPeringatan()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold">Kirim Sekarang</button>
-            </div>
         </div>
     </div>
 
     <!-- MODAL KUNCI PESERTA MANUAL -->
-    <div id="modal-manual-lock" class="no-print fixed inset-0 bg-black/50 backdrop-blur-xs z-[90] hidden items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 animate-scale-in">
-            <h3 class="font-display font-bold text-lg mb-1 flex items-center gap-2"><i class="ph-fill ph-lock-key text-rose-500"></i> Kunci Peserta Manual</h3>
-            <p class="text-xs text-slate-500 mb-4">Kunci layar peserta secara langsung. Alarm keras akan berbunyi di perangkat siswa.</p>
+    <div id="modal-manual-lock" class="no-print fixed inset-0 bg-black/60 backdrop-blur-xs z-[95] hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 animate-scale-in">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-rose-600 flex items-center gap-2"><i class="ph-fill ph-lock-key"></i> Kunci Peserta Manual</h3>
+                <button type="button" onclick="closeManualLockModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i class="ph-bold ph-x"></i></button>
+            </div>
             <form onsubmit="submitManualLock(event)" class="space-y-3">
-                <input type="text" id="lock-nama" required placeholder="Nama Peserta" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none">
-                <div class="grid grid-cols-2 gap-3">
-                    <input type="text" id="lock-nisn" required placeholder="NISN" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none">
-                    <input type="text" id="lock-kelas" placeholder="Kelas (Mis: 7A)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm uppercase outline-none">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">NISN Peserta</label>
+                    <input type="text" id="lock-nisn" required placeholder="Masukkan NISN" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono outline-none">
                 </div>
-                <input type="text" id="lock-token" required placeholder="Token Ujian (Mis: DEMO26)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm uppercase font-mono outline-none">
-                <input type="text" id="lock-alasan" required placeholder="Alasan (Mis: Terindikasi membuka buku/HP)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none">
-                <div class="flex justify-end gap-2 pt-2">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Token Ujian</label>
+                    <input type="text" id="lock-token" required placeholder="TOKEN" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono uppercase outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Alasan Penguncian</label>
+                    <input type="text" id="lock-reason" required placeholder="Contoh: Membuka catatan / tab lain" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeManualLockModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Kunci Peserta</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Kunci Sekarang</button>
                 </div>
             </form>
         </div>
@@ -788,841 +766,734 @@
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpZWV5aGR0ZnRsYW95Zm5yYnN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MDY5NzcsImV4cCI6MjExNDA4Mjk3N30.GAiCdy6rnwVprT-fgOKYDJlmA3b7TKAZkxhv3UJ-1y4';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // ================= KEAMANAN LOGIN TERPADU (SHA-256 + ANTI BRUTE-FORCE) =================
-        // Default Login Admin:
-        // Username : admin
-        // Password : AdminCBT2026!
-        const AUTH_SALT = 'cbt_nusantara_pro_salt_2026';
-        const ADMIN_USERNAME = 'admin';
-        const MAX_LOGIN_ATTEMPTS = 5;
-        const LOCKOUT_SECONDS = 60;
+        // Kredensial Default Admin (SHA-256)
+        // username: admin | password: admin123
+        const DEFAULT_ADMIN_USER = 'admin';
+        const DEFAULT_ADMIN_PASS_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
 
-        async function sha256Hex(text) {
-            const data = new TextEncoder().encode(text);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        async function sha256(str) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
-        function toggleAdminPassword() {
-            const input = document.getElementById('admin-password-input');
-            const icon = document.getElementById('icon-toggle-pw');
-            const isPw = input.type === 'password';
-            input.type = isPw ? 'text' : 'password';
-            icon.className = isPw ? 'ph-bold ph-eye-slash text-base' : 'ph-bold ph-eye text-base';
-        }
-
-        function checkLockoutStatus() {
-            const until = Number(sessionStorage.getItem('cbt_login_lock_until') || 0);
-            const remaining = Math.ceil((until - Date.now()) / 1000);
-            const err = document.getElementById('admin-login-error');
-            const btn = document.getElementById('btn-admin-login');
-            if (remaining > 0) {
-                btn.disabled = true;
-                err.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${remaining} detik.`;
-                err.classList.remove('hidden');
-                return true;
-            }
-            btn.disabled = false;
-            return false;
-        }
-
-        function enterDashboard() {
-            document.getElementById('admin-login-screen').classList.add('hidden');
-            const dash = document.getElementById('admin-dashboard');
-            dash.classList.remove('hidden');
-            dash.classList.add('flex');
-            switchTab('overview');
-            refreshAllData();
-            loadPengaturan();
-            toggleMonitoringAutoRefresh();
-        }
-
-        async function handleAdminLogin(e) {
-            e.preventDefault();
-            if (checkLockoutStatus()) return;
-
-            const username = document.getElementById('admin-username-input').value.trim();
-            const password = document.getElementById('admin-password-input').value;
-            const err = document.getElementById('admin-login-error');
-            const btn = document.getElementById('btn-admin-login');
-
-            btn.disabled = true;
-            try {
-                const expectedHash = await sha256Hex(AUTH_SALT + 'AdminCBT2026!');
-                const inputHash = await sha256Hex(AUTH_SALT + password);
-
-                // 1. Cek akun Admin utama
-                let isAuthenticated = (username.toLowerCase() === ADMIN_USERNAME && inputHash === expectedHash);
-
-                // 2. Fallback opsional: cek ke tabel akun_guru di Supabase jika tersedia
-                if (!isAuthenticated) {
-                    try {
-                        const { data: guru } = await supabaseClient
-                            .from('akun_guru')
-                            .select('id, username, password_hash')
-                            .eq('username', username)
-                            .maybeSingle();
-                        if (guru && (guru.password_hash === inputHash || guru.password_hash === password)) {
-                            isAuthenticated = true;
-                        }
-                    } catch (_) {}
-                }
-
-                if (isAuthenticated) {
-                    sessionStorage.removeItem('cbt_login_attempts');
-                    sessionStorage.removeItem('cbt_login_lock_until');
-                    sessionStorage.setItem('cbt_auth_session', '1');
-                    enterDashboard();
-                } else {
-                    const attempts = Number(sessionStorage.getItem('cbt_login_attempts') || 0) + 1;
-                    sessionStorage.setItem('cbt_login_attempts', String(attempts));
-                    if (attempts >= MAX_LOGIN_ATTEMPTS) {
-                        sessionStorage.setItem('cbt_login_lock_until', String(Date.now() + LOCKOUT_SECONDS * 1000));
-                        sessionStorage.setItem('cbt_login_attempts', '0');
-                        checkLockoutStatus();
-                    } else {
-                        err.textContent = `Username atau password salah! (${attempts}/${MAX_LOGIN_ATTEMPTS})`;
-                        err.classList.remove('hidden');
-                    }
-                }
-            } catch (ex) {
-                err.textContent = 'Terjadi kesalahan saat memverifikasi login.';
-                err.classList.remove('hidden');
-            } finally {
-                if (!checkLockoutStatus()) btn.disabled = false;
-            }
-        }
-
-        function logoutAdmin() {
-            sessionStorage.removeItem('cbt_auth_session');
-            location.reload();
-        }
-
-        // Auto-masuk jika sesi masih aktif di tab ini
-        document.addEventListener('DOMContentLoaded', () => {
-            if (sessionStorage.getItem('cbt_auth_session') === '1') enterDashboard();
-        });
-
-        // ================= STATE & NAVIGASI DASHBOARD =================
-        let hasilData = [], soalData = [], monitoringData = [];
+        // State Global
+        let allHasil = [], allSoal = [], allMonitoring = [];
+        let hasilJenjangFilter = 'SEMUA', hasilKelasFilter = 'SEMUA';
+        let analisisJenjangFilter = 'SEMUA', analisisKelasFilter = 'SEMUA', analisisMode = 'siswa';
+        let pagination = {
+            hasil: { page: 1, perPage: 10 },
+            analisis: { page: 1, perPage: 10 },
+            soal: { page: 1, perPage: 10 },
+            arsip: { page: 1, perPage: 10 }
+        };
         let chartAvgKelas = null, chartDistNilai = null;
-        let currentTab = 'overview';
-        let monitoringInterval = null;
+        let monitoringTimer = null;
 
-        let hasilFilter = { jenjang: 'SD', kelas: 'SEMUA' };
-        let analisisFilter = { jenjang: 'SD', kelas: 'SEMUA', mode: 'siswa' };
-
-        const tableState = {
-            hasil: { page: 1, perPage: 10, query: '' },
-            analisis: { page: 1, perPage: 10, query: '' },
-            soal: { page: 1, perPage: 10, query: '' },
-            arsip: { page: 1, perPage: 10, query: '' }
-        };
-
-        const tabTitles = {
-            overview: 'Ringkasan', monitoring: 'Monitoring Ujian', terkunci: 'Kunci Peserta Didik',
-            hasil: 'Rekap Hasil', analisis: 'Analisis Soal', leaderboard: 'Leaderboard',
-            soal: 'Bank Soal', arsip: 'Arsip Soal', pengaturan: 'Pengaturan'
-        };
-
+        // ================= TEMA & UI =================
         if (localStorage.getItem('cbt_admin_theme') === 'dark') document.documentElement.classList.add('dark');
-        if (localStorage.getItem('cbt_sidebar_collapsed') === '1') {
-            document.addEventListener('DOMContentLoaded', () => {
-                const sb = document.getElementById('admin-sidebar');
-                if (sb) sb.classList.add('collapsed');
-            });
-        }
-        function updateThemeIcon() {
+        function syncThemeIcon() {
             const isDark = document.documentElement.classList.contains('dark');
-            const ic = document.getElementById('theme-icon');
-            if (ic) ic.className = isDark ? 'ph-fill ph-sun text-amber-400 text-lg' : 'ph-fill ph-moon text-lg';
+            const el = document.getElementById('theme-icon');
+            if (el) el.className = isDark ? 'ph-fill ph-sun text-lg text-amber-400' : 'ph-fill ph-moon text-lg';
         }
-        updateThemeIcon();
-
+        syncThemeIcon();
         function toggleDarkMode() {
             const isDark = document.documentElement.classList.toggle('dark');
             localStorage.setItem('cbt_admin_theme', isDark ? 'dark' : 'light');
-            updateThemeIcon();
-            if (currentTab === 'overview') renderCharts();
+            syncThemeIcon();
+            renderOverviewCharts();
         }
-        function toggleSidebarCollapse() {
-            const sb = document.getElementById('admin-sidebar');
-            const collapsed = sb.classList.toggle('collapsed');
-            localStorage.setItem('cbt_sidebar_collapsed', collapsed ? '1' : '0');
+
+        function showToast(msg, type = 'success') {
+            const c = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg text-white animate-fade-in-up ${type==='error'?'bg-rose-600':type==='info'?'bg-indigo-600':'bg-emerald-600'}`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => el.remove(), 3200);
         }
+
+        function toggleAdminPassword() {
+            const inp = document.getElementById('admin-password-input');
+            const icon = document.getElementById('icon-toggle-pw');
+            if (inp.type === 'password') { inp.type = 'text'; icon.className = 'ph-bold ph-eye-slash text-base'; }
+            else { inp.type = 'password'; icon.className = 'ph-bold ph-eye text-base'; }
+        }
+
         function toggleMobileSidebar() {
             document.getElementById('admin-sidebar').classList.toggle('-translate-x-full');
             document.getElementById('mobile-sidebar-overlay').classList.toggle('hidden');
         }
-
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const colors = { success: 'bg-emerald-600 text-white shadow-emerald-500/25', error: 'bg-rose-600 text-white shadow-rose-500/25', info: 'bg-indigo-600 text-white shadow-indigo-500/25' };
-            const icons = { success: 'ph-fill ph-check-circle', error: 'ph-fill ph-warning-circle', info: 'ph-fill ph-info' };
-            const el = document.createElement('div');
-            el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold animate-fade-in-up ${colors[type] || colors.info}`;
-            el.innerHTML = `<i class="${icons[type] || icons.info} text-lg"></i><span>${message}</span>`;
-            container.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all 0.25s ease'; setTimeout(() => el.remove(), 250); }, 3000);
+        function toggleSidebarCollapse() {
+            document.getElementById('admin-sidebar').classList.toggle('collapsed');
         }
 
         function expandSearch(key) {
-            const wrapper = document.querySelector(`[data-search-wrapper="${key}"]`);
-            const input = document.getElementById(`filter-${key}`);
-            if (!wrapper || !input) return;
-            wrapper.classList.add('expanded', 'border-indigo-500');
-            setTimeout(() => input.focus(), 100);
+            const wrap = document.querySelector(`[data-search-wrapper="${key}"]`);
+            if (wrap) { wrap.classList.add('expanded'); wrap.querySelector('input').focus(); }
         }
         function onSearchInput(key) {
-            const input = document.getElementById(`filter-${key}`);
-            const clearBtn = document.getElementById(`clear-search-${key}`);
-            tableState[key].query = input.value.trim().toLowerCase();
-            tableState[key].page = 1;
-            clearBtn.classList.toggle('hidden', !input.value);
-            if (key === 'hasil') renderHasilTable();
-            else if (key === 'analisis') renderAnalisis();
-            else if (key === 'soal' || key === 'arsip') renderSoalLists();
+            const val = document.getElementById(`filter-${key}`).value;
+            document.getElementById(`clear-search-${key}`).classList.toggle('hidden', !val);
+            pagination[key].page = 1;
+            if (key === 'hasil') renderHasil();
+            if (key === 'analisis') renderAnalisis();
+            if (key === 'soal') renderSoal();
+            if (key === 'arsip') renderArsip();
         }
-        function clearSearch(key) { const input = document.getElementById(`filter-${key}`); input.value = ''; onSearchInput(key); input.focus(); }
-        document.addEventListener('click', (e) => {
-            document.querySelectorAll('.search-expandable.expanded').forEach(wrapper => {
-                if (!wrapper.contains(e.target)) {
-                    const key = wrapper.getAttribute('data-search-wrapper');
-                    const input = document.getElementById(`filter-${key}`);
-                    if (!input || input.value.trim() === '') wrapper.classList.remove('expanded', 'border-indigo-500');
-                }
-            });
-        });
+        function clearSearch(key) {
+            const inp = document.getElementById(`filter-${key}`);
+            inp.value = '';
+            document.getElementById(`clear-search-${key}`).classList.add('hidden');
+            const wrap = document.querySelector(`[data-search-wrapper="${key}"]`);
+            if (wrap) wrap.classList.remove('expanded');
+            onSearchInput(key);
+        }
+        function changePerPage(key, val) {
+            pagination[key].perPage = Number(val) || 10;
+            pagination[key].page = 1;
+            if (key === 'hasil') renderHasil();
+            if (key === 'analisis') renderAnalisis();
+            if (key === 'soal') renderSoal();
+            if (key === 'arsip') renderArsip();
+        }
 
-        function changePerPage(key, val) { tableState[key].perPage = Number(val) || 10; tableState[key].page = 1; if (key === 'hasil') renderHasilTable(); else if (key === 'analisis') renderAnalisis(); else renderSoalLists(); }
-        function goToPage(key, page) { tableState[key].page = page; if (key === 'hasil') renderHasilTable(); else if (key === 'analisis') renderAnalisis(); else renderSoalLists(); }
-        function renderPaginationBar(key, totalItems) {
-            const st = tableState[key];
-            const totalPages = Math.max(1, Math.ceil(totalItems / st.perPage));
-            if (st.page > totalPages) st.page = totalPages;
-            const start = totalItems === 0 ? 0 : (st.page - 1) * st.perPage + 1;
-            const end = Math.min(totalItems, st.page * st.perPage);
+        function renderPagination(key, totalItems) {
+            const { page, perPage } = pagination[key];
+            const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+            if (page > totalPages) pagination[key].page = totalPages;
+            const p = pagination[key].page;
             const infoEl = document.getElementById(`${key}-info`);
+            const start = totalItems === 0 ? 0 : (p - 1) * perPage + 1;
+            const end = Math.min(totalItems, p * perPage);
             if (infoEl) infoEl.textContent = `(${start}–${end} dari ${totalItems})`;
-            const bar = document.getElementById(`${key}-pagination`);
-            if (!bar) return;
-            if (totalItems === 0) { bar.innerHTML = ''; return; }
-            let pagesHtml = '';
-            let pStart = Math.max(1, st.page - 2), pEnd = Math.min(totalPages, pStart + 4);
-            if (pEnd - pStart < 4) pStart = Math.max(1, pEnd - 4);
-            for (let p = pStart; p <= pEnd; p++) {
-                pagesHtml += `<button onclick="goToPage('${key}', ${p})" class="w-8 h-8 rounded-lg font-semibold transition ${p === st.page ? 'bg-indigo-600 text-white shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'}">${p}</button>`;
-            }
-            bar.innerHTML = `<span class="text-slate-500 dark:text-slate-400">Halaman <b>${st.page}</b> dari <b>${totalPages}</b></span>
-                <div class="flex items-center gap-1">
-                    <button onclick="goToPage('${key}', ${st.page - 1})" ${st.page <= 1 ? 'disabled' : ''} class="px-2.5 h-8 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 disabled:opacity-40 flex items-center gap-1"><i class="ph-bold ph-caret-left"></i> Prev</button>
-                    ${pagesHtml}
-                    <button onclick="goToPage('${key}', ${st.page + 1})" ${st.page >= totalPages ? 'disabled' : ''} class="px-2.5 h-8 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 disabled:opacity-40 flex items-center gap-1">Next <i class="ph-bold ph-caret-right"></i></button>
+
+            const pagEl = document.getElementById(`${key}-pagination`);
+            if (!pagEl) return;
+            pagEl.innerHTML = `<span class="text-slate-500">Halaman <b>${p}</b> dari <b>${totalPages}</b></span>
+                <div class="flex gap-1.5">
+                    <button onclick="goToPage('${key}', ${p - 1})" ${p <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-semibold">Prev</button>
+                    <button onclick="goToPage('${key}', ${p + 1})" ${p >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 font-semibold">Next</button>
                 </div>`;
         }
+        function goToPage(key, target) {
+            pagination[key].page = target;
+            if (key === 'hasil') renderHasil();
+            if (key === 'analisis') renderAnalisis();
+            if (key === 'soal') renderSoal();
+            if (key === 'arsip') renderArsip();
+        }
 
-        function switchTab(tab) {
-            currentTab = tab;
-            document.getElementById('topbar-page-title').textContent = tabTitles[tab] || 'Dashboard';
+        // ================= LOGIN / LOGOUT ADMIN =================
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('admin-username-input').value.trim();
+            const pass = document.getElementById('admin-password-input').value;
+            const errEl = document.getElementById('admin-login-error');
+            const btn = document.getElementById('btn-admin-login');
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+
+            try {
+                const hash = await sha256(pass);
+                if (user === DEFAULT_ADMIN_USER && hash === DEFAULT_ADMIN_PASS_HASH) {
+                    sessionStorage.setItem('cbt_admin_logged', '1');
+                    enterDashboard();
+                } else {
+                    errEl.textContent = 'Username atau password salah!';
+                    errEl.classList.remove('hidden');
+                }
+            } catch (ex) {
+                errEl.textContent = 'Gagal memproses login: ' + ex.message;
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+        function enterDashboard() {
+            document.getElementById('admin-login-screen').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            switchTab('overview');
+            refreshAllData();
+            toggleMonitoringAutoRefresh();
+        }
+        function logoutAdmin() {
+            sessionStorage.removeItem('cbt_admin_logged');
+            if (monitoringTimer) clearInterval(monitoringTimer);
+            location.reload();
+        }
+        if (sessionStorage.getItem('cbt_admin_logged') === '1') enterDashboard();
+
+        const tabTitles = {
+            overview: 'Ringkasan', monitoring: 'Monitoring Ujian', terkunci: 'Kunci Peserta',
+            hasil: 'Rekap Hasil', analisis: 'Analisis Soal', leaderboard: 'Leaderboard',
+            soal: 'Bank Soal', arsip: 'Arsip Soal', pengaturan: 'Pengaturan'
+        };
+        function switchTab(name) {
             Object.keys(tabTitles).forEach(t => {
-                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+                document.getElementById(`tab-${t}`)?.classList.add('hidden');
                 const btn = document.getElementById(`tab-btn-${t}`);
-                btn.className = t === tab
-                    ? 'tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 transition flex items-center gap-3 whitespace-nowrap'
-                    : 'tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-3 whitespace-nowrap';
+                if (btn) btn.className = 'tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-3 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
             });
+            document.getElementById(`tab-${name}`)?.classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${name}`);
+            if (activeBtn) activeBtn.className = 'tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-3 whitespace-nowrap bg-indigo-600 text-white shadow-sm shadow-indigo-500/30';
+            document.getElementById('topbar-page-title').textContent = tabTitles[name] || 'Dashboard';
+
             if (window.innerWidth < 1024) {
                 document.getElementById('admin-sidebar').classList.add('-translate-x-full');
                 document.getElementById('mobile-sidebar-overlay').classList.add('hidden');
             }
-            if (tab === 'overview') renderOverview();
-            if (tab === 'monitoring' || tab === 'terkunci') loadMonitoring();
-            if (tab === 'hasil') renderHasilSection();
-            if (tab === 'analisis') renderAnalisisSection();
-            if (tab === 'leaderboard') renderLeaderboard();
+            if (name === 'pengaturan') loadPengaturan();
+            if (name === 'monitoring' || name === 'terkunci') loadMonitoring();
         }
 
         async function refreshAllData() {
             const icon = document.getElementById('global-refresh-icon');
             if (icon) icon.classList.add('animate-spin');
-            await Promise.all([loadHasil(), loadSoal(), loadMonitoring()]);
-            if (icon) icon.classList.remove('animate-spin');
-            renderOverview();
-            if (currentTab === 'hasil') renderHasilSection();
-            if (currentTab === 'analisis') renderAnalisisSection();
-            if (currentTab === 'leaderboard') renderLeaderboard();
-        }
-
-        function normJenjang(j) { return String(j || 'SMP').trim().toUpperCase(); }
-        function getKelasListByJenjang(jenjang) {
-            const set = new Set();
-            hasilData.forEach(h => { if (normJenjang(h.jenjang) === jenjang && h.kelas) set.add(String(h.kelas).trim().toUpperCase()); });
-            return [...set].sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
-        }
-        function getJenjangStyle(j) {
-            if (j === 'SD') return { active: 'bg-rose-600 text-white shadow-sm shadow-rose-500/25', badge: 'bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400', icon: 'ph-fill ph-smiley' };
-            if (j === 'SMP') return { active: 'bg-blue-600 text-white shadow-sm shadow-blue-500/25', badge: 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400', icon: 'ph-fill ph-student' };
-            return { active: 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/25', badge: 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400', icon: 'ph-fill ph-graduation-cap' };
+            await Promise.all([loadHasil(), loadSoal(), loadMonitoring(), loadPengaturan()]);
+            if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 400);
         }
 
         // ================= MONITORING & KUNCI PESERTA =================
         function toggleMonitoringAutoRefresh() {
-            if (monitoringInterval) clearInterval(monitoringInterval);
-            const checked = document.getElementById('auto-refresh-monitoring')?.checked;
-            if (checked) {
-                monitoringInterval = setInterval(() => {
-                    if (currentTab === 'monitoring' || currentTab === 'terkunci') loadMonitoring(true);
-                }, 5000);
+            if (monitoringTimer) { clearInterval(monitoringTimer); monitoringTimer = null; }
+            if (document.getElementById('auto-refresh-monitoring')?.checked) {
+                monitoringTimer = setInterval(loadMonitoring, 5000);
             }
         }
-        async function loadMonitoring(silent = false) {
-            const { data, error } = await supabaseClient.from('monitoring_ujian').select('*').order('updated_at', { ascending: false });
-            if (error) {
-                if (!silent) {
-                    const msg = 'Tabel monitoring_ujian belum dibuat di Supabase. Jalankan SQL yang diberikan.';
-                    document.getElementById('monitoring-tbody').innerHTML = `<tr><td colspan="7" class="p-8 text-center text-amber-600 text-xs font-semibold">${msg}</td></tr>`;
-                    document.getElementById('terkunci-tbody').innerHTML = `<tr><td colspan="6" class="p-8 text-center text-amber-600 text-xs font-semibold">${msg}</td></tr>`;
-                }
-                return;
-            }
-            monitoringData = data || [];
-            renderMonitoringTables();
-        }
-        function renderMonitoringTables() {
-            const aktif = monitoringData.filter(m => m.status !== 'selesai');
-            const terkunci = monitoringData.filter(m => m.is_locked === true || m.status === 'terkunci');
-            const bMon = document.getElementById('badge-monitoring');
-            bMon.textContent = aktif.length; bMon.classList.toggle('hidden', aktif.length === 0);
-            const bLock = document.getElementById('badge-terkunci');
-            bLock.textContent = terkunci.length; bLock.classList.toggle('hidden', terkunci.length === 0);
+        async function loadMonitoring() {
+            try {
+                const { data } = await supabaseClient.from('monitoring_ujian').select('*').order('updated_at', { ascending: false });
+                allMonitoring = data || [];
+                const activeCount = allMonitoring.filter(x => x.status === 'mengerjakan').length;
+                const lockedList = allMonitoring.filter(x => x.is_locked);
 
-            const mBody = document.getElementById('monitoring-tbody');
-            if (!aktif.length) {
-                mBody.innerHTML = `<tr><td colspan="7" class="p-10 text-center text-slate-400 text-sm">Belum ada peserta yang sedang mengerjakan ujian saat ini.</td></tr>`;
-            } else {
-                mBody.innerHTML = aktif.map(m => {
-                    const locked = m.is_locked || m.status === 'terkunci';
-                    const pct = m.total_soal > 0 ? Math.round(((m.terjawab || 0) / m.total_soal) * 100) : 0;
-                    const safeNama = String(m.nama || '').replace(/'/g, "\\'");
-                    return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition ${locked ? 'bg-rose-50/40 dark:bg-rose-900/10' : ''}">
-                        <td class="p-3.5"><div class="font-semibold text-slate-900 dark:text-white">${m.nama || '-'}</div><div class="text-[11px] font-mono text-slate-400">${m.nisn || '-'}</div></td>
-                        <td class="p-3.5"><span class="px-2 py-0.5 rounded-md ${getJenjangStyle(normJenjang(m.jenjang)).badge} text-xs font-semibold">${normJenjang(m.jenjang)} • ${m.kelas || '-'}</span></td>
-                        <td class="p-3.5 font-mono text-xs">${m.token || '-'}</td>
-                        <td class="p-3.5 text-center"><div class="text-xs font-bold">${m.terjawab || 0}/${m.total_soal || 0}</div><div class="w-20 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mx-auto mt-1 overflow-hidden"><div class="h-full bg-indigo-500" style="width:${pct}%"></div></div></td>
-                        <td class="p-3.5 text-center">${(m.pelanggaran || 0) > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${m.pelanggaran}x</span>` : '<span class="text-xs text-slate-400">0</span>'}</td>
-                        <td class="p-3.5 text-center">${locked ? '<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold inline-flex items-center gap-1"><i class="ph-fill ph-lock"></i> Terkunci</span>' : '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Mengerjakan</span>'}</td>
+                const bMon = document.getElementById('badge-monitoring');
+                bMon.textContent = activeCount;
+                bMon.classList.toggle('hidden', activeCount === 0);
+
+                const bLock = document.getElementById('badge-terkunci');
+                bLock.textContent = lockedList.length;
+                bLock.classList.toggle('hidden', lockedList.length === 0);
+
+                const mBody = document.getElementById('monitoring-tbody');
+                mBody.innerHTML = allMonitoring.length ? allMonitoring.map(m => `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                        <td class="p-3.5"><div class="font-bold text-slate-900 dark:text-white">${m.nama || '-'}</div><div class="text-xs font-mono text-slate-400">${m.nisn}</div></td>
+                        <td class="p-3.5 text-xs"><span class="font-bold">${m.jenjang || '-'}</span> • ${m.kelas || '-'}</td>
+                        <td class="p-3.5 font-mono text-xs font-bold text-indigo-600">${m.token || '-'}</td>
+                        <td class="p-3.5 text-center font-semibold text-xs">${m.terjawab || 0} / ${m.total_soal || 0}</td>
+                        <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${(m.pelanggaran||0)>0?'bg-amber-100 text-amber-700':'bg-slate-100 text-slate-600'}">${m.pelanggaran || 0}x</span></td>
+                        <td class="p-3.5 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${m.is_locked?'bg-rose-100 text-rose-700':m.status==='selesai'?'bg-emerald-100 text-emerald-700':'bg-blue-100 text-blue-700'}">${m.is_locked?'TERKUNCI':(m.status||'aktif').toUpperCase()}</span></td>
                         <td class="p-3.5 text-center">
-                            <div class="flex items-center justify-center gap-1.5">
-                                <button onclick="openPeringatanModal('${m.nisn}', '${m.token}', '${safeNama}')" title="Kirim Peringatan" class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 hover:bg-amber-100 text-xs font-semibold flex items-center gap-1"><i class="ph-bold ph-megaphone"></i> Ingatkan</button>
-                                ${locked
-                                    ? `<button onclick="unlockPeserta('${m.nisn}', '${m.token}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1"><i class="ph-bold ph-lock-open"></i> Buka</button>`
-                                    : `<button onclick="lockPeserta('${m.nisn}', '${m.token}', 'Dikunci manual oleh pengawas')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1"><i class="ph-bold ph-lock"></i> Kunci</button>`}
+                            <div class="inline-flex gap-1.5">
+                                <button onclick="sendWarningPrompt('${m.nisn}','${m.token}')" title="Kirim Peringatan" class="p-1.5 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100"><i class="ph-bold ph-warning"></i></button>
+                                ${m.is_locked
+                                    ? `<button onclick="unlockPeserta('${m.nisn}','${m.token}')" title="Buka Kunci" class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100"><i class="ph-bold ph-lock-open"></i></button>`
+                                    : `<button onclick="lockPeserta('${m.nisn}','${m.token}','Dikunci manual oleh pengawas')" title="Kunci Layar" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i class="ph-bold ph-lock"></i></button>`}
                             </div>
                         </td>
-                    </tr>`;
-                }).join('');
-            }
-            const tBody = document.getElementById('terkunci-tbody');
-            if (!terkunci.length) {
-                tBody.innerHTML = `<tr><td colspan="6" class="p-10 text-center text-slate-400 text-sm">Tidak ada peserta yang sedang terkunci saat ini.</td></tr>`;
-            } else {
-                tBody.innerHTML = terkunci.map(m => `
-                    <tr class="bg-rose-50/30 dark:bg-rose-900/10 hover:bg-rose-50/60 transition">
-                        <td class="p-3.5 font-semibold text-slate-900 dark:text-white">${m.nama || '-'}</td>
-                        <td class="p-3.5 font-mono text-xs">${m.nisn || '-'}</td>
-                        <td class="p-3.5 text-xs">${m.kelas || '-'} / <span class="font-mono font-bold">${m.token || '-'}</span></td>
-                        <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">${m.pelanggaran || 0}x</span></td>
-                        <td class="p-3.5 text-xs text-rose-600 dark:text-rose-400 font-medium">${m.pesan_peringatan || 'Melewati batas toleransi peringatan'}</td>
-                        <td class="p-3.5 text-center">
-                            <button onclick="unlockPeserta('${m.nisn}', '${m.token}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm"><i class="ph-bold ph-lock-open"></i> Buka Kunci</button>
-                        </td>
-                    </tr>`).join('');
-            }
+                    </tr>`).join('') : `<tr><td colspan="7" class="p-8 text-center text-xs text-slate-400">Belum ada peserta aktif di monitoring.</td></tr>`;
+
+                const tBody = document.getElementById('terkunci-tbody');
+                tBody.innerHTML = lockedList.length ? lockedList.map(m => `
+                    <tr class="hover:bg-rose-50/40 dark:hover:bg-rose-900/10">
+                        <td class="p-3.5 font-bold">${m.nama || '-'}</td>
+                        <td class="p-3.5 font-mono text-xs">${m.nisn}</td>
+                        <td class="p-3.5 text-xs">${m.kelas || '-'} / <span class="font-mono font-bold">${m.token}</span></td>
+                        <td class="p-3.5 text-center font-bold text-rose-600">${m.pelanggaran || 0}x</td>
+                        <td class="p-3.5 text-xs text-slate-600 dark:text-slate-300">${m.pesan_peringatan || 'Melewati batas pelanggaran'}</td>
+                        <td class="p-3.5 text-center"><button onclick="unlockPeserta('${m.nisn}','${m.token}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Buka Kunci</button></td>
+                    </tr>`).join('') : `<tr><td colspan="6" class="p-8 text-center text-xs text-slate-400">Tidak ada peserta yang terkunci saat ini.</td></tr>`;
+            } catch (e) {}
         }
-        function openPeringatanModal(nisn, token, nama) {
-            document.getElementById('peringatan-nisn').value = nisn;
-            document.getElementById('peringatan-token').value = token;
-            document.getElementById('modal-peringatan-target').textContent = `Target: ${nama} (${nisn})`;
-            document.getElementById('peringatan-pesan').value = '';
-            document.getElementById('modal-peringatan').classList.remove('hidden');
-            document.getElementById('modal-peringatan').classList.add('flex');
+        async function sendWarningPrompt(nisn, token) {
+            const msg = prompt('Masukkan pesan peringatan untuk siswa:');
+            if (!msg) return;
+            await supabaseClient.from('monitoring_ujian').update({ pesan_peringatan: msg }).eq('nisn', nisn).eq('token', token);
+            showToast('Peringatan dikirim ke layar siswa!');
         }
-        function closePeringatanModal() { document.getElementById('modal-peringatan').classList.add('hidden'); document.getElementById('modal-peringatan').classList.remove('flex'); }
-        async function submitKirimPeringatan() {
-            const nisn = document.getElementById('peringatan-nisn').value;
-            const token = document.getElementById('peringatan-token').value;
-            const pesan = document.getElementById('peringatan-pesan').value.trim();
-            if (!pesan) return showToast('Tulis pesan peringatan terlebih dahulu.', 'error');
-            const { error } = await supabaseClient.from('monitoring_ujian').update({ pesan_peringatan: pesan, updated_at: new Date().toISOString() }).eq('nisn', nisn).eq('token', token);
-            if (error) return showToast('Gagal kirim peringatan: ' + error.message, 'error');
-            showToast('Peringatan berhasil dikirim ke layar siswa!');
-            closePeringatanModal(); loadMonitoring(true);
-        }
-        async function lockPeserta(nisn, token, alasan = 'Dikunci oleh pengawas') {
-            if (!confirm(`Kunci peserta dengan NISN ${nisn}? Alarm keras akan berbunyi di layar siswa.`)) return;
-            const { error } = await supabaseClient.from('monitoring_ujian').update({ is_locked: true, status: 'terkunci', pesan_peringatan: alasan, updated_at: new Date().toISOString() }).eq('nisn', nisn).eq('token', token);
-            if (error) return showToast('Gagal mengunci: ' + error.message, 'error');
-            showToast(`Peserta ${nisn} berhasil dikunci!`); loadMonitoring(true);
+        async function lockPeserta(nisn, token, reason) {
+            await supabaseClient.from('monitoring_ujian').update({ is_locked: true, status: 'terkunci', pesan_peringatan: reason }).eq('nisn', nisn).eq('token', token);
+            showToast('Peserta berhasil dikunci!', 'info');
+            loadMonitoring();
         }
         async function unlockPeserta(nisn, token) {
-            if (!confirm(`Buka kunci untuk peserta NISN ${nisn}? Pelanggaran akan di-reset ke 0.`)) return;
-            const { error } = await supabaseClient.from('monitoring_ujian').update({ is_locked: false, status: 'mengerjakan', pelanggaran: 0, pesan_peringatan: '', updated_at: new Date().toISOString() }).eq('nisn', nisn).eq('token', token);
-            if (error) return showToast('Gagal membuka kunci: ' + error.message, 'error');
-            showToast(`Kunci peserta ${nisn} berhasil dibuka!`, 'success'); loadMonitoring(true);
+            await supabaseClient.from('monitoring_ujian').update({ is_locked: false, status: 'mengerjakan', pelanggaran: 0, pesan_peringatan: '' }).eq('nisn', nisn).eq('token', token);
+            showToast('Kunci peserta berhasil dibuka!');
+            loadMonitoring();
         }
         function openManualLockModal() { document.getElementById('modal-manual-lock').classList.remove('hidden'); document.getElementById('modal-manual-lock').classList.add('flex'); }
         function closeManualLockModal() { document.getElementById('modal-manual-lock').classList.add('hidden'); document.getElementById('modal-manual-lock').classList.remove('flex'); }
         async function submitManualLock(e) {
             e.preventDefault();
-            const payload = {
-                nisn: document.getElementById('lock-nisn').value.trim(),
-                token: document.getElementById('lock-token').value.trim().toUpperCase(),
-                nama: document.getElementById('lock-nama').value.trim(),
-                kelas: document.getElementById('lock-kelas').value.trim().toUpperCase() || '-',
-                jenjang: 'SMP', is_locked: true, status: 'terkunci',
-                pesan_peringatan: document.getElementById('lock-alasan').value.trim(),
-                updated_at: new Date().toISOString()
-            };
-            const { error } = await supabaseClient.from('monitoring_ujian').upsert([payload], { onConflict: 'nisn,token' });
-            if (error) return showToast('Gagal mengunci: ' + error.message, 'error');
-            showToast(`Peserta ${payload.nama} berhasil dikunci!`);
-            closeManualLockModal(); e.target.reset(); loadMonitoring(true);
+            const nisn = document.getElementById('lock-nisn').value.trim();
+            const token = document.getElementById('lock-token').value.trim().toUpperCase();
+            const reason = document.getElementById('lock-reason').value.trim();
+            await lockPeserta(nisn, token, reason);
+            closeManualLockModal();
         }
 
-        // ================= OVERVIEW & CHARTS =================
-        function renderOverview() {
-            const total = hasilData.length;
-            const sdCount = hasilData.filter(h => normJenjang(h.jenjang) === 'SD').length;
-            const smpCount = hasilData.filter(h => normJenjang(h.jenjang) === 'SMP').length;
-            const smaCount = hasilData.filter(h => normJenjang(h.jenjang) === 'SMA').length;
-            const scores = hasilData.map(h => Number(h.skor) || 0);
-            const avg = total ? Math.round(scores.reduce((a, b) => a + b, 0) / total) : 0;
-            const min = total ? Math.min(...scores) : 0;
-            const max = total ? Math.max(...scores) : 0;
-            const pel = hasilData.filter(h => (Number(h.pelanggaran) || 0) > 0).length;
+        // ================= REKAP HASIL & RINGKASAN =================
+        async function loadHasil() {
+            const { data } = await supabaseClient.from('hasil_ujian').select('*').order('waktu_selesai', { ascending: false });
+            allHasil = data || [];
+            updateOverviewKPI();
+            renderOverviewCharts();
+            renderHasilFilters();
+            renderHasil();
+            renderAnalisisFilters();
+            renderAnalisis();
+            renderLeaderboard();
+        }
+        function updateOverviewKPI() {
+            const n = allHasil.length;
+            const sd = allHasil.filter(x => x.jenjang === 'SD').length;
+            const smp = allHasil.filter(x => x.jenjang === 'SMP').length;
+            const sma = allHasil.filter(x => x.jenjang === 'SMA').length;
+            const skors = allHasil.map(x => Number(x.skor) || 0);
+            const avg = n ? Math.round(skors.reduce((a, b) => a + b, 0) / n) : 0;
+            const min = n ? Math.min(...skors) : 0;
+            const max = n ? Math.max(...skors) : 0;
+            const pel = allHasil.filter(x => (x.pelanggaran || 0) > 0).length;
 
-            document.getElementById('kpi-total-peserta').textContent = total;
-            document.getElementById('kpi-jenjang-split').textContent = `SD: ${sdCount} • SMP: ${smpCount} • SMA: ${smaCount}`;
+            document.getElementById('kpi-total-peserta').textContent = n;
+            document.getElementById('kpi-jenjang-split').textContent = `SD: ${sd} • SMP: ${smp} • SMA: ${sma}`;
             document.getElementById('kpi-avg-skor').textContent = avg;
             document.getElementById('kpi-minmax-skor').textContent = `Min: ${min} • Max: ${max}`;
-            document.getElementById('kpi-total-soal').textContent = soalData.filter(s => !s.is_archived).length;
-            document.getElementById('kpi-total-arsip').textContent = `${soalData.filter(s => !!s.is_archived).length} soal diarsipkan`;
             document.getElementById('kpi-pelanggaran').textContent = pel;
 
-            document.getElementById('overview-jenjang-cards').innerHTML = ['SD', 'SMP', 'SMA'].map(j => {
-                const items = hasilData.filter(h => normJenjang(h.jenjang) === j);
-                const kList = getKelasListByJenjang(j);
-                const jAvg = items.length ? Math.round(items.reduce((a, b) => a + (Number(b.skor) || 0), 0) / items.length) : 0;
-                const st = getJenjangStyle(j);
-                return `<div class="card-hover bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 cursor-pointer" onclick="hasilFilter.jenjang='${j}'; hasilFilter.kelas='SEMUA'; switchTab('hasil');">
-                    <div class="flex items-center justify-between mb-3"><span class="px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 ${st.badge}"><i class="${st.icon}"></i> Jenjang ${j}</span><span class="text-xs font-semibold text-slate-400">${items.length} siswa</span></div>
-                    <div class="flex items-end justify-between"><div><p class="text-[11px] text-slate-400">Rata-rata Skor</p><p class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">${jAvg}</p></div><div class="text-right"><p class="text-[11px] text-slate-400">Daftar Kelas (${kList.length})</p><p class="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate max-w-[140px]">${kList.length ? kList.join(', ') : '-'}</p></div></div>
+            const jenjangCards = ['SD', 'SMP', 'SMA'].map(j => {
+                const list = allHasil.filter(x => x.jenjang === j);
+                const jAvg = list.length ? Math.round(list.reduce((a, b) => a + (Number(b.skor) || 0), 0) / list.length) : 0;
+                return `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between">
+                    <div><span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Jenjang ${j}</span><div class="font-display text-xl font-extrabold">${list.length} Peserta</div></div>
+                    <div class="text-right"><span class="text-[10px] text-slate-400">Rata-rata</span><div class="font-display text-lg font-bold text-emerald-600">${jAvg}</div></div>
                 </div>`;
             }).join('');
-            renderCharts();
+            document.getElementById('overview-jenjang-cards').innerHTML = jenjangCards;
         }
-        function renderCharts() {
+        function renderOverviewCharts() {
             const isDark = document.documentElement.classList.contains('dark');
             const textColor = isDark ? '#cbd5e1' : '#475569';
-            const gridColor = isDark ? 'rgba(148,163,184,0.1)' : 'rgba(148,163,184,0.2)';
-            const groups = {};
-            hasilData.forEach(h => { const label = `${normJenjang(h.jenjang)} ${h.kelas || '-'}`; if (!groups[label]) groups[label] = []; groups[label].push(Number(h.skor) || 0); });
-            const labels = Object.keys(groups).sort();
-            const avgs = labels.map(l => Math.round(groups[l].reduce((a, b) => a + b, 0) / groups[l].length));
-            if (chartAvgKelas) chartAvgKelas.destroy();
-            chartAvgKelas = new Chart(document.getElementById('chart-avg-kelas').getContext('2d'), {
-                type: 'bar', data: { labels: labels.length ? labels : ['Belum ada data'], datasets: [{ label: 'Rata-rata Skor', data: avgs.length ? avgs : [0], backgroundColor: 'rgba(99, 102, 241, 0.85)', borderRadius: 8, maxBarThickness: 42 }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, ticks: { color: textColor }, grid: { color: gridColor } }, x: { ticks: { color: textColor }, grid: { display: false } } } }
-            });
-            let a=0, b=0, c=0, d=0;
-            hasilData.forEach(h => { const s = Number(h.skor)||0; if (s>=85) a++; else if (s>=70) b++; else if (s>=55) c++; else d++; });
-            if (chartDistNilai) chartDistNilai.destroy();
-            chartDistNilai = new Chart(document.getElementById('chart-dist-nilai').getContext('2d'), {
-                type: 'doughnut', data: { labels: ['Sangat Baik (85–100)', 'Baik (70–84)', 'Cukup (55–69)', 'Perlu Bimbingan (<55)'], datasets: [{ data: (a+b+c+d)>0 ? [a,b,c,d] : [1], backgroundColor: (a+b+c+d)>0 ? ['#10b981','#3b82f6','#f59e0b','#ef4444'] : ['#94a3b8'], borderWidth: 0 }] },
-                options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 12, font: { size: 11 } } } } }
-            });
+            const ctx1 = document.getElementById('chart-avg-kelas')?.getContext('2d');
+            if (ctx1) {
+                const map = {};
+                allHasil.forEach(x => {
+                    const k = `${x.jenjang || '-'} ${x.kelas || '-'}`;
+                    if (!map[k]) map[k] = [];
+                    map[k].push(Number(x.skor) || 0);
+                });
+                const labels = Object.keys(map);
+                const values = labels.map(k => Math.round(map[k].reduce((a, b) => a + b, 0) / map[k].length));
+                if (chartAvgKelas) chartAvgKelas.destroy();
+                chartAvgKelas = new Chart(ctx1, {
+                    type: 'bar',
+                    data: { labels, datasets: [{ label: 'Rata-rata Skor', data: values, backgroundColor: '#6366f1', borderRadius: 8 }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: textColor } }, y: { beginAtZero: true, max: 100, ticks: { color: textColor } } } }
+                });
+            }
+            const ctx2 = document.getElementById('chart-dist-nilai')?.getContext('2d');
+            if (ctx2) {
+                const a = allHasil.filter(x => x.skor >= 85).length;
+                const b = allHasil.filter(x => x.skor >= 70 && x.skor < 85).length;
+                const c = allHasil.filter(x => x.skor < 70).length;
+                if (chartDistNilai) chartDistNilai.destroy();
+                chartDistNilai = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: { labels: ['A (≥85)', 'B (70–84)', 'C (<70)'], datasets: [{ data: [a, b, c], backgroundColor: ['#10b981', '#6366f1', '#f59e0b'], borderWidth: 0 }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor } } } }
+                });
+            }
         }
 
-        // ================= REKAP HASIL =================
-        async function loadHasil() {
-            const { data, error } = await supabaseClient.from('hasil_ujian').select('*').order('id', { ascending: false });
-            if (error) { showToast('Gagal memuat hasil ujian: ' + error.message, 'error'); return; }
-            hasilData = data || [];
-        }
-        function renderHasilSection() {
-            document.getElementById('hasil-jenjang-tabs').innerHTML = ['SD', 'SMP', 'SMA'].map(j => {
-                const count = hasilData.filter(h => normJenjang(h.jenjang) === j).length;
-                const st = getJenjangStyle(j), active = hasilFilter.jenjang === j;
-                return `<button onclick="hasilFilter.jenjang='${j}'; hasilFilter.kelas='SEMUA'; tableState.hasil.page=1; renderHasilSection();" class="jenjang-pill px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 ${active ? st.active : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}"><i class="${st.icon}"></i> ${j} <span class="px-1.5 py-0.5 rounded-md ${active ? 'bg-white/25' : 'bg-slate-200 dark:bg-slate-700'} text-[10px]">${count}</span></button>`;
-            }).join('');
-            const kList = getKelasListByJenjang(hasilFilter.jenjang);
-            document.getElementById('hasil-kelas-tabs').innerHTML = `<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Kelas:</span>` +
-                `<button onclick="hasilFilter.kelas='SEMUA'; tableState.hasil.page=1; renderHasilSection();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${hasilFilter.kelas === 'SEMUA' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">Semua Kelas ${hasilFilter.jenjang}</button>` +
-                kList.map(k => {
-                    const c = hasilData.filter(h => normJenjang(h.jenjang) === hasilFilter.jenjang && String(h.kelas||'').trim().toUpperCase() === k).length;
-                    return `<button onclick="hasilFilter.kelas='${k}'; tableState.hasil.page=1; renderHasilSection();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${hasilFilter.kelas === k ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">${k} (${c})</button>`;
-                }).join('');
-            renderHasilTable();
+        function renderHasilFilters() {
+            const jTabs = ['SEMUA', 'SD', 'SMP', 'SMA'];
+            document.getElementById('hasil-jenjang-tabs').innerHTML = jTabs.map(j =>
+                `<button onclick="hasilJenjangFilter='${j}';hasilKelasFilter='SEMUA';pagination.hasil.page=1;renderHasilFilters();renderHasil();" class="jenjang-pill px-3.5 py-1.5 rounded-xl text-xs font-bold ${hasilJenjangFilter===j?'bg-indigo-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${j}</button>`
+            ).join('');
+            const base = hasilJenjangFilter === 'SEMUA' ? allHasil : allHasil.filter(x => x.jenjang === hasilJenjangFilter);
+            const kelasList = ['SEMUA', ...new Set(base.map(x => x.kelas).filter(Boolean))];
+            document.getElementById('hasil-kelas-tabs').innerHTML = `<span class="text-[11px] font-bold text-slate-400 mr-1">Kelas:</span>` + kelasList.map(k =>
+                `<button onclick="hasilKelasFilter='${k}';pagination.hasil.page=1;renderHasilFilters();renderHasil();" class="px-3 py-1 rounded-lg text-xs font-semibold ${hasilKelasFilter===k?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${k}</button>`
+            ).join('');
         }
         function getFilteredHasil() {
-            const q = tableState.hasil.query;
-            return hasilData.filter(row => {
-                if (normJenjang(row.jenjang) !== hasilFilter.jenjang) return false;
-                if (hasilFilter.kelas !== 'SEMUA' && String(row.kelas||'').trim().toUpperCase() !== hasilFilter.kelas) return false;
-                if (!q) return true;
-                return String(row.nama||'').toLowerCase().includes(q) || String(row.nisn||'').toLowerCase().includes(q) || String(row.kelas||'').toLowerCase().includes(q) || String(row.token||'').toLowerCase().includes(q);
+            const q = (document.getElementById('filter-hasil')?.value || '').trim().toLowerCase();
+            return allHasil.filter(x => {
+                if (hasilJenjangFilter !== 'SEMUA' && x.jenjang !== hasilJenjangFilter) return false;
+                if (hasilKelasFilter !== 'SEMUA' && x.kelas !== hasilKelasFilter) return false;
+                if (q && !`${x.nama} ${x.nisn} ${x.token}`.toLowerCase().includes(q)) return false;
+                return true;
             });
         }
-        function renderHasilTable() {
-            const tbody = document.getElementById('hasil-tbody'), filtered = getFilteredHasil(), st = tableState.hasil;
-            renderPaginationBar('hasil', filtered.length);
-            const slice = filtered.slice((st.page - 1) * st.perPage, st.page * st.perPage);
-            if (!slice.length) { tbody.innerHTML = `<tr><td colspan="10" class="p-10 text-center text-slate-400 text-sm">Belum ada data hasil ujian untuk jenjang <b>${hasilFilter.jenjang}</b>.</td></tr>`; return; }
-            const offset = (st.page - 1) * st.perPage;
-            tbody.innerHTML = slice.map((row, i) => `
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                    <td class="p-3.5 text-slate-400 text-xs">${offset + i + 1}</td><td class="p-3.5 font-semibold text-slate-900 dark:text-white">${row.nama || '-'}</td><td class="p-3.5 font-mono text-xs text-slate-500">${row.nisn || '-'}</td>
-                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-md ${getJenjangStyle(normJenjang(row.jenjang)).badge} text-xs font-semibold">${row.kelas || '-'}</span></td>
-                    <td class="p-3.5 font-mono text-xs">${row.token || '-'}</td><td class="p-3.5 text-center font-display font-extrabold text-indigo-600 dark:text-indigo-400 text-base">${row.skor ?? '-'}</td>
-                    <td class="p-3.5 text-center text-xs"><span class="text-emerald-600 font-bold">${row.benar ?? 0}</span> / <span class="text-rose-600 font-bold">${row.salah ?? 0}</span></td>
-                    <td class="p-3.5 text-center">${(row.pelanggaran??0) > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${row.pelanggaran}x</span>` : '<span class="text-slate-400 text-xs">0</span>'}</td>
-                    <td class="p-3.5 text-xs text-slate-500">${row.waktu_selesai ? new Date(row.waktu_selesai).toLocaleString('id-ID') : '-'}</td>
-                    <td class="no-print p-3.5 text-center"><button onclick="deleteHasil(${row.id})" title="Hapus Data" class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-600 hover:bg-rose-100 transition"><i class="ph-bold ph-trash"></i></button></td>
-                </tr>`).join('');
+        function renderHasil() {
+            const list = getFilteredHasil();
+            renderPagination('hasil', list.length);
+            const { page, perPage } = pagination.hasil;
+            const slice = list.slice((page - 1) * perPage, page * perPage);
+            document.getElementById('hasil-tbody').innerHTML = slice.length ? slice.map((x, i) => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td class="p-3.5 text-xs text-slate-400">${(page - 1) * perPage + i + 1}</td>
+                    <td class="p-3.5 font-bold">${x.nama}</td>
+                    <td class="p-3.5 font-mono text-xs">${x.nisn}</td>
+                    <td class="p-3.5 text-xs font-semibold">${x.jenjang} • ${x.kelas}</td>
+                    <td class="p-3.5 font-mono text-xs text-indigo-600 font-bold">${x.token}</td>
+                    <td class="p-3.5 text-center font-display font-extrabold text-base ${x.skor>=75?'text-emerald-600':'text-amber-600'}">${x.skor}</td>
+                    <td class="p-3.5 text-center text-xs"><span class="text-emerald-600 font-bold">${x.benar}</span> / <span class="text-rose-500 font-bold">${x.salah}</span></td>
+                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${(x.pelanggaran||0)>0?'bg-rose-100 text-rose-700':'bg-slate-100 text-slate-500'}">${x.pelanggaran||0}x</span></td>
+                    <td class="p-3.5 text-xs text-slate-400">${x.waktu_selesai ? new Date(x.waktu_selesai).toLocaleString('id-ID') : '-'}</td>
+                    <td class="no-print p-3.5 text-center"><button onclick="deleteHasil(${x.id})" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i class="ph-bold ph-trash"></i></button></td>
+                </tr>`).join('') : `<tr><td colspan="10" class="p-8 text-center text-xs text-slate-400">Belum ada data hasil ujian.</td></tr>`;
         }
-        async function deleteHasil(id) { if (!confirm('Hapus data hasil ujian ini?')) return; const { error } = await supabaseClient.from('hasil_ujian').delete().eq('id', id); if (error) return showToast('Gagal: ' + error.message, 'error'); showToast('Data dihapus.'); await loadHasil(); renderHasilSection(); renderOverview(); }
-        async function resetAllHasil() { if (!confirm('Yakin mengosongkan SEMUA hasil ujian?')) return; const { error } = await supabaseClient.from('hasil_ujian').delete().gte('id', 0); if (error) return showToast('Gagal: ' + error.message, 'error'); showToast('Semua data dikosongkan.'); await loadHasil(); renderHasilSection(); renderOverview(); }
+        async function deleteHasil(id) {
+            if (!confirm('Hapus data hasil ini?')) return;
+            await supabaseClient.from('hasil_ujian').delete().eq('id', id);
+            showToast('Data hasil dihapus.');
+            loadHasil();
+        }
+        async function resetAllHasil() {
+            if (!confirm('Kosongkan SEMUA data hasil ujian?')) return;
+            await supabaseClient.from('hasil_ujian').delete().neq('id', 0);
+            showToast('Semua hasil dikosongkan.');
+            loadHasil();
+        }
         function exportHasilCSV() {
-            const rows = getFilteredHasil(); if (!rows.length) return showToast('Tidak ada data untuk diexport.', 'info');
-            const wsData = rows.map((r, i) => ({ No: i+1, Nama: r.nama||'', NISN: r.nisn||'', Jenjang: normJenjang(r.jenjang), Kelas: r.kelas||'', Token: r.token||'', Skor: r.skor??0, Benar: r.benar??0, Salah: r.salah??0, Peringatan: r.pelanggaran??0, 'Waktu Selesai': r.waktu_selesai ? new Date(r.waktu_selesai).toLocaleString('id-ID') : '' }));
-            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(wsData), `${hasilFilter.jenjang}_${hasilFilter.kelas}`.slice(0,31));
-            XLSX.writeFile(wb, `Rekap_${hasilFilter.jenjang}_${hasilFilter.kelas}_${new Date().toISOString().slice(0,10)}.xlsx`); showToast('File Excel diunduh!');
+            const rows = getFilteredHasil().map(x => ({ Nama: x.nama, NISN: x.nisn, Jenjang: x.jenjang, Kelas: x.kelas, Token: x.token, Skor: x.skor, Benar: x.benar, Salah: x.salah, Pelanggaran: x.pelanggaran || 0, Waktu: x.waktu_selesai }));
+            const ws = XLSX.utils.json_to_sheet(rows), wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Rekap Hasil');
+            XLSX.writeFile(wb, 'Rekap_Hasil_CBT.xlsx');
         }
 
         // ================= ANALISIS SOAL =================
-        function isAnswerCorrect(s, ans) {
-            if (ans === undefined || ans === null || ans === '') return null;
-            if (s.type === 'pg') return String(ans).toUpperCase() === String(s.answer_key).toUpperCase();
-            if (s.type === 'pgk') { const u = Array.isArray(ans)?[...ans].sort():[], k = Array.isArray(s.answer_key)?[...s.answer_key].sort():[]; return u.length===k.length && u.every((v,i)=>v===k[i]); }
-            if (s.type === 'bs') { const u = ans||{}, k = s.answer_key||{}, ks = Object.keys(k); return ks.length>0 && ks.every(x=>u[x]===k[x]); }
-            if (s.type === 'isian') return String(ans).trim().toLowerCase() === String(s.answer_key).trim().toLowerCase();
-            return false;
-        }
-        function setAnalisisMode(mode) {
-            analisisFilter.mode = mode; tableState.analisis.page = 1;
-            document.getElementById('btn-mode-siswa').className = mode==='siswa' ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 transition';
-            document.getElementById('btn-mode-butir').className = mode==='butir' ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 transition';
+        function setAnalisisMode(m) {
+            analisisMode = m;
+            document.getElementById('btn-mode-siswa').className = m==='siswa' ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
+            document.getElementById('btn-mode-butir').className = m==='butir' ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
             renderAnalisis();
         }
-        function renderAnalisisSection() {
-            document.getElementById('analisis-jenjang-tabs').innerHTML = ['SD', 'SMP', 'SMA'].map(j => {
-                const count = hasilData.filter(h => normJenjang(h.jenjang) === j).length, st = getJenjangStyle(j), active = analisisFilter.jenjang === j;
-                return `<button onclick="analisisFilter.jenjang='${j}'; analisisFilter.kelas='SEMUA'; tableState.analisis.page=1; renderAnalisisSection();" class="jenjang-pill px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 ${active ? st.active : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}"><i class="${st.icon}"></i> ${j} <span class="px-1.5 py-0.5 rounded-md ${active ? 'bg-white/25' : 'bg-slate-200 dark:bg-slate-700'} text-[10px]">${count}</span></button>`;
-            }).join('');
-            const kList = getKelasListByJenjang(analisisFilter.jenjang);
-            document.getElementById('analisis-kelas-tabs').innerHTML = `<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Kelas:</span>` +
-                `<button onclick="analisisFilter.kelas='SEMUA'; tableState.analisis.page=1; renderAnalisisSection();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${analisisFilter.kelas === 'SEMUA' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">Semua Kelas ${analisisFilter.jenjang}</button>` +
-                kList.map(k => { const c = hasilData.filter(h => normJenjang(h.jenjang) === analisisFilter.jenjang && String(h.kelas||'').trim().toUpperCase() === k).length; return `<button onclick="analisisFilter.kelas='${k}'; tableState.analisis.page=1; renderAnalisisSection();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${analisisFilter.kelas === k ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">${k} (${c})</button>`; }).join('');
-            renderAnalisis();
-        }
-        function getAnalisisSoalAndHasil() {
-            const students = hasilData.filter(h => normJenjang(h.jenjang)===analisisFilter.jenjang && (analisisFilter.kelas==='SEMUA' || String(h.kelas||'').trim().toUpperCase()===analisisFilter.kelas));
-            const activeSoal = soalData.filter(s => !s.is_archived && (String(s.jenjang||'SEMUA').toUpperCase()==='SEMUA' || String(s.jenjang||'SEMUA').toUpperCase()===analisisFilter.jenjang)).sort((a,b)=>a.id-b.id);
-            return { students, activeSoal };
+        function renderAnalisisFilters() {
+            document.getElementById('analisis-jenjang-tabs').innerHTML = ['SEMUA', 'SD', 'SMP', 'SMA'].map(j =>
+                `<button onclick="analisisJenjangFilter='${j}';analisisKelasFilter='SEMUA';renderAnalisisFilters();renderAnalisis();" class="jenjang-pill px-3.5 py-1.5 rounded-xl text-xs font-bold ${analisisJenjangFilter===j?'bg-indigo-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-600'}">${j}</button>`
+            ).join('');
+            const base = analisisJenjangFilter === 'SEMUA' ? allHasil : allHasil.filter(x => x.jenjang === analisisJenjangFilter);
+            const kelasList = ['SEMUA', ...new Set(base.map(x => x.kelas).filter(Boolean))];
+            document.getElementById('analisis-kelas-tabs').innerHTML = `<span class="text-[11px] font-bold text-slate-400 mr-1">Kelas:</span>` + kelasList.map(k =>
+                `<button onclick="analisisKelasFilter='${k}';renderAnalisisFilters();renderAnalisis();" class="px-3 py-1 rounded-lg text-xs font-semibold ${analisisKelasFilter===k?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-600'}">${k}</button>`
+            ).join('');
         }
         function renderAnalisis() {
+            const activeSoal = allSoal.filter(s => !s.is_archived);
+            const filteredH = allHasil.filter(x => (analisisJenjangFilter==='SEMUA'||x.jenjang===analisisJenjangFilter) && (analisisKelasFilter==='SEMUA'||x.kelas===analisisKelasFilter));
             const thead = document.getElementById('analisis-thead'), tbody = document.getElementById('analisis-tbody');
-            const { students, activeSoal } = getAnalisisSoalAndHasil(), q = tableState.analisis.query, st = tableState.analisis;
-            if (analisisFilter.mode === 'siswa') {
-                const filtered = students.filter(h => !q || String(h.nama||'').toLowerCase().includes(q) || String(h.kelas||'').toLowerCase().includes(q));
-                renderPaginationBar('analisis', filtered.length);
-                const slice = filtered.slice((st.page-1)*st.perPage, st.page*st.perPage);
-                thead.innerHTML = `<tr class="bg-slate-50 dark:bg-slate-800/70 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800"><th class="p-3 sticky left-0 bg-slate-50 dark:bg-slate-800 z-10 min-w-[180px]">Nama Siswa</th><th class="p-3 text-center">Kelas</th><th class="p-3 text-center">Skor</th>${activeSoal.map((s,idx)=>`<th class="p-2 text-center min-w-[52px]">S${idx+1}</th>`).join('')}</tr>`;
-                if (!slice.length || !activeSoal.length) { tbody.innerHTML = `<tr><td colspan="${3+activeSoal.length}" class="p-10 text-center text-slate-400 text-sm">Belum ada data analisis.</td></tr>`; return; }
-                tbody.innerHTML = slice.map(h => `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="p-3 sticky left-0 bg-white dark:bg-slate-900 z-10 font-semibold border-r border-slate-100 dark:border-slate-800">${h.nama||'-'}</td><td class="p-3 text-center text-xs">${h.kelas||'-'}</td><td class="p-3 text-center font-bold text-indigo-600">${h.skor??0}</td>${activeSoal.map(s=>{const ok=isAnswerCorrect(s,h.jawaban_json?h.jawaban_json[s.id]:undefined); if(ok===null) return `<td class="p-2 text-center"><span class="inline-flex w-7 h-7 items-center justify-center rounded-lg bg-slate-100 text-slate-400 text-[10px] font-bold">-</span></td>`; return ok?`<td class="p-2 text-center"><span class="inline-flex w-7 h-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-bold text-xs">B</span></td>`:`<td class="p-2 text-center"><span class="inline-flex w-7 h-7 items-center justify-center rounded-lg bg-rose-100 text-rose-700 font-bold text-xs">S</span></td>`;}).join('')}</tr>`).join('');
+
+            if (analisisMode === 'siswa') {
+                renderPagination('analisis', filteredH.length);
+                thead.innerHTML = `<tr class="bg-slate-50 dark:bg-slate-800 text-[11px] uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800"><th class="p-3 font-semibold">Siswa</th><th class="p-3 font-semibold text-center">Skor</th>${activeSoal.map((_, i) => `<th class="p-2 text-center font-semibold">#${i+1}</th>`).join('')}</tr>`;
+                tbody.innerHTML = filteredH.length ? filteredH.map(h => {
+                    const ansObj = h.jawaban_json || {};
+                    return `<tr><td class="p-3 font-bold whitespace-nowrap">${h.nama}<div class="text-[10px] text-slate-400">${h.kelas}</div></td><td class="p-3 text-center font-extrabold text-indigo-600">${h.skor}</td>${activeSoal.map(s => {
+                        const ok = checkSoalCorrect(s, ansObj[s.id]);
+                        return `<td class="p-2 text-center font-bold text-xs ${ok?'text-emerald-600 bg-emerald-50/50':'text-rose-500 bg-rose-50/40'}">${ok?'B':'S'}</td>`;
+                    }).join('')}</tr>`;
+                }).join('') : `<tr><td colspan="${activeSoal.length+2}" class="p-8 text-center text-xs text-slate-400">Belum ada data analisis.</td></tr>`;
             } else {
-                const filtered = activeSoal.filter(s => !q || String(s.text||'').toLowerCase().includes(q) || String(s.id).includes(q));
-                renderPaginationBar('analisis', filtered.length);
-                const slice = filtered.slice((st.page-1)*st.perPage, st.page*st.perPage);
-                thead.innerHTML = `<tr class="bg-slate-50 dark:bg-slate-800/70 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800"><th class="p-3.5">Soal</th><th class="p-3.5 text-center">Dijawab</th><th class="p-3.5 text-center">Benar (%)</th><th class="p-3.5 text-center">Tingkat Kesukaran</th><th class="p-3.5">Distribusi Jawaban</th></tr>`;
-                if (!slice.length || !students.length) { tbody.innerHTML = `<tr><td colspan="5" class="p-10 text-center text-slate-400 text-sm">Butuh minimal 1 soal &amp; 1 siswa.</td></tr>`; return; }
-                tbody.innerHTML = slice.map(s => {
-                    let total=0, benar=0; const dist={};
-                    students.forEach(h => { const ans=h.jawaban_json?h.jawaban_json[s.id]:undefined, ok=isAnswerCorrect(s,ans); if(ok===null) return; total++; const kStr=typeof ans==='object'?JSON.stringify(ans):String(ans).toUpperCase(); dist[kStr]=(dist[kStr]||0)+1; if(ok) benar++; });
-                    const pct = total>0 ? Math.round((benar/total)*100) : 0;
-                    const label = pct>=70?'<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Mudah</span>':pct>=35?'<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">Sedang</span>':'<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Sukar</span>';
-                    return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="p-3.5 max-w-sm"><div class="font-bold text-xs text-indigo-600">#${s.id} (${s.type_label||s.type})</div><div class="truncate text-xs text-slate-600 dark:text-slate-300">${s.text}</div></td><td class="p-3.5 text-center font-semibold">${total}</td><td class="p-3.5 text-center font-bold">${pct}%</td><td class="p-3.5 text-center">${label}</td><td class="p-3.5">${Object.entries(dist).map(([k,v])=>`<span class="inline-block mr-2 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px]"><b>${k}:</b> ${v}</span>`).join('')||'-'}</td></tr>`;
+                renderPagination('analisis', activeSoal.length);
+                thead.innerHTML = `<tr class="bg-slate-50 dark:bg-slate-800 text-[11px] uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800"><th class="p-3">No</th><th class="p-3">Ringkasan Soal</th><th class="p-3 text-center">Benar</th><th class="p-3 text-center">Salah</th><th class="p-3 text-center">Tingkat Benar</th></tr>`;
+                tbody.innerHTML = activeSoal.map((s, i) => {
+                    let b = 0; filteredH.forEach(h => { if (checkSoalCorrect(s, (h.jawaban_json||{})[s.id])) b++; });
+                    const tot = filteredH.length, pct = tot ? Math.round((b / tot) * 100) : 0;
+                    return `<tr><td class="p-3 font-bold">${i+1}</td><td class="p-3 text-xs">${stripHtml(s.text).slice(0, 90)}</td><td class="p-3 text-center text-emerald-600 font-bold">${b}</td><td class="p-3 text-center text-rose-500 font-bold">${tot-b}</td><td class="p-3 text-center font-bold">${pct}%</td></tr>`;
                 }).join('');
             }
         }
-        function exportAnalisisExcel() {
-            const { students, activeSoal } = getAnalisisSoalAndHasil(); if (!students.length || !activeSoal.length) return showToast('Data analisis kosong.', 'info');
-            const rows = students.map((h,i) => { const obj={No:i+1,Nama:h.nama||'-',Jenjang:normJenjang(h.jenjang),Kelas:h.kelas||'-',Skor:h.skor??0}; activeSoal.forEach((s,idx)=>{const ok=isAnswerCorrect(s,h.jawaban_json?h.jawaban_json[s.id]:undefined); obj[`S${idx+1}`]=ok===null?'-':ok?'B':'S';}); return obj; });
-            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Analisis'); XLSX.writeFile(wb, `Analisis_${analisisFilter.jenjang}_${analisisFilter.kelas}.xlsx`); showToast('Excel Analisis diunduh!');
+        function checkSoalCorrect(s, ans) {
+            if (ans === undefined || ans === null || ans === '') return false;
+            if (s.type === 'pg') return String(ans).toUpperCase() === String(s.answer_key).toUpperCase();
+            if (s.type === 'pgk') {
+                const u = Array.isArray(ans) ? [...ans].sort() : [], k = Array.isArray(s.answer_key) ? [...s.answer_key].sort() : [];
+                return u.length === k.length && u.every((v, i) => v === k[i]);
+            }
+            if (s.type === 'bs') {
+                const u = ans || {}, k = s.answer_key || {}, ks = Object.keys(k);
+                return ks.length > 0 && ks.every(x => u[x] === k[x]);
+            }
+            return String(ans).trim().toLowerCase() === String(s.answer_key).trim().toLowerCase();
         }
+        function stripHtml(html) { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent || ''; }
+        function exportAnalisisExcel() { exportHasilCSV(); }
 
         // ================= LEADERBOARD =================
         function renderLeaderboard() {
-            const j = document.getElementById('lb-jenjang-filter').value;
-            const sorted = hasilData.filter(h => normJenjang(h.jenjang) === j).sort((a,b) => (Number(b.skor)||0)-(Number(a.skor)||0) || (Number(a.pelanggaran)||0)-(Number(b.pelanggaran)||0));
-            const podium = document.getElementById('leaderboard-podium'), list = document.getElementById('leaderboard-list');
-            if (!sorted.length) { podium.innerHTML = ''; list.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm">Belum ada peserta di jenjang ${j}.</div>`; return; }
-            const medals = [{label:'Juara 1',ring:'border-amber-400 bg-amber-50/50 dark:bg-amber-900/15',icon:'ph-fill ph-crown text-amber-500'},{label:'Juara 2',ring:'border-slate-300 bg-slate-50 dark:bg-slate-800/50',icon:'ph-fill ph-medal text-slate-400'},{label:'Juara 3',ring:'border-orange-300 bg-orange-50/40 dark:bg-orange-900/15',icon:'ph-fill ph-medal text-orange-500'}];
-            podium.innerHTML = sorted.slice(0,3).map((h,i)=>`<div class="card-hover rounded-2xl border-2 ${medals[i].ring} p-5 text-center"><i class="${medals[i].icon} text-3xl mb-1"></i><p class="text-[11px] font-bold uppercase text-slate-500">${medals[i].label}</p><h3 class="font-display font-bold text-base mt-1 truncate">${h.nama||'-'}</h3><p class="text-xs text-slate-500">Kelas ${h.kelas||'-'}</p><div class="mt-3 font-display text-3xl font-extrabold text-indigo-600">${h.skor??0}</div></div>`).join('');
-            list.innerHTML = sorted.slice(0,20).map((h,i)=>`<div class="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40"><div class="flex items-center gap-3.5"><span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-display font-bold text-sm flex items-center justify-center ${i<3?'text-amber-600':'text-slate-500'}">#${i+1}</span><div><p class="font-semibold text-sm">${h.nama||'-'}</p><p class="text-[11px] text-slate-400">Kelas ${h.kelas||'-'} • NISN: ${h.nisn||'-'}</p></div></div><div class="text-right"><p class="font-display font-extrabold text-lg text-indigo-600">${h.skor??0}</p><p class="text-[10px] text-slate-400">B:${h.benar??0} S:${h.salah??0}</p></div></div>`).join('');
+            const j = document.getElementById('lb-jenjang-filter')?.value || 'SD';
+            const list = allHasil.filter(x => x.jenjang === j).sort((a, b) => (b.skor - a.skor) || ((a.pelanggaran||0) - (b.pelanggaran||0)));
+            const top3 = list.slice(0, 3);
+            document.getElementById('leaderboard-podium').innerHTML = top3.length ? top3.map((x, i) => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border ${i===0?'border-amber-400 shadow-lg':'border-slate-200 dark:border-slate-800'} p-5 text-center">
+                    <div class="text-xs font-extrabold uppercase tracking-wider ${i===0?'text-amber-500':'text-slate-400'}">Peringkat #${i+1}</div>
+                    <div class="font-display text-lg font-extrabold mt-1">${x.nama}</div>
+                    <div class="text-xs text-slate-400">${x.kelas} • ${x.nisn}</div>
+                    <div class="font-display text-3xl font-extrabold text-indigo-600 mt-2">${x.skor}</div>
+                </div>`).join('') : `<div class="col-span-3 p-6 text-center text-xs text-slate-400">Belum ada data leaderboard untuk jenjang ${j}.</div>`;
+
+            document.getElementById('leaderboard-list').innerHTML = list.slice(3, 30).map((x, i) => `
+                <div class="px-5 py-3 flex items-center justify-between text-sm">
+                    <div class="flex items-center gap-3"><span class="w-6 text-xs font-bold text-slate-400">#${i+4}</span><div><div class="font-bold">${x.nama}</div><div class="text-[11px] text-slate-400">${x.kelas}</div></div></div>
+                    <span class="font-display font-extrabold text-indigo-600">${x.skor}</span>
+                </div>`).join('');
         }
 
-        // ================= RICH TEXT EDITOR, MODAL SOAL & OPSI E =================
-        const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
-
-        function buildOptionEditors() {
-            const container = document.getElementById('pg-options-list');
-            if (!container) return;
-            container.innerHTML = OPTION_LETTERS.map(L => `
-                <div id="opt-wrap-${L}" class="flex items-start gap-2.5">
-                    <span class="w-8 h-8 mt-1 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center shrink-0">${L}</span>
-                    <div class="rte-wrapper flex-1">
-                        <div class="rte-toolbar">
-                            <button type="button" class="rte-btn" title="Bold" onclick="execRte('opt-editor-${L}', 'bold')"><b>B</b></button>
-                            <button type="button" class="rte-btn" title="Italic" onclick="execRte('opt-editor-${L}', 'italic')"><i>I</i></button>
-                            <button type="button" class="rte-btn" title="Underline" onclick="execRte('opt-editor-${L}', 'underline')"><u>U</u></button>
-                            <button type="button" class="rte-btn" title="Coret" onclick="execRte('opt-editor-${L}', 'strikeThrough')"><s>S</s></button>
-                            <button type="button" class="rte-btn" title="Pangkat / Kuadrat" onclick="execRte('opt-editor-${L}', 'superscript')">x<sup>2</sup></button>
-                            <button type="button" class="rte-btn" title="Subscript" onclick="execRte('opt-editor-${L}', 'subscript')">x<sub>2</sub></button>
-                            <button type="button" class="rte-btn" title="Insert Gambar" onclick="insertRteImage('opt-editor-${L}')"><i class="ph-bold ph-image text-xs"></i></button>
-                            <button type="button" class="rte-btn" title="Insert Audio" onclick="insertRteAudio('opt-editor-${L}')"><i class="ph-bold ph-speaker-high text-xs"></i></button>
+        // ================= BANK SOAL & ARSIP =================
+        async function loadSoal() {
+            const { data } = await supabaseClient.from('bank_soal').select('*').order('id', { ascending: false });
+            allSoal = data || [];
+            const active = allSoal.filter(s => !s.is_archived);
+            const archived = allSoal.filter(s => s.is_archived);
+            document.getElementById('kpi-total-soal').textContent = active.length;
+            document.getElementById('kpi-total-arsip').textContent = `${archived.length} soal diarsipkan`;
+            document.getElementById('soal-count').textContent = active.length;
+            document.getElementById('arsip-count').textContent = archived.length;
+            renderSoal();
+            renderArsip();
+        }
+        function renderSoal() {
+            const q = (document.getElementById('filter-soal')?.value || '').trim().toLowerCase();
+            const list = allSoal.filter(s => !s.is_archived && (!q || `${stripHtml(s.text)} ${s.jenjang} ${s.token}`.toLowerCase().includes(q)));
+            renderPagination('soal', list.length);
+            const { page, perPage } = pagination.soal;
+            const slice = list.slice((page - 1) * perPage, page * perPage);
+            document.getElementById('soal-list').innerHTML = slice.length ? slice.map(s => `
+                <div class="p-4 flex items-start justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap gap-1.5 mb-1">
+                            <span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 text-[10px] font-bold uppercase">${s.type}</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold">${s.jenjang || 'SEMUA'}</span>
+                            ${s.token ? `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-mono text-[10px] font-bold">${s.token}</span>` : ''}
                         </div>
-                        <div id="opt-editor-${L}" class="rte-editor rte-sm" contenteditable="true" data-placeholder="Opsi ${L}${L === 'E' ? ' (Opsional / Khusus SMA)' : ''}"></div>
+                        <div class="text-sm font-medium text-slate-800 dark:text-slate-100 line-clamp-2">${stripHtml(s.text)}</div>
                     </div>
-                </div>
-            `).join('');
+                    <div class="flex gap-1.5 shrink-0">
+                        <button onclick="openSoalModal(${s.id})" title="Edit" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-indigo-600"><i class="ph-bold ph-pencil-simple"></i></button>
+                        <button onclick="toggleArchiveSoal(${s.id}, true)" title="Arsipkan" class="p-2 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100"><i class="ph-bold ph-archive"></i></button>
+                        <button onclick="deleteSoal(${s.id})" title="Hapus" class="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                </div>`).join('') : `<div class="p-8 text-center text-xs text-slate-400">Belum ada soal aktif.</div>`;
         }
-        document.addEventListener('DOMContentLoaded', buildOptionEditors);
+        function renderArsip() {
+            const q = (document.getElementById('filter-arsip')?.value || '').trim().toLowerCase();
+            const list = allSoal.filter(s => s.is_archived && (!q || `${stripHtml(s.text)} ${s.jenjang}`.toLowerCase().includes(q)));
+            renderPagination('arsip', list.length);
+            const { page, perPage } = pagination.arsip;
+            const slice = list.slice((page - 1) * perPage, page * perPage);
+            document.getElementById('arsip-list').innerHTML = slice.length ? slice.map(s => `
+                <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="text-sm line-clamp-1">${stripHtml(s.text)}</div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button onclick="toggleArchiveSoal(${s.id}, false)" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Pulihkan</button>
+                        <button onclick="deleteSoal(${s.id})" class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                </div>`).join('') : `<div class="p-8 text-center text-xs text-slate-400">Arsip soal kosong.</div>`;
+        }
+        async function toggleArchiveSoal(id, state) {
+            await supabaseClient.from('bank_soal').update({ is_archived: state }).eq('id', id);
+            showToast(state ? 'Soal dipindahkan ke arsip.' : 'Soal dipulihkan ke Bank Soal.');
+            loadSoal();
+        }
+        async function deleteSoal(id) {
+            if (!confirm('Hapus soal ini permanen?')) return;
+            await supabaseClient.from('bank_soal').delete().eq('id', id);
+            showToast('Soal dihapus.');
+            loadSoal();
+        }
 
-        function execRte(editorId, command, value = null) {
-            const el = document.getElementById(editorId);
-            if (!el) return;
-            el.focus();
-            document.execCommand(command, false, value);
-        }
-        function insertRteImage(editorId) {
-            const url = prompt('Masukkan URL Gambar (https://...):');
-            if (!url || !url.trim()) return;
-            execRte(editorId, 'insertHTML', `<img src="${url.trim()}" alt="Gambar Soal" class="rounded-lg max-h-60 my-1">`);
-        }
-        function insertRteAudio(editorId) {
-            const url = prompt('Masukkan URL Audio (.mp3 / .wav / .ogg):');
-            if (!url || !url.trim()) return;
-            execRte(editorId, 'insertHTML', `<audio controls src="${url.trim()}" class="w-full max-w-xs my-1"></audio>`);
-        }
-        function toggleOpsiEVisibility() {
-            const j = document.getElementById('soal-jenjang').value;
-            const wrapE = document.getElementById('opt-wrap-E');
-            const qkeyE = document.getElementById('qkey-E');
-            const showE = (j === 'SMA' || j === 'SEMUA');
-            if (wrapE) wrapE.classList.toggle('opacity-70', !showE);
-            if (qkeyE) qkeyE.classList.toggle('opacity-60', !showE);
-        }
-        function toggleQuickKey(letter) {
-            const input = document.getElementById('soal-key');
-            let keys = input.value.toUpperCase().split(',').map(x => x.trim()).filter(Boolean);
-            if (keys.includes(letter)) keys = keys.filter(k => k !== letter);
-            else {
-                if (keys.length >= 3) { showToast('Maksimal 3 kunci jawaban yang bisa dipilih sekaligus.', 'info'); return; }
-                keys.push(letter); keys.sort();
-            }
-            input.value = keys.join(',');
-            syncQuickKeyButtons();
-        }
-        function syncQuickKeyButtons() {
-            const keys = document.getElementById('soal-key').value.toUpperCase().split(',').map(x => x.trim()).filter(Boolean);
-            OPTION_LETTERS.forEach(L => {
-                const btn = document.getElementById(`qkey-${L}`);
-                if (!btn) return;
-                const active = keys.includes(L);
-                btn.className = active
-                    ? 'qkey-btn w-9 h-9 rounded-xl bg-indigo-600 text-white border border-indigo-600 font-bold text-xs shadow-sm transition'
-                    : 'qkey-btn w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 font-bold text-xs transition';
-            });
-        }
-        function openSoalModal(isEdit = false) {
-            if (!isEdit) resetSoalForm();
-            const modal = document.getElementById('modal-soal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-            toggleOpsiEVisibility(); syncQuickKeyButtons();
+        // Modal Soal Editor
+        function execRte(cmd) { document.execCommand(cmd, false, null); }
+        function openSoalModal(id = null) {
+            document.getElementById('soal-edit-id').value = id || '';
+            document.getElementById('modal-soal-title').textContent = id ? 'Edit Soal' : 'Tambah Soal Baru';
+            const s = id ? allSoal.find(x => x.id === id) : null;
+            document.getElementById('soal-type').value = s ? s.type : 'pg';
+            document.getElementById('soal-jenjang').value = s ? (s.jenjang || 'SEMUA') : 'SEMUA';
+            document.getElementById('soal-kelas').value = s ? (s.kelas || '') : '';
+            document.getElementById('soal-token').value = s ? (s.token || '') : '';
+            document.getElementById('soal-image').value = s ? (s.image || '') : '';
+            document.getElementById('soal-text-editor').innerHTML = s ? (s.text || '') : '';
+            renderSoalFormInputs(s);
+            document.getElementById('modal-soal').classList.remove('hidden');
+            document.getElementById('modal-soal').classList.add('flex');
         }
         function closeSoalModal() {
-            const modal = document.getElementById('modal-soal');
-            modal.classList.add('hidden'); modal.classList.remove('flex');
+            document.getElementById('modal-soal').classList.add('hidden');
+            document.getElementById('modal-soal').classList.remove('flex');
         }
-        function toggleSoalFields() {
+        function renderSoalFormInputs(existing = null) {
             const type = document.getElementById('soal-type').value;
-            document.getElementById('pg-options-group').classList.toggle('hidden', type !== 'pg' && type !== 'pgk');
-            document.getElementById('bs-statements-group').classList.toggle('hidden', type !== 'bs');
-            document.getElementById('answer-key-wrapper').classList.toggle('hidden', type === 'bs');
-            document.getElementById('key-checkboxes-wrap').classList.toggle('hidden', type !== 'pg' && type !== 'pgk');
-            document.getElementById('soal-key').required = (type !== 'bs');
-            document.getElementById('soal-key-hint').innerHTML =
-                type === 'pg' ? 'Isi 1 huruf (misal: <b>A</b>) atau 2–3 huruf pisah koma (misal: <b>A,C</b> / <b>A,C,E</b>).'
-                : type === 'pgk' ? 'Pilih 2–3 huruf jawaban benar, pisahkan dengan koma (misal: <b>A,C,D</b>).'
-                : 'Ketik jawaban singkat yang benar.';
+            const box = document.getElementById('soal-dynamic-inputs');
+            if (type === 'pg' || type === 'pgk') {
+                const opts = existing?.options || ['A', 'B', 'C', 'D', 'E'].map(k => ({ key: k, text: '' }));
+                const key = existing?.answer_key;
+                box.innerHTML = `<div class="space-y-2"><label class="block text-[11px] font-bold uppercase text-slate-500">Opsi Jawaban (${type === 'pg' ? 'Pilih 1 Benar' : 'Centang >1 Benar'})</label>` +
+                    opts.map(o => {
+                        const checked = type === 'pg' ? key === o.key : (Array.isArray(key) && key.includes(o.key));
+                        return `<div class="flex items-center gap-2">
+                            <input type="${type==='pg'?'radio':'checkbox'}" name="soal-key" value="${o.key}" ${checked?'checked':''} class="w-4 h-4 accent-indigo-600">
+                            <span class="w-6 text-xs font-bold">${o.key}</span>
+                            <input type="text" data-opt-key="${o.key}" value="${o.text.replace(/"/g,'&quot;')}" placeholder="Teks opsi ${o.key}" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none">
+                        </div>`;
+                    }).join('') + `</div>`;
+            } else if (type === 'isian') {
+                box.innerHTML = `<div><label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Kunci Jawaban Singkat</label>
+                    <input type="text" id="soal-key-isian" value="${existing?.answer_key || ''}" required placeholder="Contoh: Jakarta" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none"></div>`;
+            } else {
+                box.innerHTML = `<p class="text-xs text-slate-400">Untuk tipe Benar/Salah, gunakan format pernyataan JSON atau import Excel.</p>`;
+            }
         }
-        function resetSoalForm() {
-            document.getElementById('form-soal').reset();
-            document.getElementById('edit-soal-id').value = '';
-            const qEd = document.getElementById('soal-text-editor');
-            if (qEd) qEd.innerHTML = '';
-            OPTION_LETTERS.forEach(L => { const ed = document.getElementById(`opt-editor-${L}`); if (ed) ed.innerHTML = ''; });
-            document.getElementById('form-soal-title').textContent = 'Tambah Soal Baru';
-            document.getElementById('btn-save-label').textContent = 'Simpan Soal ke Supabase';
-            toggleSoalFields(); syncQuickKeyButtons();
-        }
-        async function loadSoal() { const { data, error } = await supabaseClient.from('bank_soal').select('*').order('id', { ascending: false }); if (error) { showToast('Gagal memuat soal: ' + error.message, 'error'); return; } soalData = data || []; renderSoalLists(); }
-        function renderSoalLists() {
-            const activeAll = soalData.filter(s => !s.is_archived), arsipAll = soalData.filter(s => !!s.is_archived);
-            document.getElementById('soal-count').textContent = activeAll.length; document.getElementById('arsip-count').textContent = arsipAll.length;
-            const renderGroup = (key, source, containerId, isArchived) => {
-                const q = tableState[key].query;
-                const filtered = source.filter(s => !q || String(s.text||'').toLowerCase().includes(q) || String(s.jenjang||'').toLowerCase().includes(q) || String(s.kelas||'').toLowerCase().includes(q) || String(s.token||'').toLowerCase().includes(q) || String(s.id).includes(q));
-                renderPaginationBar(key, filtered.length);
-                const st = tableState[key], slice = filtered.slice((st.page-1)*st.perPage, st.page*st.perPage), el = document.getElementById(containerId);
-                if (!slice.length) { el.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm">Belum ada soal.</div>`; return; }
-                el.innerHTML = slice.map(s => {
-                    const detail = Array.isArray(s.options)&&s.options.length ? `<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 pt-1">${s.options.map(o=>`<span><b>${o.key}.</b> ${o.text}</span>`).join('')}</div>` : Array.isArray(s.statements)&&s.statements.length ? `<div class="text-xs text-slate-500 pt-1">${s.statements.map(st=>`<div>• <b>${st.key}:</b> ${st.text}</div>`).join('')}</div>` : '';
-                    return `<div class="p-5 hover:bg-slate-50 dark:hover:bg-slate-800/40 flex items-start justify-between gap-4"><div class="space-y-1.5 flex-1"><div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-bold">#${s.id}</span><span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold">${s.type_label||s.type}</span><span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-semibold">${s.jenjang||'SEMUA'} / ${s.kelas||'SEMUA'}</span>${s.token?`<span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[11px] font-mono">Token: ${s.token}</span>`:''}<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-mono">Kunci: ${Array.isArray(s.answer_key)?s.answer_key.join(','):(typeof s.answer_key==='object'&&s.answer_key?JSON.stringify(s.answer_key):(s.answer_key??'-'))}</span></div><div class="text-sm">${s.text}</div>${detail}</div><div class="flex items-center gap-1.5 shrink-0">${isArchived?`<button onclick="toggleArchiveSoal(${s.id},false)" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Pulihkan</button>`:`<button onclick="startEditSoal(${s.id})" class="p-2 rounded-lg bg-amber-50 text-amber-600"><i class="ph-bold ph-pencil-simple"></i></button><button onclick="toggleArchiveSoal(${s.id},true)" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600"><i class="ph-bold ph-archive"></i></button>`}<button onclick="deleteSoal(${s.id})" class="p-2 rounded-lg bg-rose-50 text-rose-600"><i class="ph-bold ph-trash"></i></button></div></div>`;
-                }).join('');
-            };
-            renderGroup('soal', activeAll, 'soal-list', false); renderGroup('arsip', arsipAll, 'arsip-list', true);
-        }
-        async function toggleArchiveSoal(id, archiveState) { const { error } = await supabaseClient.from('bank_soal').update({ is_archived: archiveState }).eq('id', id); if (error) return showToast('Gagal: ' + error.message, 'error'); showToast(archiveState?`Soal #${id} diarsipkan.`:`Soal #${id} dipulihkan.`); await loadSoal(); renderOverview(); }
-        function startEditSoal(id) {
-            const s = soalData.find(x => x.id === id); if (!s) return;
-            resetSoalForm();
-            document.getElementById('edit-soal-id').value = s.id;
-            document.getElementById('soal-type').value = s.type || 'pg';
-            document.getElementById('soal-jenjang').value = (s.jenjang || 'SEMUA').toUpperCase();
-            document.getElementById('soal-kelas').value = s.kelas || 'SEMUA';
-            document.getElementById('soal-token').value = s.token || '';
-            document.getElementById('soal-image').value = s.image || '';
-            document.getElementById('soal-text-editor').innerHTML = s.text || '';
-            toggleSoalFields();
-            if ((s.type === 'pg' || s.type === 'pgk') && Array.isArray(s.options)) {
-                const map = {}; s.options.forEach(o => map[o.key] = o.text);
-                OPTION_LETTERS.forEach(L => { const ed = document.getElementById(`opt-editor-${L}`); if (ed) ed.innerHTML = map[L] || ''; });
-                document.getElementById('soal-key').value = Array.isArray(s.answer_key) ? s.answer_key.join(',') : (s.answer_key || '');
-            } else if (s.type === 'bs' && Array.isArray(s.statements)) {
-                const kMap = typeof s.answer_key === 'object' && s.answer_key ? s.answer_key : {};
-                [1,2,3].forEach(n => { const st = s.statements.find(x => x.key === `S${n}`); document.getElementById(`bs-s${n}`).value = st ? st.text : ''; document.getElementById(`bs-k${n}`).value = kMap[`S${n}`] || 'B'; });
-            } else document.getElementById('soal-key').value = s.answer_key || '';
-            document.getElementById('form-soal-title').textContent = `Edit Soal #${s.id}`;
-            document.getElementById('btn-save-label').textContent = 'Simpan Perubahan';
-            openSoalModal(true);
-        }
-        async function deleteSoal(id) { if (!confirm(`Hapus permanen soal #${id}?`)) return; const { error } = await supabaseClient.from('bank_soal').delete().eq('id', id); if (error) return showToast('Gagal: ' + error.message, 'error'); showToast(`Soal #${id} dihapus.`); await loadSoal(); renderOverview(); }
         async function saveSoal(e) {
             e.preventDefault();
-            const editId = document.getElementById('edit-soal-id').value;
-            let type = document.getElementById('soal-type').value;
-            const textHtml = document.getElementById('soal-text-editor').innerHTML.trim();
-            if (!textHtml || textHtml === '<br>') return showToast('Pertanyaan / wacana soal tidak boleh kosong!', 'error');
-            const labelMap = { pg:'Pilihan Ganda', pgk:'PG Kompleks (Pilih > 1)', bs:'Benar / Salah', isian:'Isian Singkat' };
-            let options = null, statements = null;
-            let rawKey = document.getElementById('soal-key').value.trim();
-            let answer_key = rawKey;
+            const id = document.getElementById('soal-edit-id').value;
+            const type = document.getElementById('soal-type').value;
+            const payload = {
+                type,
+                jenjang: document.getElementById('soal-jenjang').value,
+                kelas: document.getElementById('soal-kelas').value.trim().toUpperCase() || 'SEMUA',
+                token: document.getElementById('soal-token').value.trim().toUpperCase(),
+                image: document.getElementById('soal-image').value.trim(),
+                text: document.getElementById('soal-text-editor').innerHTML.trim(),
+                is_archived: false
+            };
             if (type === 'pg' || type === 'pgk') {
-                options = OPTION_LETTERS.map(L => ({ key: L, text: (document.getElementById(`opt-editor-${L}`).innerHTML || '').trim() })).filter(o => o.text !== '' && o.text !== '<br>');
-                const keyArr = rawKey.toUpperCase().split(',').map(x => x.trim()).filter(Boolean);
-                if (keyArr.length > 1) { type = 'pgk'; answer_key = keyArr; }
-                else answer_key = type === 'pgk' ? keyArr : (keyArr[0] || '');
-            } else if (type === 'bs') {
-                statements = []; answer_key = {};
-                [1,2,3].forEach(n => { const t = document.getElementById(`bs-s${n}`).value.trim(); if (t) { statements.push({ key: `S${n}`, text: t }); answer_key[`S${n}`] = document.getElementById(`bs-k${n}`).value; } });
+                payload.options = Array.from(document.querySelectorAll('[data-opt-key]')).map(el => ({ key: el.dataset.optKey, text: el.value.trim() })).filter(o => o.text);
+                const checked = Array.from(document.querySelectorAll('input[name="soal-key"]:checked')).map(el => el.value);
+                payload.answer_key = type === 'pg' ? (checked[0] || 'A') : checked;
+            } else if (type === 'isian') {
+                payload.answer_key = document.getElementById('soal-key-isian').value.trim();
             }
-            const payload = { type, type_label: labelMap[type], jenjang: document.getElementById('soal-jenjang').value, kelas: document.getElementById('soal-kelas').value.trim().toUpperCase()||'SEMUA', token: document.getElementById('soal-token').value.trim().toUpperCase(), text: textHtml, image: document.getElementById('soal-image').value.trim(), options, statements, answer_key };
-            const btn = document.getElementById('btn-save-soal'); btn.disabled = true;
-            const { error } = editId ? await supabaseClient.from('bank_soal').update(payload).eq('id', editId) : await supabaseClient.from('bank_soal').insert([payload]);
-            btn.disabled = false;
-            if (error) return showToast('Gagal menyimpan: ' + error.message, 'error');
-            showToast(editId ? `Soal #${editId} diperbarui!` : 'Soal baru tersimpan!'); closeSoalModal(); resetSoalForm(); await loadSoal(); renderOverview();
+            if (id) await supabaseClient.from('bank_soal').update(payload).eq('id', Number(id));
+            else await supabaseClient.from('bank_soal').insert([payload]);
+            showToast(id ? 'Soal diperbarui!' : 'Soal baru ditambahkan!');
+            closeSoalModal();
+            loadSoal();
         }
+
         function downloadTemplateExcel() {
-            const sample = [{ type:'pg', type_label:'Pilihan Ganda', jenjang:'SMA', kelas:'10A', token:'DEMO26', text:'Ibu kota Indonesia adalah ...', image:'', options:JSON.stringify([{key:'A',text:'Bandung'},{key:'B',text:'Jakarta'},{key:'C',text:'Surabaya'},{key:'D',text:'Medan'},{key:'E',text:'Makassar'}]), statements:'', answer_key:'B' }];
-            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sample), 'Template_Soal'); XLSX.writeFile(wb, 'Template_Import_Bank_Soal_CBT.xlsx'); showToast('Template Excel diunduh!');
+            const ws = XLSX.utils.json_to_sheet([{ tipe: 'pg', jenjang: 'SMP', kelas: 'SEMUA', token: '', pertanyaan: 'Ibu kota Indonesia adalah?', A: 'Jakarta', B: 'Bandung', C: 'Surabaya', D: 'Medan', E: '', kunci: 'A' }]);
+            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Template');
+            XLSX.writeFile(wb, 'Template_Soal_CBT.xlsx');
         }
         async function handleImportFile(e) {
             const file = e.target.files[0]; if (!file) return;
-            const btn = document.getElementById('btn-import-excel'), original = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<i class="ph ph-spinner animate-spin"></i> Memproses...`;
-            try {
-                const wb = XLSX.read(await file.arrayBuffer(), { type:'array' });
-                const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval:'' });
-                const parseJ = (v) => { if (!v) return null; if (typeof v==='object') return v; try { return JSON.parse(v); } catch { return v; } };
-                const payload = rows.map(r => ({ type:String(r.type||'pg').trim().toLowerCase(), type_label:r.type_label||'Pilihan Ganda', jenjang:String(r.jenjang||'SEMUA').trim().toUpperCase(), kelas:String(r.kelas||'SEMUA').trim().toUpperCase(), token:String(r.token||'').trim().toUpperCase(), text:String(r.text||'').trim(), image:String(r.image||'').trim(), options:parseJ(r.options), statements:parseJ(r.statements), answer_key:parseJ(r.answer_key) })).filter(x=>x.text!=='');
-                if (!payload.length) return showToast('File kosong.', 'error');
-                const { error } = await supabaseClient.from('bank_soal').insert(payload); if (error) throw error;
-                showToast(`Berhasil import ${payload.length} soal dari Excel!`); await loadSoal(); renderOverview();
-            } catch (err) { showToast('Gagal import: ' + err.message, 'error'); }
-            finally { btn.disabled = false; btn.innerHTML = original; e.target.value = ''; }
+            const data = await file.arrayBuffer();
+            const wb = XLSX.read(data), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+            const payload = rows.map(r => ({
+                type: String(r.tipe || 'pg').toLowerCase(),
+                jenjang: String(r.jenjang || 'SEMUA').toUpperCase(),
+                kelas: String(r.kelas || 'SEMUA').toUpperCase(),
+                token: String(r.token || '').toUpperCase(),
+                text: String(r.pertanyaan || ''),
+                options: ['A','B','C','D','E'].filter(k => r[k] !== undefined && String(r[k]).trim() !== '').map(k => ({ key: k, text: String(r[k]) })),
+                answer_key: String(r.tipe||'pg').toLowerCase() === 'pgk' ? String(r.kunci||'').split(',').map(x=>x.trim().toUpperCase()) : String(r.kunci||'').trim().toUpperCase(),
+                is_archived: false
+            }));
+            if (payload.length) {
+                await supabaseClient.from('bank_soal').insert(payload);
+                showToast(`${payload.length} soal berhasil diimport dari Excel!`);
+                loadSoal();
+            }
+            e.target.value = '';
         }
         async function handleImportWord(e) {
             const file = e.target.files[0]; if (!file) return;
-            const btn = document.getElementById('btn-import-word'), original = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = `<i class="ph ph-spinner animate-spin"></i> Membaca Word...`;
-            try {
-                const arrayBuffer = await file.arrayBuffer();
-                const result = await mammoth.extractRawText({ arrayBuffer });
-                const lines = result.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-                const jenjang = document.getElementById('word-import-jenjang').value;
-                const token = document.getElementById('word-import-token').value.trim().toUpperCase();
-                const parsedSoal = [];
-                let current = null;
-                const pushCurrent = () => {
-                    if (current && current.text) {
-                        const rawKey = (current.answer_key || 'A').toUpperCase();
-                        const keyArr = rawKey.split(',').map(x => x.trim()).filter(Boolean);
-                        const isMulti = current.options.length > 0 && keyArr.length > 1;
-                        parsedSoal.push({
-                            type: current.options.length > 0 ? (isMulti ? 'pgk' : 'pg') : 'isian',
-                            type_label: current.options.length > 0 ? (isMulti ? 'PG Kompleks (Pilih > 1)' : 'Pilihan Ganda') : 'Isian Singkat',
-                            jenjang, kelas: 'SEMUA', token, text: current.text, image: '',
-                            options: current.options.length > 0 ? current.options : null,
-                            statements: null,
-                            answer_key: isMulti ? keyArr : (keyArr[0] || rawKey)
-                        });
-                    }
-                };
-                for (const line of lines) {
-                    const qMatch = line.match(/^(\d+)[\.\)]\s+(.+)/);
-                    const optMatch = line.match(/^([A-E])[\.\)]\s+(.+)/i);
-                    const keyMatch = line.match(/^(?:Kunci(?:\s+Jawaban)?|Jawaban)\s*[:=]\s*([A-E,\s]+|.+)/i);
-                    if (keyMatch && current) current.answer_key = keyMatch[1].trim().toUpperCase();
-                    else if (optMatch && current) current.options.push({ key: optMatch[1].toUpperCase(), text: optMatch[2].trim() });
-                    else if (qMatch) { pushCurrent(); current = { text: qMatch[2].trim(), options: [], answer_key: '' }; }
-                    else if (current && current.options.length === 0) current.text += ' ' + line;
+            const buf = await file.arrayBuffer();
+            const res = await mammoth.extractRawText({ arrayBuffer: buf });
+            const blocks = res.value.split(/\n(?=\d+\.\s)/).map(b => b.trim()).filter(Boolean);
+            const jenjang = document.getElementById('word-import-jenjang').value;
+            const token = document.getElementById('word-import-token').value.trim().toUpperCase();
+            const payload = [];
+            blocks.forEach(blk => {
+                const lines = blk.split('\n').map(l => l.trim()).filter(Boolean);
+                const qText = (lines[0] || '').replace(/^\d+\.\s*/, '');
+                const options = [];
+                let key = '';
+                lines.slice(1).forEach(l => {
+                    const optMatch = l.match(/^([A-E])\.\s*(.+)/);
+                    const keyMatch = l.match(/^Kunci\s*:\s*([A-E,\s]+)/i);
+                    if (optMatch) options.push({ key: optMatch[1], text: optMatch[2] });
+                    else if (keyMatch) key = keyMatch[1].replace(/\s+/g, '').toUpperCase();
+                });
+                if (qText && options.length) {
+                    const isPgk = key.includes(',');
+                    payload.push({
+                        type: isPgk ? 'pgk' : 'pg', jenjang, kelas: 'SEMUA', token, text: qText, options,
+                        answer_key: isPgk ? key.split(',') : (key || 'A'), is_archived: false
+                    });
                 }
-                pushCurrent();
-                if (!parsedSoal.length) { showToast('Tidak ada soal yang terbaca. Pastikan format: "1. Pertanyaan", "A. Opsi", "Kunci: A" (atau A,C).', 'error'); return; }
-                const { error } = await supabaseClient.from('bank_soal').insert(parsedSoal); if (error) throw error;
-                showToast(`Berhasil import ${parsedSoal.length} soal dari Word!`); await loadSoal(); renderOverview();
-            } catch (err) { showToast('Gagal import Word: ' + err.message, 'error'); }
-            finally { btn.disabled = false; btn.innerHTML = original; e.target.value = ''; }
+            });
+            if (payload.length) {
+                await supabaseClient.from('bank_soal').insert(payload);
+                showToast(`${payload.length} soal berhasil diimport dari Word!`);
+                loadSoal();
+            } else {
+                showToast('Tidak ada format soal yang cocok di file Word.', 'error');
+            }
+            e.target.value = '';
         }
+
+        // ================= TOKEN OTOMATIS 3 MENIT (SINKRON DENGAN INDEX.HTML) =================
+        function getAutoTokenForBucket(bucket) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let h = (bucket * 2654435761) >>> 0;
+            let token = '';
+            for (let i = 0; i < 6; i++) {
+                h = (Math.imul(h ^ (h >>> 15), 2246822507) + i * 3266489917) >>> 0;
+                token += chars[h % chars.length];
+            }
+            return token;
+        }
+        function updateLiveTokenUI() {
+            const nowMs = Date.now();
+            const bucket = Math.floor(nowMs / 180000);
+            const currentToken = getAutoTokenForBucket(bucket);
+            const remSeconds = Math.max(0, Math.ceil(((bucket + 1) * 180000 - nowMs) / 1000));
+            const mm = String(Math.floor(remSeconds / 60)).padStart(2, '0');
+            const ss = String(remSeconds % 60).padStart(2, '0');
+
+            const tEl = document.getElementById('live-auto-token');
+            const cEl = document.getElementById('live-token-countdown');
+            if (tEl) tEl.textContent = currentToken;
+            if (cEl) cEl.textContent = `${mm}:${ss}`;
+        }
+        function copyLiveToken() {
+            const token = document.getElementById('live-auto-token')?.textContent || '';
+            if (!token || token === '------') return;
+            navigator.clipboard.writeText(token).then(() => showToast(`Token ${token} berhasil disalin!`))
+                .catch(() => showToast('Gagal menyalin token.', 'error'));
+        }
+        updateLiveTokenUI();
+        setInterval(updateLiveTokenUI, 1000);
 
         // ================= PENGATURAN =================
         async function loadPengaturan() {
-            const { data } = await supabaseClient.from('pengaturan').select('*').eq('id', 1).maybeSingle();
-            if (data) {
-                document.getElementById('cfg-judul').value = data.judul_ujian || 'CBT Nusantara';
-                document.getElementById('cfg-durasi').value = data.durasi_menit || 60;
-                document.getElementById('cfg-token').value = data.token_aktif || '';
-                document.getElementById('cfg-maks-pelanggaran').value = data.maks_pelanggaran || 3;
-                document.getElementById('cfg-acak-soal').checked = !!data.acak_soal;
-                document.getElementById('cfg-acak-opsi').checked = !!data.acak_opsi;
-                document.getElementById('cfg-tampil-skor').checked = data.tampil_skor !== false;
-                document.getElementById('cfg-batasi-nisn').checked = !!data.batasi_nisn;
-            }
+            try {
+                const { data, error } = await supabaseClient.from('pengaturan').select('*').eq('id', 1).maybeSingle();
+                if (error) { console.warn('Pengaturan load warning:', error.message); return; }
+                if (data) {
+                    document.getElementById('cfg-judul').value = data.judul_ujian || 'CBT Nusantara Pro';
+                    document.getElementById('cfg-durasi').value = data.durasi_menit || 60;
+                    document.getElementById('cfg-token').value = data.token_aktif || '';
+                    document.getElementById('cfg-maks-pelanggaran').value = data.maks_pelanggaran || 3;
+                    document.getElementById('cfg-acak-soal').checked = !!data.acak_soal;
+                    document.getElementById('cfg-acak-opsi').checked = !!data.acak_opsi;
+                    document.getElementById('cfg-tampil-skor').checked = data.tampil_skor !== false;
+                    document.getElementById('cfg-batasi-nisn').checked = !!data.batasi_nisn;
+                }
+            } catch (err) { console.warn(err); }
         }
         async function savePengaturan(e) {
             e.preventDefault();
+            const btn = document.getElementById('btn-save-cfg');
+            if (btn) btn.disabled = true;
+
             const payload = {
                 id: 1,
                 judul_ujian: document.getElementById('cfg-judul').value.trim(),
@@ -1634,9 +1505,22 @@
                 tampil_skor: document.getElementById('cfg-tampil-skor').checked,
                 batasi_nisn: document.getElementById('cfg-batasi-nisn').checked
             };
-            const { error } = await supabaseClient.from('pengaturan').upsert([payload]);
-            if (error) return showToast('Gagal menyimpan: ' + error.message, 'error');
-            showToast('Pengaturan ujian & keamanan disimpan!');
+            try {
+                const { error } = await supabaseClient.from('pengaturan').upsert([payload], { onConflict: 'id' });
+                if (error) {
+                    if (String(error.message).toLowerCase().includes('permission denied')) {
+                        showToast('Akses ditolak! Jalankan SQL GRANT & POLICY tabel pengaturan di Supabase.', 'error');
+                    } else {
+                        showToast('Gagal menyimpan: ' + error.message, 'error');
+                    }
+                    return;
+                }
+                showToast('Pengaturan ujian & keamanan berhasil disimpan!');
+            } catch (err) {
+                showToast('Terjadi kesalahan: ' + err.message, 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
         }
     </script>
 </body>
