@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - CBT Nusantara</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Supabase JS Client v2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- ================= 1. LOGIN ADMIN ================= -->
+    <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900">
+        <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-8 border border-slate-200 dark:border-slate-700">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mx-auto mb-3 shadow-lg shadow-indigo-500/30">
+                    <i class="ph-fill ph-shield-check text-3xl"></i>
+                </div>
+                <h1 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Admin CBT Nusantara</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Masukkan PIN Admin untuk mengelola bank soal & rekap nilai.</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">PIN Admin</label>
+                    <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-center font-mono text-lg tracking-widest">
+                </div>
+                <div id="admin-login-error" class="hidden text-xs text-rose-600 dark:text-rose-400 font-semibold text-center"></div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 transition">
+                    Masuk Dashboard
+                </button>
+                <p class="text-[11px] text-center text-slate-400 mt-2">PIN bawaan: <b>123456</b> (bisa diubah di dalam kode file <code>admin.html</code>)</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= 2. DASHBOARD ADMIN ================= -->
+    <div id="admin-dashboard" class="hidden flex-col min-h-screen">
+        <!-- Navbar -->
+        <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
+                        <i class="ph-fill ph-shield-check text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-sm leading-tight">Panel Admin CBT Nusantara</h1>
+                        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung ke Supabase
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="index.html" target="_blank" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-semibold transition">
+                        <i class="ph-bold ph-arrow-square-out text-sm"></i> Buka Halaman Siswa
+                    </a>
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                        <i id="theme-icon" class="ph-fill ph-moon text-lg"></i>
+                    </button>
+                    <button onclick="logoutAdmin()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-semibold transition">
+                        <i class="ph-bold ph-sign-out text-sm"></i> Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Konten Utama -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+            <!-- Navigasi Tab -->
+            <div class="flex flex-wrap gap-2 bg-white dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 w-fit shadow-sm">
+                <button onclick="switchTab('hasil')" id="tab-btn-hasil" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2">
+                    <i class="ph-bold ph-chart-bar"></i> Rekap Hasil Ujian
+                </button>
+                <button onclick="switchTab('soal')" id="tab-btn-soal" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2">
+                    <i class="ph-bold ph-list-checks"></i> Bank Soal
+                </button>
+            </div>
+
+            <!-- ================= TAB: REKAP HASIL UJIAN ================= -->
+            <section id="tab-hasil" class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-xl font-bold">Rekap Hasil Ujian Siswa</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Data diambil secara real-time dari tabel <code>hasil_ujian</code>.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="filter-hasil" oninput="renderHasilTable()" placeholder="Cari nama / NISN / token..."
+                            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="loadHasil()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-sm font-semibold flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-arrows-clockwise"></i> Refresh
+                        </button>
+                        <button onclick="exportHasilCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+                            <i class="ph-bold ph-file-csv text-lg"></i> Export CSV / Excel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Catatan RLS SELECT jika kosong -->
+                <div id="hasil-rls-notice" class="hidden p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/50 text-amber-800 dark:text-amber-200 text-xs leading-relaxed">
+                    <b>Catatan:</b> Jika data belum muncul padahal sudah ada di Supabase, pastikan tabel <code>hasil_ujian</code> sudah memiliki RLS Policy <b>SELECT</b> untuk <code>public</code>. Jalankan di SQL Editor Supabase:<br>
+                    <code class="block mt-1.5 p-2 rounded-lg bg-white/70 dark:bg-slate-900/50 font-mono text-[11px]">create policy "Semua bisa baca hasil" on hasil_ujian for select using (true);</code>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 dark:bg-slate-700/50 text-xs uppercase text-slate-500 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                                    <th class="p-3.5 font-semibold">No</th>
+                                    <th class="p-3.5 font-semibold">Nama Peserta</th>
+                                    <th class="p-3.5 font-semibold">NISN</th>
+                                    <th class="p-3.5 font-semibold">Jenjang</th>
+                                    <th class="p-3.5 font-semibold">Token</th>
+                                    <th class="p-3.5 font-semibold text-center">Skor</th>
+                                    <th class="p-3.5 font-semibold text-center">Benar / Salah</th>
+                                    <th class="p-3.5 font-semibold text-center">Peringatan</th>
+                                    <th class="p-3.5 font-semibold">Waktu Selesai</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hasil-tbody" class="divide-y divide-slate-100 dark:divide-slate-700">
+                                <tr><td colspan="9" class="p-8 text-center text-slate-400">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB: BANK SOAL ================= -->
+            <section id="tab-soal" class="hidden space-y-6">
+                <!-- Form Tambah Soal -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+                    <h2 class="font-display text-lg font-bold mb-1">Tambah Soal Baru</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Soal yang disimpan akan langsung masuk ke tabel <code>bank_soal</code> dan tampil di aplikasi siswa.</p>
+
+                    <form id="form-soal" onsubmit="saveSoal(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Tipe Soal</label>
+                                <select id="soal-type" onchange="toggleSoalFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="pg">Pilihan Ganda (PG)</option>
+                                    <option value="isian">Isian Singkat</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Link Gambar (Opsional)</label>
+                                <input type="url" id="soal-image" placeholder="https://contoh.com/gambar.png"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Pertanyaan / Wacana Soal</label>
+                            <textarea id="soal-text" rows="3" required placeholder="Ketik teks pertanyaan di sini..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <!-- Opsi PG -->
+                        <div id="pg-options-group" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="opt-a" placeholder="Opsi A" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none">
+                            <input type="text" id="opt-b" placeholder="Opsi B" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none">
+                            <input type="text" id="opt-c" placeholder="Opsi C" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none">
+                            <input type="text" id="opt-d" placeholder="Opsi D" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none">
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                            <div class="w-full sm:w-64">
+                                <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Kunci Jawaban</label>
+                                <input type="text" id="soal-key" required placeholder="Contoh: A (untuk PG) atau 115"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <button type="submit" id="btn-save-soal" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 self-end">
+                                <i class="ph-bold ph-floppy-disk text-lg"></i> Simpan Soal ke Supabase
+                            </button>
+                        </div>
+                        <div id="soal-status-msg" class="hidden text-xs font-semibold pt-1"></div>
+                    </form>
+                </div>
+
+                <!-- Daftar Soal -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                        <h3 class="font-display font-bold text-base">Daftar Soal Tersimpan (<span id="soal-count">0</span>)</h3>
+                        <button onclick="loadSoal()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-xs font-semibold flex items-center gap-1 transition">
+                            <i class="ph-bold ph-arrows-clockwise"></i> Refresh
+                        </button>
+                    </div>
+                    <div id="soal-list" class="divide-y divide-slate-100 dark:divide-slate-700">
+                        <div class="p-8 text-center text-slate-400 text-sm">Memuat daftar soal...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // =====================================================================
+        // KONFIGURASI ADMIN & SUPABASE
+        // =====================================================================
+        const ADMIN_PIN = '123456'; // Ganti PIN ini sesuai keinginan Anda
+        const SUPABASE_URL = 'https://aieeyhdtftlaoyfnrbst.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpZWV5aGR0ZnRsYW95Zm5yYnN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MDY5NzcsImV4cCI6MjExNDA4Mjk3N30.GAiCdy6rnwVprT-fgOKYDJlmA3b7TKAZkxhv3UJ-1y4';
+        // =====================================================================
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        let hasilData = [];
+        let soalData = [];
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            const errEl = document.getElementById('admin-login-error');
+            if (pin === ADMIN_PIN) {
+                errEl.classList.add('hidden');
+                document.getElementById('admin-login-screen').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                document.getElementById('admin-dashboard').classList.add('flex');
+                loadHasil();
+                loadSoal();
+            } else {
+                errEl.textContent = 'PIN Admin salah! Silakan coba lagi.';
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            location.reload();
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('theme-icon').className = isDark ? 'ph-fill ph-sun text-amber-400 text-lg' : 'ph-fill ph-moon text-lg';
+        }
+
+        function switchTab(tab) {
+            const isHasil = tab === 'hasil';
+            document.getElementById('tab-hasil').classList.toggle('hidden', !isHasil);
+            document.getElementById('tab-soal').classList.toggle('hidden', isHasil);
+
+            document.getElementById('tab-btn-hasil').className = isHasil
+                ? 'px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2'
+                : 'px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2';
+            document.getElementById('tab-btn-soal').className = !isHasil
+                ? 'px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2'
+                : 'px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2';
+        }
+
+        // ================= REKAP HASIL UJIAN =================
+        async function loadHasil() {
+            const tbody = document.getElementById('hasil-tbody');
+            const notice = document.getElementById('hasil-rls-notice');
+            tbody.innerHTML = '<tr><td colspan="9" class="p-8 text-center text-slate-400">Memuat data...</td></tr>';
+
+            const { data, error } = await supabaseClient
+                .from('hasil_ujian')
+                .select('*')
+                .order('id', { ascending: false });
+
+            if (error) {
+                console.error('Error load hasil_ujian:', error);
+                notice.classList.remove('hidden');
+                tbody.innerHTML = `<tr><td colspan="9" class="p-8 text-center text-rose-500 text-sm">Gagal memuat data: ${error.message}</td></tr>`;
+                return;
+            }
+
+            hasilData = data || [];
+            if (hasilData.length === 0) {
+                notice.classList.remove('hidden');
+            } else {
+                notice.classList.add('hidden');
+            }
+            renderHasilTable();
+        }
+
+        function renderHasilTable() {
+            const tbody = document.getElementById('hasil-tbody');
+            const q = document.getElementById('filter-hasil').value.trim().toLowerCase();
+            const filtered = hasilData.filter(row => {
+                return !q ||
+                    String(row.nama || '').toLowerCase().includes(q) ||
+                    String(row.nisn || '').toLowerCase().includes(q) ||
+                    String(row.token || '').toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="p-8 text-center text-slate-400">Belum ada data hasil ujian.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((row, i) => {
+                const waktu = row.waktu_selesai ? new Date(row.waktu_selesai).toLocaleString('id-ID') : '-';
+                const skor = row.skor ?? '-';
+                const pelanggaran = row.pelanggaran ?? 0;
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition">
+                        <td class="p-3.5 text-slate-500">${i + 1}</td>
+                        <td class="p-3.5 font-semibold text-slate-900 dark:text-white">${row.nama || '-'}</td>
+                        <td class="p-3.5 font-mono text-xs">${row.nisn || '-'}</td>
+                        <td class="p-3.5"><span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">${row.jenjang || '-'}</span></td>
+                        <td class="p-3.5 font-mono text-xs">${row.token || '-'}</td>
+                        <td class="p-3.5 text-center font-display font-bold text-indigo-600 dark:text-indigo-400">${skor}</td>
+                        <td class="p-3.5 text-center text-xs"><span class="text-emerald-600 font-bold">${row.benar ?? 0}</span> / <span class="text-rose-600 font-bold">${row.salah ?? 0}</span></td>
+                        <td class="p-3.5 text-center">${pelanggaran > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${pelanggaran}x</span>` : '<span class="text-slate-400 text-xs">0</span>'}</td>
+                        <td class="p-3.5 text-xs text-slate-500">${waktu}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function exportHasilCSV() {
+            if (hasilData.length === 0) {
+                alert('Tidak ada data untuk diexport.');
+                return;
+            }
+            const headers = ['No', 'Nama', 'NISN', 'Jenjang', 'Token', 'Skor', 'Benar', 'Salah', 'Peringatan', 'Waktu Selesai'];
+            const rows = hasilData.map((r, i) => [
+                i + 1,
+                `"${String(r.nama || '').replace(/"/g, '""')}"`,
+                `"${String(r.nisn || '')}"`,
+                r.jenjang || '',
+                r.token || '',
+                r.skor ?? 0,
+                r.benar ?? 0,
+                r.salah ?? 0,
+                r.pelanggaran ?? 0,
+                `"${r.waktu_selesai ? new Date(r.waktu_selesai).toLocaleString('id-ID') : ''}"`
+            ]);
+            const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rekap-nilai-cbt-${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ================= BANK SOAL =================
+        function toggleSoalFields() {
+            const type = document.getElementById('soal-type').value;
+            document.getElementById('pg-options-group').classList.toggle('hidden', type !== 'pg');
+            document.getElementById('soal-key').placeholder = type === 'pg' ? 'Contoh: A, B, C, atau D' : 'Ketik jawaban singkat yang benar';
+        }
+
+        async function loadSoal() {
+            const list = document.getElementById('soal-list');
+            const { data, error } = await supabaseClient
+                .from('bank_soal')
+                .select('*')
+                .order('id', { ascending: false });
+
+            if (error) {
+                list.innerHTML = `<div class="p-6 text-center text-rose-500 text-sm">Gagal memuat bank soal: ${error.message}</div>`;
+                return;
+            }
+            soalData = data || [];
+            document.getElementById('soal-count').textContent = soalData.length;
+
+            if (soalData.length === 0) {
+                list.innerHTML = '<div class="p-8 text-center text-slate-400 text-sm">Belum ada soal di tabel <code>bank_soal</code>. Silakan tambahkan soal melalui form di atas.</div>';
+                return;
+            }
+
+            list.innerHTML = soalData.map((s, idx) => `
+                <div class="p-5 hover:bg-slate-50 dark:hover:bg-slate-700/20 transition flex items-start justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-xs font-bold">#${s.id}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">${s.type_label || s.type}</span>
+                        </div>
+                        <p class="text-sm text-slate-800 dark:text-slate-100">${s.text}</p>
+                        ${Array.isArray(s.options) ? `<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 pt-1">${s.options.map(o => `<span><b>${o.key}.</b> ${o.text}</span>`).join('')}</div>` : ''}
+                    </div>
+                </div>`).join('');
+        }
+
+        async function saveSoal(e) {
+            e.preventDefault();
+            const type = document.getElementById('soal-type').value;
+            const typeLabel = type === 'pg' ? 'Pilihan Ganda' : 'Isian Singkat';
+            const text = document.getElementById('soal-text').value.trim();
+            const image = document.getElementById('soal-image').value.trim();
+            const answerKey = document.getElementById('soal-key').value.trim();
+            const msgEl = document.getElementById('soal-status-msg');
+            const btn = document.getElementById('btn-save-soal');
+
+            let options = null;
+            if (type === 'pg') {
+                options = [
+                    { key: 'A', text: document.getElementById('opt-a').value.trim() },
+                    { key: 'B', text: document.getElementById('opt-b').value.trim() },
+                    { key: 'C', text: document.getElementById('opt-c').value.trim() },
+                    { key: 'D', text: document.getElementById('opt-d').value.trim() }
+                ];
+            }
+
+            btn.disabled = true;
+            msgEl.classList.add('hidden');
+
+            const payload = {
+                type,
+                type_label: typeLabel,
+                text,
+                image,
+                options,
+                answer_key: type === 'pg' ? answerKey.toUpperCase() : answerKey
+            };
+
+            const { error } = await supabaseClient.from('bank_soal').insert([payload]);
+            btn.disabled = false;
+
+            if (error) {
+                msgEl.className = 'text-xs font-semibold pt-1 text-rose-600 dark:text-rose-400';
+                msgEl.textContent = `Gagal menyimpan: ${error.message}. Pastikan kolom answer_key & policy INSERT bank_soal sudah ada.`;
+                msgEl.classList.remove('hidden');
+                return;
+            }
+
+            msgEl.className = 'text-xs font-semibold pt-1 text-emerald-600 dark:text-emerald-400';
+            msgEl.textContent = 'Soal berhasil ditambahkan ke Supabase!';
+            msgEl.classList.remove('hidden');
+            document.getElementById('form-soal').reset();
+            toggleSoalFields();
+            loadSoal();
+        }
+    </script>
+</body>
+</html>
