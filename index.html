@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CBT Nusantara - Asesmen Digital Modern</title>
+    <link rel="icon" type="image/png" href="CBT%20Garuda.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,13 +53,10 @@
                 <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
                 <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-black/10 blur-2xl"></div>
                 <div class="relative z-10">
-                    <div class="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-sm font-medium mb-6 border border-white/20">
-                        <i class="ph-fill ph-sparkle text-yellow-300"></i>
-                        <span>ANBK / TKA Next-Gen</span>
-                    </div>
+                    <img src="CBT%20Garuda.png" alt="Logo CBT Garuda" class="w-16 h-16 object-contain rounded-2xl bg-white/95 p-1.5 shadow-md mb-5">
                     <h1 id="exam-title-display" class="font-display text-3xl font-extrabold leading-tight mb-3">CBT Nusantara</h1>
                     <p class="text-white/90 text-sm leading-relaxed">
-                        Platform asesmen berbasis komputer yang modern, cepat, dan terintegrasi langsung dengan database Supabase untuk jenjang SD, SMP, dan SMA/SMK.
+                        Platform asesmen berbasis komputer yang modern, cepat, dan terintegrasi langsung dengan database Supabase untuk banyak jenjang & kelas dalam satu waktu.
                     </p>
                 </div>
                 <div class="relative z-10 mt-8 pt-6 border-t border-white/20">
@@ -94,12 +92,22 @@
                 </div>
 
                 <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap Peserta</label>
-                        <div class="relative">
-                            <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-                            <input type="text" id="input-nama" required placeholder="Contoh: Budi Santoso"
-                                class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 focus:ring-2 focus:ring-brand-500 outline-none transition text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap Peserta</label>
+                            <div class="relative">
+                                <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                                <input type="text" id="input-nama" required placeholder="Contoh: Budi Santoso"
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 focus:ring-2 focus:ring-brand-500 outline-none transition text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">Kelas</label>
+                            <div class="relative">
+                                <i class="ph ph-chalkboard-teacher absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                                <input type="text" id="input-kelas" required placeholder="Contoh: 7A / 10 IPA"
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 focus:ring-2 focus:ring-brand-500 outline-none transition text-sm uppercase">
+                            </div>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -138,9 +146,7 @@
         <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-display font-bold shadow-sm shrink-0">
-                        <i class="ph-fill ph-exam text-xl"></i>
-                    </div>
+                    <img src="CBT%20Garuda.png" alt="Logo" class="w-9 h-9 rounded-xl object-contain bg-white p-1 border border-slate-200 shrink-0">
                     <div class="hidden sm:block truncate">
                         <h1 id="header-exam-title" class="font-display font-bold text-sm leading-tight text-slate-900 dark:text-white truncate">CBT Nusantara</h1>
                         <p class="text-xs text-slate-500 dark:text-slate-400 truncate" id="student-info">Peserta</p>
@@ -254,7 +260,6 @@
             <p id="result-exam-title" class="text-xs font-semibold text-brand-600 dark:text-brand-400 mb-1"></p>
             <p class="text-sm text-slate-500 dark:text-slate-400 mb-5" id="result-subtitle"></p>
 
-            <!-- Tampil jika tampil_skor = true -->
             <div id="score-visible-block">
                 <div class="mb-6 p-5 rounded-2xl bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/30">
                     <div class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300 mb-1">Skor Akhir Anda</div>
@@ -276,7 +281,6 @@
                 </div>
             </div>
 
-            <!-- Tampil jika tampil_skor = false -->
             <div id="score-hidden-block" class="hidden mb-6 p-6 rounded-2xl bg-slate-50 dark:bg-slate-700/40 border border-slate-200 dark:border-slate-600">
                 <i class="ph-fill ph-lock-key text-3xl text-slate-400 mb-2"></i>
                 <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jawaban Anda telah berhasil terkumpul.</p>
@@ -345,7 +349,7 @@
                 tampil_skor: true,
                 batasi_nisn: false
             },
-            student: { name: "", nisn: "", level: "smp", token: "DEMO26" },
+            student: { name: "", nisn: "", kelas: "", level: "smp", token: "DEMO26" },
             questions: DEMO_QUESTIONS,
             currentIndex: 0,
             answers: {},
@@ -427,10 +431,11 @@
             e.preventDefault();
             document.getElementById('login-error').classList.add('hidden');
             const nama = document.getElementById('input-nama').value.trim();
+            const kelas = document.getElementById('input-kelas').value.trim().toUpperCase();
             const nisn = document.getElementById('input-nisn').value.trim();
             const token = document.getElementById('input-token').value.trim().toUpperCase();
 
-            if (!nama || !nisn || !token) return showLoginError("Semua kolom wajib diisi!");
+            if (!nama || !kelas || !nisn || !token) return showLoginError("Semua kolom wajib diisi!");
             if (state.config.token_aktif && token !== state.config.token_aktif) {
                 return showLoginError("Token ujian tidak valid! Hubungi pengawas.");
             }
@@ -455,7 +460,7 @@
                 } catch (err) {}
             }
 
-            state.student = { name: nama, nisn, level: state.student.level, token };
+            state.student = { name: nama, nisn, kelas, level: state.student.level, token };
             state.timeLeft = (state.config.durasi_menit || 60) * 60;
             let loadedQuestions = DEMO_QUESTIONS;
 
@@ -464,11 +469,13 @@
                     const { data, error } = await supabaseClient.from('bank_soal').select('*').order('id', { ascending: true });
                     if (!error && Array.isArray(data) && data.length > 0) {
                         const filtered = data.filter(row => {
+                            if (row.is_archived === true) return false;
                             const matchJ = !row.jenjang || String(row.jenjang).toUpperCase() === 'SEMUA' || String(row.jenjang).toLowerCase() === state.student.level;
+                            const matchK = !row.kelas || String(row.kelas).toUpperCase() === 'SEMUA' || String(row.kelas).toUpperCase().split(',').map(x => x.trim()).includes(kelas);
                             const matchT = !row.token || String(row.token).trim().toUpperCase() === token;
-                            return matchJ && matchT;
+                            return matchJ && matchK && matchT;
                         });
-                        const finalRows = filtered.length > 0 ? filtered : data;
+                        const finalRows = filtered.length > 0 ? filtered : data.filter(row => row.is_archived !== true);
                         loadedQuestions = finalRows.map((row, idx) => ({
                             id: row.id ?? (idx + 1),
                             type: row.type || 'pg',
@@ -507,7 +514,7 @@
                 }
             } catch (e) {}
 
-            document.getElementById('student-info').textContent = `${nama} • ${nisn} • ${state.student.level.toUpperCase()}`;
+            document.getElementById('student-info').textContent = `${nama} • ${kelas} • ${state.student.level.toUpperCase()}`;
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('exam-screen').classList.remove('hidden');
             document.getElementById('exam-screen').classList.add('flex');
@@ -530,6 +537,7 @@
 
         function renderQuestion() {
             const q = state.questions[state.currentIndex];
+            if (!q) return;
             document.getElementById('current-q-num').textContent = state.currentIndex + 1;
             document.getElementById('current-q-type').textContent = q.typeLabel;
             document.getElementById('q-text').innerHTML = q.text;
@@ -630,7 +638,7 @@
             document.getElementById('res-wrong').textContent = wrong;
             document.getElementById('res-violations').textContent = state.tabSwitchCount;
             document.getElementById('result-exam-title').textContent = state.config.judul_ujian;
-            document.getElementById('result-subtitle').textContent = `${state.student.name} (${state.student.nisn}) • Jenjang ${state.student.level.toUpperCase()} • Token ${state.student.token}`;
+            document.getElementById('result-subtitle').textContent = `${state.student.name} (${state.student.nisn}) • ${state.student.level.toUpperCase()} • Kelas ${state.student.kelas} • Token ${state.student.token}`;
             document.getElementById('score-visible-block').classList.toggle('hidden', !state.config.tampil_skor);
             document.getElementById('score-hidden-block').classList.toggle('hidden', state.config.tampil_skor);
             document.getElementById('exam-screen').classList.add('hidden');
@@ -639,8 +647,9 @@
             if (supabaseClient) {
                 try {
                     const { error } = await supabaseClient.from('hasil_ujian').insert([{
-                        nama: state.student.name, nisn: state.student.nisn, jenjang: state.student.level.toUpperCase(),
-                        token: state.student.token, skor: score, benar: correct, salah: wrong,
+                        nama: state.student.name, nisn: state.student.nisn, kelas: state.student.kelas,
+                        jenjang: state.student.level.toUpperCase(), token: state.student.token,
+                        skor: score, benar: correct, salah: wrong,
                         pelanggaran: state.tabSwitchCount, jawaban_json: state.answers, waktu_selesai: new Date().toISOString()
                     }]);
                     if (error) throw error;
