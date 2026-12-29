@@ -39,6 +39,8 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes sirenFlash { 0%, 100% { background-color: rgba(153, 27, 27, 0.96); } 50% { background-color: rgba(220, 38, 38, 0.96); } }
         .lock-siren-bg { animation: sirenFlash 0.9s ease-in-out infinite; }
+        #q-text img, #options-container img { max-height: 220px; border-radius: 0.75rem; margin: 0.5rem 0; display: block; }
+        #q-text audio, #options-container audio { width: 100%; max-width: 340px; height: 38px; margin: 0.5rem 0; display: block; }
         @media print {
             body { background: #fff !important; color: #000 !important; }
             .no-print { display: none !important; }
@@ -237,12 +239,11 @@
             tabSwitchCount: 0, isExamActive: false, isLocked: false, lastAdminMsg: ""
         };
 
-        // ================= ALARM SUARA KERAS (WEB AUDIO API) =================
         let alarmCtx = null;
         let alarmTimer = null;
 
         function playLoudAlarm() {
-            if (alarmTimer) return; // sudah berbunyi
+            if (alarmTimer) return;
             const beep = () => {
                 try {
                     if (!alarmCtx) alarmCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -253,7 +254,7 @@
                     osc.frequency.setValueAtTime(980, alarmCtx.currentTime);
                     osc.frequency.exponentialRampToValueAtTime(1450, alarmCtx.currentTime + 0.25);
                     osc.frequency.exponentialRampToValueAtTime(880, alarmCtx.currentTime + 0.5);
-                    gain.gain.setValueAtTime(0.95, alarmCtx.currentTime); // volume sangat keras
+                    gain.gain.setValueAtTime(0.95, alarmCtx.currentTime);
                     osc.connect(gain);
                     gain.connect(alarmCtx.destination);
                     osc.start();
@@ -305,7 +306,6 @@
             setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, duration);
         }
 
-        // ================= MONITORING SYNC KE SUPABASE =================
         async function syncMonitoringStatus(statusOverride = null) {
             if (!supabaseClient || !state.student.nisn) return;
             try {
@@ -338,16 +338,11 @@
                         .eq('token', state.student.token)
                         .maybeSingle();
                     if (!data) return;
-
-                    // Cek apakah Admin mengunci manual
                     if ((data.is_locked || data.status === 'terkunci') && !state.isLocked) {
                         lockExamScreen(data.pesan_peringatan || 'Ujian Anda dikunci oleh Pengawas/Admin!');
-                    }
-                    // Cek apakah Admin membuka kunci
-                    else if (!data.is_locked && data.status !== 'terkunci' && state.isLocked) {
+                    } else if (!data.is_locked && data.status !== 'terkunci' && state.isLocked) {
                         unlockExamScreen();
                     }
-                    // Cek pesan peringatan baru dari Admin
                     if (data.pesan_peringatan && data.pesan_peringatan !== state.lastAdminMsg && !data.is_locked) {
                         state.lastAdminMsg = data.pesan_peringatan;
                         showWarningToast(`Pesan Pengawas: ${data.pesan_peringatan}`, 7000);
@@ -487,8 +482,8 @@
             else { bn.innerHTML = `Berikutnya <i class="ph-bold ph-caret-right"></i>`; bn.onclick = nextQuestion; bn.className = "px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm"; }
             const oc = document.getElementById('options-container'); oc.innerHTML = "";
             const ans = state.answers[q.id], letters = ['A','B','C','D','E','F'];
-            if (q.type==='pg') q.options.forEach((opt,i) => { const sel=ans===opt.key; oc.innerHTML += `<div onclick="selectPG(${q.id},'${opt.key}')" class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${sel?'border-brand-600 bg-brand-50 dark:bg-brand-500/20':'border-slate-200 dark:border-slate-700'}"><span class="w-8 h-8 shrink-0 rounded-xl font-bold text-sm flex items-center justify-center ${sel?'bg-brand-600 text-white':'bg-slate-100 dark:bg-slate-700'}">${letters[i]||opt.key}</span><span class="pt-1">${opt.text}</span></div>`; });
-            else if (q.type==='pgk') { const arr=Array.isArray(ans)?ans:[]; q.options.forEach(opt => { const sel=arr.includes(opt.key); oc.innerHTML += `<div onclick="selectPGK(${q.id},'${opt.key}')" class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${sel?'border-brand-600 bg-brand-50 dark:bg-brand-500/20':'border-slate-200 dark:border-slate-700'}"><span class="w-6 h-6 mt-0.5 shrink-0 rounded-lg border-2 flex items-center justify-center ${sel?'bg-brand-600 border-brand-600 text-white':'border-slate-300'}">${sel?'<i class="ph-bold ph-check text-xs"></i>':''}</span><span>${opt.text}</span></div>`; }); }
+            if (q.type==='pg') q.options.forEach((opt,i) => { const sel=ans===opt.key; oc.innerHTML += `<div onclick="selectPG(${q.id},'${opt.key}')" class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${sel?'border-brand-600 bg-brand-50 dark:bg-brand-500/20':'border-slate-200 dark:border-slate-700'}"><span class="w-8 h-8 shrink-0 rounded-xl font-bold text-sm flex items-center justify-center ${sel?'bg-brand-600 text-white':'bg-slate-100 dark:bg-slate-700'}">${letters[i]||opt.key}</span><span class="pt-1 flex-1">${opt.text}</span></div>`; });
+            else if (q.type==='pgk') { const arr=Array.isArray(ans)?ans:[]; q.options.forEach((opt,i) => { const sel=arr.includes(opt.key); oc.innerHTML += `<div onclick="selectPGK(${q.id},'${opt.key}')" class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${sel?'border-brand-600 bg-brand-50 dark:bg-brand-500/20':'border-slate-200 dark:border-slate-700'}"><span class="w-6 h-6 mt-0.5 shrink-0 rounded-lg border-2 flex items-center justify-center ${sel?'bg-brand-600 border-brand-600 text-white':'border-slate-300'}">${sel?'<i class="ph-bold ph-check text-xs"></i>':''}</span><span class="flex-1"><b class="mr-1.5">${letters[i]||opt.key}.</b>${opt.text}</span></div>`; }); }
             else if (q.type==='bs') { const map=typeof ans==='object'&&ans?ans:{}; oc.innerHTML = `<div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700"><table class="w-full text-left border-collapse"><thead><tr class="bg-slate-100 dark:bg-slate-700/70 text-xs uppercase"><th class="p-3.5">Pernyataan</th><th class="p-3.5 text-center w-24">Benar</th><th class="p-3.5 text-center w-24">Salah</th></tr></thead><tbody class="divide-y">${q.statements.map(st=>`<tr><td class="p-3.5">${st.text}</td><td class="p-3.5 text-center"><input type="radio" name="bs-${q.id}-${st.key}" ${map[st.key]==='B'?'checked':''} onchange="selectBS(${q.id},'${st.key}','B')" class="w-5 h-5 accent-emerald-600"></td><td class="p-3.5 text-center"><input type="radio" name="bs-${q.id}-${st.key}" ${map[st.key]==='S'?'checked':''} onchange="selectBS(${q.id},'${st.key}','S')" class="w-5 h-5 accent-rose-600"></td></tr>`).join('')}</tbody></table></div>`; }
             else if (q.type==='isian') oc.innerHTML = `<input type="text" value="${ans||''}" oninput="selectIsian(${q.id},this.value)" placeholder="${q.placeholder}" class="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/40 focus:border-brand-600 outline-none font-medium">`;
             updateProgress();
@@ -545,14 +540,12 @@
         }
         function resetAndRestart() { location.reload(); }
 
-        // ================= DETEKSI PINDAH TAB & PENGAMAN UJIAN =================
         document.addEventListener('visibilitychange', () => {
             if (document.hidden && state.isExamActive && !state.isLocked) {
                 state.tabSwitchCount++;
                 updateViolationBadge();
                 saveLocal(false);
                 syncMonitoringStatus();
-
                 const max = state.config.maks_pelanggaran || 3;
                 if (state.tabSwitchCount >= max) {
                     lockExamScreen(`Batas toleransi (${max}x) telah habis karena Anda berpindah tab/aplikasi! Alarm berbunyi keras. Hubungi Admin untuk membuka kembali ujian.`);
