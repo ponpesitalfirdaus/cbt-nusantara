@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - CBT Nusantara</title>
+    <link rel="icon" type="image/png" href="CBT%20Garuda.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,11 +31,9 @@
     <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900">
         <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-8 border border-slate-200 dark:border-slate-700">
             <div class="text-center mb-6">
-                <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mx-auto mb-3 shadow-lg shadow-indigo-500/30">
-                    <i class="ph-fill ph-shield-check text-3xl"></i>
-                </div>
+                <img src="CBT%20Garuda.png" alt="Logo CBT Garuda" class="w-16 h-16 object-contain rounded-2xl bg-white p-1.5 mx-auto mb-3 border border-slate-200 shadow-sm">
                 <h1 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Admin CBT Nusantara</h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Masukkan PIN Admin untuk mengelola bank soal, pengaturan ujian & rekap nilai.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Masukkan PIN Admin untuk mengelola bank soal, analisis, arsip, pengaturan & rekap nilai.</p>
             </div>
             <form onsubmit="handleAdminLogin(event)" class="space-y-4">
                 <div>
@@ -54,9 +53,7 @@
         <header class="no-print sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
-                        <i class="ph-fill ph-shield-check text-xl"></i>
-                    </div>
+                    <img src="CBT%20Garuda.png" alt="Logo CBT Garuda" class="w-9 h-9 object-contain rounded-xl bg-white p-1 border border-slate-200">
                     <div>
                         <h1 class="font-display font-bold text-sm leading-tight">Panel Admin CBT Nusantara</h1>
                         <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
@@ -81,14 +78,20 @@
         <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
             <!-- Navigasi Tab -->
             <div class="no-print flex flex-wrap gap-2 bg-white dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 w-fit shadow-sm">
-                <button onclick="switchTab('hasil')" id="tab-btn-hasil" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2">
-                    <i class="ph-bold ph-chart-bar"></i> Rekap Hasil Ujian
+                <button onclick="switchTab('hasil')" id="tab-btn-hasil" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2">
+                    <i class="ph-bold ph-chart-bar"></i> Rekap Hasil
                 </button>
-                <button onclick="switchTab('soal')" id="tab-btn-soal" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2">
+                <button onclick="switchTab('soal')" id="tab-btn-soal" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2">
                     <i class="ph-bold ph-list-checks"></i> Bank Soal
                 </button>
-                <button onclick="switchTab('pengaturan')" id="tab-btn-pengaturan" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2">
-                    <i class="ph-bold ph-gear"></i> Pengaturan Ujian
+                <button onclick="switchTab('analisis')" id="tab-btn-analisis" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2">
+                    <i class="ph-bold ph-chart-pie-slice"></i> Analisis Soal
+                </button>
+                <button onclick="switchTab('arsip')" id="tab-btn-arsip" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2">
+                    <i class="ph-bold ph-archive"></i> Arsip Soal
+                </button>
+                <button onclick="switchTab('pengaturan')" id="tab-btn-pengaturan" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2">
+                    <i class="ph-bold ph-gear"></i> Pengaturan
                 </button>
             </div>
 
@@ -100,7 +103,7 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400">Data real-time dari tabel <code>hasil_ujian</code>.</p>
                     </div>
                     <div class="no-print flex flex-wrap items-center gap-2">
-                        <input type="text" id="filter-hasil" oninput="renderHasilTable()" placeholder="Cari nama / NISN / token..."
+                        <input type="text" id="filter-hasil" oninput="renderHasilTable()" placeholder="Cari nama / NISN / kelas / token..."
                             class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
                         <button onclick="loadHasil()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-sm font-semibold flex items-center gap-1.5 transition">
                             <i class="ph-bold ph-arrows-clockwise"></i> Refresh
@@ -125,7 +128,7 @@
                                     <th class="p-3.5 font-semibold">No</th>
                                     <th class="p-3.5 font-semibold">Nama Peserta</th>
                                     <th class="p-3.5 font-semibold">NISN</th>
-                                    <th class="p-3.5 font-semibold">Jenjang</th>
+                                    <th class="p-3.5 font-semibold">Jenjang / Kelas</th>
                                     <th class="p-3.5 font-semibold">Token</th>
                                     <th class="p-3.5 font-semibold text-center">Skor</th>
                                     <th class="p-3.5 font-semibold text-center">Benar / Salah</th>
@@ -148,13 +151,13 @@
                     <div class="flex items-center justify-between gap-3 mb-5">
                         <div>
                             <h2 id="form-soal-title" class="font-display text-lg font-bold">Tambah Soal Baru</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">Mendukung filter jenjang & token serta semua tipe soal (PG, PGK, BS, Isian).</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Mendukung filter jenjang, kelas & token serta semua tipe soal (PG, PGK, BS, Isian).</p>
                         </div>
                         <button type="button" id="btn-cancel-edit" onclick="resetSoalForm()" class="hidden px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-xs font-semibold transition">Batal Edit</button>
                     </div>
                     <form id="form-soal" onsubmit="saveSoal(event)" class="space-y-4">
                         <input type="hidden" id="edit-soal-id" value="">
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-4">
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Tipe Soal</label>
                                 <select id="soal-type" onchange="toggleSoalFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
@@ -172,6 +175,10 @@
                                     <option value="SMP">SMP</option>
                                     <option value="SMA">SMA</option>
                                 </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Kelas (Pisah Koma)</label>
+                                <input type="text" id="soal-kelas" placeholder="SEMUA (atau 7A,7B)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-sm uppercase outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">Token Paket (Opsional)</label>
@@ -229,7 +236,7 @@
                 <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h3 class="font-display font-bold text-sm">Import Massal dari Excel / CSV</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Upload file <code>.xlsx</code>, <code>.xls</code>, atau <code>.csv</code> sesuai format template (mendukung kolom <code>jenjang</code> & <code>token</code>).</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Upload file <code>.xlsx</code>, <code>.xls</code>, atau <code>.csv</code> sesuai format template (mendukung kolom <code>jenjang</code>, <code>kelas</code> & <code>token</code>).</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <input type="file" id="import-file-input" accept=".xlsx,.xls,.csv" onchange="handleImportFile(event)" class="hidden">
@@ -239,10 +246,10 @@
                     </div>
                 </div>
 
-                <!-- Daftar Soal -->
+                <!-- Daftar Soal Aktif -->
                 <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                     <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                        <h3 class="font-display font-bold text-base">Daftar Soal Tersimpan (<span id="soal-count">0</span>)</h3>
+                        <h3 class="font-display font-bold text-base">Daftar Soal Aktif (<span id="soal-count">0</span>)</h3>
                         <button onclick="loadSoal()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-xs font-semibold flex items-center gap-1 transition">
                             <i class="ph-bold ph-arrows-clockwise"></i> Refresh
                         </button>
@@ -251,6 +258,47 @@
                         <div class="p-8 text-center text-slate-400 text-sm">Memuat daftar soal...</div>
                     </div>
                 </div>
+            </section>
+
+            <!-- TAB: ANALISIS SOAL -->
+            <section id="tab-analisis" class="hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-xl font-bold">Analisis Butir Soal</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Tingkat kesukaran & distribusi jawaban siswa secara otomatis.</p>
+                    </div>
+                    <button onclick="renderAnalisis()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+                        <i class="ph-bold ph-arrows-clockwise"></i> Hitung Ulang Analisis
+                    </button>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 dark:bg-slate-700/50 text-xs uppercase text-slate-500 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                                    <th class="p-3.5">Soal</th>
+                                    <th class="p-3.5">Jenjang / Kelas</th>
+                                    <th class="p-3.5 text-center">Dijawab</th>
+                                    <th class="p-3.5 text-center">Benar (%)</th>
+                                    <th class="p-3.5 text-center">Tingkat Kesukaran</th>
+                                    <th class="p-3.5">Distribusi Jawaban</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analisis-tbody" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: ARSIP SOAL -->
+            <section id="tab-arsip" class="hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display text-xl font-bold">Arsip Soal (<span id="arsip-count">0</span>)</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Soal yang diarsipkan tidak tampil di halaman ujian siswa.</p>
+                    </div>
+                </div>
+                <div id="arsip-list" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm divide-y divide-slate-100 dark:divide-slate-700"></div>
             </section>
 
             <!-- TAB: PENGATURAN UJIAN -->
@@ -327,12 +375,13 @@
             document.getElementById('theme-icon').className = isDark ? 'ph-fill ph-sun text-amber-400 text-lg' : 'ph-fill ph-moon text-lg';
         }
         function switchTab(tab) {
-            ['hasil', 'soal', 'pengaturan'].forEach(t => {
+            ['hasil', 'soal', 'analisis', 'arsip', 'pengaturan'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
                 document.getElementById(`tab-btn-${t}`).className = t === tab
-                    ? 'px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2'
-                    : 'px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2';
+                    ? 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2'
+                    : 'px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-2';
             });
+            if (tab === 'analisis') renderAnalisis();
         }
 
         // ================= REKAP HASIL UJIAN =================
@@ -347,14 +396,14 @@
         function renderHasilTable() {
             const tbody = document.getElementById('hasil-tbody');
             const q = document.getElementById('filter-hasil').value.trim().toLowerCase();
-            const filtered = hasilData.filter(row => !q || String(row.nama||'').toLowerCase().includes(q) || String(row.nisn||'').toLowerCase().includes(q) || String(row.token||'').toLowerCase().includes(q));
+            const filtered = hasilData.filter(row => !q || String(row.nama||'').toLowerCase().includes(q) || String(row.nisn||'').toLowerCase().includes(q) || String(row.kelas||'').toLowerCase().includes(q) || String(row.token||'').toLowerCase().includes(q));
             if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="10" class="p-8 text-center text-slate-400">Belum ada data hasil ujian.</td></tr>'; return; }
             tbody.innerHTML = filtered.map((row, i) => `
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition">
                     <td class="p-3.5 text-slate-500">${i + 1}</td>
                     <td class="p-3.5 font-semibold text-slate-900 dark:text-white">${row.nama || '-'}</td>
                     <td class="p-3.5 font-mono text-xs">${row.nisn || '-'}</td>
-                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">${row.jenjang || '-'}</span></td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">${row.jenjang || '-'} ${row.kelas ? '• ' + row.kelas : ''}</span></td>
                     <td class="p-3.5 font-mono text-xs">${row.token || '-'}</td>
                     <td class="p-3.5 text-center font-display font-bold text-indigo-600 dark:text-indigo-400">${row.skor ?? '-'}</td>
                     <td class="p-3.5 text-center text-xs"><span class="text-emerald-600 font-bold">${row.benar ?? 0}</span> / <span class="text-rose-600 font-bold">${row.salah ?? 0}</span></td>
@@ -379,13 +428,13 @@
         }
         function exportHasilCSV() {
             if (hasilData.length === 0) return alert('Tidak ada data untuk diexport.');
-            const headers = ['No','Nama','NISN','Jenjang','Token','Skor','Benar','Salah','Peringatan','Waktu Selesai'];
-            const rows = hasilData.map((r, i) => [i+1, `"${String(r.nama||'').replace(/"/g,'""')}"`, `"${r.nisn||''}"`, r.jenjang||'', r.token||'', r.skor??0, r.benar??0, r.salah??0, r.pelanggaran??0, `"${r.waktu_selesai ? new Date(r.waktu_selesai).toLocaleString('id-ID') : ''}"`]);
+            const headers = ['No','Nama','NISN','Jenjang','Kelas','Token','Skor','Benar','Salah','Peringatan','Waktu Selesai'];
+            const rows = hasilData.map((r, i) => [i+1, `"${String(r.nama||'').replace(/"/g,'""')}"`, `"${r.nisn||''}"`, r.jenjang||'', r.kelas||'', r.token||'', r.skor??0, r.benar??0, r.salah??0, r.pelanggaran??0, `"${r.waktu_selesai ? new Date(r.waktu_selesai).toLocaleString('id-ID') : ''}"`]);
             const blob = new Blob([[headers.join(','), ...rows.map(r=>r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' });
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rekap-nilai-cbt-${new Date().toISOString().slice(0,10)}.csv`; a.click();
         }
 
-        // ================= BANK SOAL =================
+        // ================= BANK SOAL & ARSIP =================
         function toggleSoalFields() {
             const type = document.getElementById('soal-type').value;
             document.getElementById('pg-options-group').classList.toggle('hidden', type !== 'pg' && type !== 'pgk');
@@ -404,12 +453,16 @@
         }
         async function loadSoal() {
             const list = document.getElementById('soal-list');
+            const arsipList = document.getElementById('arsip-list');
             const { data, error } = await supabaseClient.from('bank_soal').select('*').order('id', { ascending: false });
             if (error) { list.innerHTML = `<div class="p-6 text-center text-rose-500 text-sm">Gagal memuat: ${error.message}</div>`; return; }
             soalData = data || [];
-            document.getElementById('soal-count').textContent = soalData.length;
-            if (soalData.length === 0) { list.innerHTML = '<div class="p-8 text-center text-slate-400 text-sm">Belum ada soal di tabel <code>bank_soal</code>.</div>'; return; }
-            list.innerHTML = soalData.map(s => {
+            const activeSoal = soalData.filter(s => !s.is_archived);
+            const archivedSoal = soalData.filter(s => !!s.is_archived);
+            document.getElementById('soal-count').textContent = activeSoal.length;
+            document.getElementById('arsip-count').textContent = archivedSoal.length;
+
+            const renderItem = (s, isArchived) => {
                 const detail = Array.isArray(s.options) && s.options.length ? `<div class="flex flex-wrap gap-x-4 text-xs text-slate-500 pt-1">${s.options.map(o=>`<span><b>${o.key}.</b> ${o.text}</span>`).join('')}</div>` :
                     Array.isArray(s.statements) && s.statements.length ? `<div class="text-xs text-slate-500 pt-1">${s.statements.map(st=>`<div>• <b>${st.key}:</b> ${st.text}</div>`).join('')}</div>` : '';
                 const keyStr = typeof s.answer_key === 'object' ? JSON.stringify(s.answer_key) : (s.answer_key ?? '-');
@@ -418,23 +471,36 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-xs font-bold">#${s.id}</span>
                             <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">${s.type_label || s.type}</span>
-                            ${s.jenjang ? `<span class="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-[11px] font-semibold">${s.jenjang}</span>` : ''}
+                            <span class="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-[11px] font-semibold">${s.jenjang || 'SEMUA'} / ${s.kelas || 'SEMUA'}</span>
                             ${s.token ? `<span class="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 text-[11px] font-mono">Token: ${s.token}</span>` : ''}
                             <span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono">Kunci: ${keyStr}</span>
                         </div>
                         <p class="text-sm text-slate-800 dark:text-slate-100">${s.text}</p>${detail}
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="startEditSoal(${s.id})" class="p-2 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 hover:bg-amber-100 transition"><i class="ph-bold ph-pencil-simple"></i></button>
-                        <button onclick="deleteSoal(${s.id})" class="p-2 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-600 hover:bg-rose-100 transition"><i class="ph-bold ph-trash"></i></button>
+                        ${isArchived
+                            ? `<button onclick="toggleArchiveSoal(${s.id}, false)" title="Pulihkan" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition">Pulihkan</button>`
+                            : `<button onclick="startEditSoal(${s.id})" title="Edit" class="p-2 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 hover:bg-amber-100 transition"><i class="ph-bold ph-pencil-simple"></i></button>
+                               <button onclick="toggleArchiveSoal(${s.id}, true)" title="Arsipkan" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition"><i class="ph-bold ph-archive"></i></button>`}
+                        <button onclick="deleteSoal(${s.id})" title="Hapus Permanen" class="p-2 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-600 hover:bg-rose-100 transition"><i class="ph-bold ph-trash"></i></button>
                     </div></div>`;
-            }).join('');
+            };
+
+            list.innerHTML = activeSoal.length ? activeSoal.map(s => renderItem(s, false)).join('') : '<div class="p-8 text-center text-slate-400 text-sm">Belum ada soal aktif.</div>';
+            arsipList.innerHTML = archivedSoal.length ? archivedSoal.map(s => renderItem(s, true)).join('') : '<div class="p-8 text-center text-slate-400 text-sm">Belum ada soal di arsip.</div>';
+        }
+        async function toggleArchiveSoal(id, archiveState) {
+            if (!confirm(archiveState ? `Arsipkan soal #${id}?` : `Pulihkan soal #${id} ke Bank Soal aktif?`)) return;
+            const { error } = await supabaseClient.from('bank_soal').update({ is_archived: archiveState }).eq('id', id);
+            if (error) return alert('Gagal mengubah status arsip: ' + error.message);
+            loadSoal();
         }
         function startEditSoal(id) {
             const s = soalData.find(item => item.id === id); if (!s) return;
             document.getElementById('edit-soal-id').value = s.id;
             document.getElementById('soal-type').value = s.type || 'pg';
             document.getElementById('soal-jenjang').value = (s.jenjang || 'SEMUA').toUpperCase();
+            document.getElementById('soal-kelas').value = s.kelas || 'SEMUA';
             document.getElementById('soal-token').value = s.token || '';
             document.getElementById('soal-image').value = s.image || '';
             document.getElementById('soal-text').value = s.text || '';
@@ -453,7 +519,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         async function deleteSoal(id) {
-            if (!confirm(`Yakin ingin menghapus soal #${id}?`)) return;
+            if (!confirm(`Yakin ingin menghapus permanen soal #${id}?`)) return;
             const { error } = await supabaseClient.from('bank_soal').delete().eq('id', id);
             if (error) return alert('Gagal menghapus: ' + error.message);
             loadSoal();
@@ -466,6 +532,7 @@
             const text = document.getElementById('soal-text').value.trim();
             const image = document.getElementById('soal-image').value.trim();
             const jenjang = document.getElementById('soal-jenjang').value;
+            const kelas = document.getElementById('soal-kelas').value.trim().toUpperCase() || 'SEMUA';
             const token = document.getElementById('soal-token').value.trim().toUpperCase();
             const rawKey = document.getElementById('soal-key').value.trim();
             let options = null, statements = null, answer_key = rawKey;
@@ -476,7 +543,7 @@
                 statements = []; answer_key = {};
                 [1,2,3].forEach(n => { const t = document.getElementById(`bs-s${n}`).value.trim(); if (t) { statements.push({ key: `S${n}`, text: t }); answer_key[`S${n}`] = document.getElementById(`bs-k${n}`).value; } });
             }
-            const payload = { type, type_label: labelMap[type], jenjang, token, text, image, options, statements, answer_key };
+            const payload = { type, type_label: labelMap[type], jenjang, kelas, token, text, image, options, statements, answer_key };
             const btn = document.getElementById('btn-save-soal'), msgEl = document.getElementById('soal-status-msg');
             btn.disabled = true; msgEl.classList.add('hidden');
             const { error } = editId ? await supabaseClient.from('bank_soal').update(payload).eq('id', editId) : await supabaseClient.from('bank_soal').insert([payload]);
@@ -497,6 +564,7 @@
                     type: String(r.type || 'pg').trim().toLowerCase(),
                     type_label: r.type_label || 'Pilihan Ganda',
                     jenjang: String(r.jenjang || 'SEMUA').trim().toUpperCase(),
+                    kelas: String(r.kelas || 'SEMUA').trim().toUpperCase(),
                     token: String(r.token || '').trim().toUpperCase(),
                     text: String(r.text || '').trim(),
                     image: String(r.image || '').trim(),
@@ -510,6 +578,50 @@
                 alert(`Berhasil mengimpor ${payload.length} soal ke Supabase!`); loadSoal();
             } catch (err) { alert('Gagal import: ' + err.message); }
             finally { btn.disabled = false; btn.innerHTML = original; e.target.value = ''; }
+        }
+
+        // ================= ANALISIS SOAL =================
+        function renderAnalisis() {
+            const tbody = document.getElementById('analisis-tbody');
+            const activeSoal = soalData.filter(s => !s.is_archived);
+            if (!activeSoal.length || !hasilData.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-slate-400">Butuh minimal 1 soal aktif dan 1 data hasil ujian untuk analisis.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = activeSoal.map(s => {
+                let total = 0, benar = 0;
+                const dist = {};
+                hasilData.forEach(h => {
+                    const ans = h.jawaban_json ? h.jawaban_json[s.id] : undefined;
+                    if (ans === undefined || ans === null || ans === '') return;
+                    total++;
+                    const keyStr = typeof ans === 'object' ? JSON.stringify(ans) : String(ans).toUpperCase();
+                    dist[keyStr] = (dist[keyStr] || 0) + 1;
+                    let ok = false;
+                    if (s.type === 'pg') ok = String(ans).toUpperCase() === String(s.answer_key).toUpperCase();
+                    else if (s.type === 'pgk') {
+                        const u = Array.isArray(ans) ? [...ans].sort() : [], k = Array.isArray(s.answer_key) ? [...s.answer_key].sort() : [];
+                        ok = u.length === k.length && u.every((v, i) => v === k[i]);
+                    } else if (s.type === 'bs') {
+                        const u = ans || {}, k = s.answer_key || {}, ks = Object.keys(k);
+                        ok = ks.length > 0 && ks.every(x => u[x] === k[x]);
+                    } else if (s.type === 'isian') ok = String(ans).trim().toLowerCase() === String(s.answer_key).trim().toLowerCase();
+                    if (ok) benar++;
+                });
+                const pct = total > 0 ? Math.round((benar / total) * 100) : 0;
+                const label = pct >= 70 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Mudah</span>'
+                    : pct >= 35 ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">Sedang</span>'
+                    : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Sukar</span>';
+                const distHtml = Object.entries(dist).map(([k, v]) => `<span class="inline-block mr-2 text-xs"><b>${k}:</b> ${v}</span>`).join('') || '-';
+                return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30">
+                    <td class="p-3.5 max-w-xs"><div class="font-bold text-xs text-indigo-600">#${s.id} (${s.type_label || s.type})</div><div class="truncate text-xs text-slate-600 dark:text-slate-300">${s.text}</div></td>
+                    <td class="p-3.5 text-xs">${s.jenjang || 'SEMUA'} / ${s.kelas || 'SEMUA'}</td>
+                    <td class="p-3.5 text-center font-semibold">${total}</td>
+                    <td class="p-3.5 text-center font-bold">${pct}%</td>
+                    <td class="p-3.5 text-center">${label}</td>
+                    <td class="p-3.5 text-xs text-slate-500">${distHtml}</td>
+                </tr>`;
+            }).join('');
         }
 
         // ================= PENGATURAN UJIAN =================
@@ -541,7 +653,7 @@
             const { error } = await supabaseClient.from('pengaturan').upsert([payload]);
             if (error) {
                 msgEl.className = 'text-xs font-semibold pt-1 text-rose-600';
-                msgEl.textContent = 'Gagal menyimpan pengaturan: ' + error.message + ' (Pastikan tabel pengaturan sudah dibuat di SQL Editor)';
+                msgEl.textContent = 'Gagal menyimpan pengaturan: ' + error.message;
                 msgEl.classList.remove('hidden'); return;
             }
             msgEl.className = 'text-xs font-semibold pt-1 text-emerald-600';
