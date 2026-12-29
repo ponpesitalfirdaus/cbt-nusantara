@@ -14,6 +14,8 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!-- Supabase JS Client v2 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- SheetJS untuk baca file Excel (.xlsx, .xls) & CSV -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -234,6 +236,21 @@
                     </form>
                 </div>
 
+                <!-- Import Massal Excel / CSV -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-sm">Import Massal dari Excel / CSV</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Upload file <code>.xlsx</code>, <code>.xls</code>, atau <code>.csv</code> sesuai format template langsung ke Supabase.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="file" id="import-file-input" accept=".xlsx,.xls,.csv" onchange="handleImportFile(event)" class="hidden">
+                        <button type="button" onclick="document.getElementById('import-file-input').click()" id="btn-import-excel"
+                            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition">
+                            <i class="ph-bold ph-upload-simple text-base"></i> Pilih File Excel / CSV
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Daftar Soal -->
                 <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                     <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
@@ -436,7 +453,7 @@
             document.getElementById('soal-count').textContent = soalData.length;
 
             if (soalData.length === 0) {
-                list.innerHTML = '<div class="p-8 text-center text-slate-400 text-sm">Belum ada soal di tabel <code>bank_soal</code>. Silakan tambahkan soal melalui form di atas.</div>';
+                list.innerHTML = '<div class="p-8 text-center text-slate-400 text-sm">Belum ada soal di tabel <code>bank_soal</code>. Silakan tambahkan soal melalui form di atas atau import file Excel/CSV.</div>';
                 return;
             }
 
@@ -594,6 +611,63 @@
             msgEl.classList.remove('hidden');
             resetSoalForm();
             loadSoal();
+        }
+
+        // ================= IMPORT MASSAL EXCEL / CSV =================
+        async function handleImportFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const btn = document.getElementById('btn-import-excel');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="ph ph-spinner animate-spin text-base"></i> Memproses...`;
+
+            try {
+                const buffer = await file.arrayBuffer();
+                const workbook = XLSX.read(buffer, { type: 'array' });
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                const rawRows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+                if (rawRows.length === 0) {
+                    alert('File kosong atau tidak ada data soal.');
+                    return;
+                }
+
+                const parseJSON = (val) => {
+                    if (!val) return null;
+                    if (typeof val === 'object') return val;
+                    try { return JSON.parse(val); } catch { return val; }
+                };
+
+                const payload = rawRows.map(r => ({
+                    type: String(r.type || 'pg').trim().toLowerCase(),
+                    type_label: r.type_label || 'Pilihan Ganda',
+                    text: String(r.text || '').trim(),
+                    image: String(r.image || '').trim(),
+                    options: parseJSON(r.options),
+                    statements: parseJSON(r.statements),
+                    answer_key: parseJSON(r.answer_key)
+                })).filter(row => row.text !== '');
+
+                if (payload.length === 0) {
+                    alert('Pastikan nama kolom di Excel sesuai template (minimal ada kolom "text").');
+                    return;
+                }
+
+                const { error } = await supabaseClient.from('bank_soal').insert(payload);
+                if (error) throw error;
+
+                alert(`Berhasil mengimpor ${payload.length} soal ke Supabase!`);
+                loadSoal();
+            } catch (err) {
+                console.error('Error import:', err);
+                alert('Gagal import file: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                e.target.value = '';
+            }
         }
     </script>
 </body>
