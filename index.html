@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#1e3a8a">
     <title>CBT Nusantara Pro - Portal Ujian Siswa</title>
     <link rel="icon" type="image/png" href="CBT%20Garuda.png">
 
-    <!-- Optimasi Fast Loading (Preconnect & DNS Prefetch) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
@@ -27,16 +26,14 @@
                     fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] },
                     animation: {
                         'fade-in-up': 'fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'scale-in': 'scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
                         'float-slow': 'floatSlow 6s ease-in-out infinite',
                         'float-delayed': 'floatSlow 8s ease-in-out 1.5s infinite',
                         'float-reverse': 'floatReverse 7s ease-in-out infinite',
                     },
                     keyframes: {
                         fadeInUp: { '0%': { opacity: '0', transform: 'translateY(12px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-                        scaleIn: { '0%': { opacity: '0', transform: 'scale(0.86)' }, '100%': { opacity: '1', transform: 'scale(0.9)' } },
-                        floatSlow: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(-14px) rotate(4deg)' } },
-                        floatReverse: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(12px) rotate(-4deg)' } }
+                        floatSlow: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(-10px) rotate(4deg)' } },
+                        floatReverse: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(10px) rotate(-4deg)' } }
                     }
                 }
             }
@@ -46,34 +43,84 @@
         body { user-select: none; -webkit-user-select: none; overflow-x: hidden; }
         input, textarea, select { user-select: text; -webkit-user-select: text; }
 
-        /* Animated Mesh Background Ringan (GPU Accelerated) */
+        /* Animated Mesh Background */
         .bg-mesh {
-            background: radial-gradient(at 0% 0%, rgba(99,102,241,0.18) 0px, transparent 50%),
-                        radial-gradient(at 100% 0%, rgba(16,185,129,0.16) 0px, transparent 50%),
-                        radial-gradient(at 100% 100%, rgba(59,130,246,0.16) 0px, transparent 50%),
-                        radial-gradient(at 0% 100%, rgba(168,85,247,0.14) 0px, transparent 50%);
+            background: radial-gradient(at 0% 0%, rgba(30,58,138,0.14) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(16,185,129,0.14) 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(59,130,246,0.14) 0px, transparent 50%),
+                        radial-gradient(at 0% 100%, rgba(99,102,241,0.12) 0px, transparent 50%);
         }
         .dark .bg-mesh {
-            background: radial-gradient(at 0% 0%, rgba(99,102,241,0.24) 0px, transparent 50%),
+            background: radial-gradient(at 0% 0%, rgba(30,58,138,0.3) 0px, transparent 50%),
                         radial-gradient(at 100% 0%, rgba(16,185,129,0.12) 0px, transparent 50%),
-                        radial-gradient(at 100% 100%, rgba(59,130,246,0.18) 0px, transparent 50%);
+                        radial-gradient(at 100% 100%, rgba(59,130,246,0.2) 0px, transparent 50%);
         }
 
-        /* Skala 90% Khusus Kartu Login agar pas di layar browser normal */
-        .login-scale-90 {
-            transform: scale(0.9);
-            transform-origin: center center;
-            will-change: transform;
-        }
-        @media (max-height: 640px) {
-            .login-scale-90 { transform: scale(0.84); }
-        }
-
-        /* Efek Shimmer Ringan pada Tombol Utama */
-        .btn-shimmer {
+        /* HEADER LEMBAGA ALA ANBK / TKA PUSMENDIK + ANIMASI EDUKASI CANGGIH */
+        .pusmendik-header {
             position: relative;
+            background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 42%, #0284c7 78%, #0f766e 100%);
+            background-size: 260% 260%;
+            animation: auroraShift 12s ease infinite;
             overflow: hidden;
         }
+        .pusmendik-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
+        .pusmendik-header::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 55%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+            transform: skewX(-24deg);
+            animation: headerSweep 6.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes auroraShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes headerSweep {
+            0% { left: -120%; }
+            45%, 100% { left: 180%; }
+        }
+        .header-edu-orb {
+            position: absolute;
+            pointer-events: none;
+            color: rgba(255, 255, 255, 0.14);
+            filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+        }
+        .header-wave-bottom {
+            height: 4px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399, #fbbf24, #38bdf8);
+            background-size: 200% 100%;
+            animation: stripeFlow 5s linear infinite;
+        }
+        @keyframes stripeFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Skala 92% Kartu Login */
+        .login-scale-90 {
+            transform: scale(0.92);
+            transform-origin: top center;
+            will-change: transform;
+        }
+        @media (max-height: 680px) {
+            .login-scale-90 { transform: scale(0.86); }
+        }
+
+        .btn-shimmer { position: relative; overflow: hidden; }
         .btn-shimmer::after {
             content: '';
             position: absolute;
@@ -88,16 +135,14 @@
             45%, 100% { left: 160%; }
         }
 
-        /* Elemen Dekoratif Edukasi */
         .edu-icon {
             position: absolute;
             pointer-events: none;
             will-change: transform;
-            opacity: 0.16;
+            opacity: 0.14;
         }
-        .dark .edu-icon { opacity: 0.12; }
+        .dark .edu-icon { opacity: 0.1; }
 
-        /* Konten Soal */
         .soal-content img { max-height: 280px; border-radius: 0.75rem; margin: 0.5rem 0; display: block; }
         .soal-content audio { width: 100%; max-width: 360px; height: 38px; margin: 0.5rem 0; display: block; }
         .opsi-content img { max-height: 160px; border-radius: 0.5rem; margin: 0.35rem 0; display: block; }
@@ -105,8 +150,8 @@
         @keyframes pulse-border { 0%, 100% { border-color: #f43f5e; } 50% { border-color: #fda4af; } }
         .locked-pulse { animation: pulse-border 1.2s infinite; }
 
-        /* Hormati preferensi hemat baterai / reduce motion */
         @media (prefers-reduced-motion: reduce) {
+            .pusmendik-header, .pusmendik-header::after, .header-wave-bottom,
             .animate-float-slow, .animate-float-delayed, .animate-float-reverse, .btn-shimmer::after {
                 animation: none !important;
             }
@@ -118,121 +163,171 @@
     <!-- TOAST -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- 1. HALAMAN LOGIN SISWA (SKALA 90% + VISUAL EDUKASI) -->
-    <div id="login-screen" class="min-h-screen flex items-center justify-center p-2 sm:p-4 bg-mesh relative overflow-hidden">
+    <!-- 1. HALAMAN LOGIN SISWA + HEADER LEMBAGA ALA ANBK TKA PUSMENDIK -->
+    <div id="login-screen" class="min-h-screen flex flex-col bg-mesh relative overflow-hidden">
 
-        <!-- Ambient Glowing Orbs (Halus & Ringan) -->
-        <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 bg-indigo-400/20 dark:bg-indigo-600/20 rounded-full blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 bg-emerald-400/20 dark:bg-emerald-600/15 rounded-full blur-3xl"></div>
+        <!-- HEADER LEMBAGA RESMI (ANBK / TKA STYLE) -->
+        <header class="pusmendik-header w-full text-white shadow-xl z-20 shrink-0">
+            <!-- Visual Ikon Edukasi Canggih Melayang di Header -->
+            <i class="ph-duotone ph-atom header-edu-orb text-5xl top-1 left-[26%] animate-float-slow hidden md:block"></i>
+            <i class="ph-duotone ph-cpu header-edu-orb text-4xl bottom-1 left-[44%] animate-float-reverse hidden lg:block"></i>
+            <i class="ph-duotone ph-graduation-cap header-edu-orb text-5xl top-2 right-[24%] animate-float-delayed hidden md:block"></i>
+            <i class="ph-duotone ph-globe-hemisphere-east header-edu-orb text-6xl -bottom-2 right-[8%] animate-float-slow hidden sm:block"></i>
 
-        <!-- Visual Ikon Edukasi Melayang -->
-        <i class="ph-duotone ph-graduation-cap edu-icon text-7xl text-indigo-600 dark:text-indigo-400 top-[8%] left-[7%] animate-float-slow hidden sm:block"></i>
-        <i class="ph-duotone ph-book-open-text edu-icon text-6xl text-emerald-600 dark:text-emerald-400 bottom-[12%] left-[10%] animate-float-delayed hidden sm:block"></i>
-        <i class="ph-duotone ph-atom edu-icon text-7xl text-violet-600 dark:text-violet-400 top-[14%] right-[8%] animate-float-reverse hidden sm:block"></i>
-        <i class="ph-duotone ph-pencil-ruler edu-icon text-6xl text-blue-600 dark:text-blue-400 bottom-[10%] right-[11%] animate-float-slow hidden sm:block"></i>
-        <i class="ph-duotone ph-trophy edu-icon text-5xl text-amber-500 top-[50%] left-[4%] animate-float-reverse hidden lg:block"></i>
-        <i class="ph-duotone ph-calculator edu-icon text-5xl text-teal-600 top-[52%] right-[5%] animate-float-delayed hidden lg:block"></i>
-
-        <!-- KARTU LOGIN (SKALA 90%) -->
-        <div class="login-scale-90 relative z-10 w-full max-w-[430px] bg-white/92 dark:bg-slate-900/92 backdrop-blur-xl rounded-[2rem] shadow-2xl shadow-indigo-950/10 dark:shadow-black/50 border border-white/70 dark:border-slate-700/70 p-6 sm:p-7">
-            <!-- Header Logo -->
-            <div class="text-center mb-5">
-                <div class="relative inline-block">
-                    <div class="absolute inset-0 bg-indigo-500/20 blur-xl rounded-full"></div>
-                    <img src="CBT%20Garuda.png" alt="Logo CBT" class="relative w-16 h-16 object-contain rounded-2xl bg-white p-1.5 mx-auto mb-2.5 border border-slate-200/80 shadow-md animate-float-slow">
-                </div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold uppercase tracking-wider mb-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Portal Ujian Digital
-                </div>
-                <h1 id="login-judul-ujian" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">CBT Nusantara Pro</h1>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Masukkan identitas dan Token Sesi untuk memulai ujian</p>
-            </div>
-
-            <!-- Banner Pengumuman di Login -->
-            <div id="login-pengumuman-box" class="hidden mb-4 p-3 rounded-2xl bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2">
-                <i class="ph-fill ph-megaphone text-base shrink-0 mt-0.5 text-amber-500"></i>
-                <span id="login-pengumuman-text"></span>
-            </div>
-
-            <!-- Form Login Siswa -->
-            <form onsubmit="handleStudentLogin(event)" class="space-y-3">
-                <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Nama Lengkap</label>
-                    <div class="relative">
-                        <i class="ph-bold ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                        <input type="text" id="stu-nama" required autocomplete="name" placeholder="Nama sesuai absensi"
-                            class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="relative shrink-0">
+                        <div class="absolute inset-0 bg-sky-400/35 blur-md rounded-2xl animate-pulse"></div>
+                        <img src="CBT%20Garuda.png" alt="Logo Lembaga" class="relative w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-2xl bg-white p-1.5 shadow-lg border border-white/60">
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-sky-200 inline-flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ANBK • TKA • CBT
+                            </span>
+                        </div>
+                        <h1 class="font-display font-extrabold text-sm sm:text-lg tracking-wide leading-tight truncate mt-0.5">PUSAT ASESMEN PENDIDIKAN</h1>
+                        <p class="text-[10px] sm:text-xs text-sky-100/90 font-medium tracking-wide truncate">CBT Nusantara Pro — Sistem Evaluasi Digital Terpadu</p>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">NISN</label>
-                        <div class="relative">
-                            <i class="ph-bold ph-identification-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                            <input type="text" id="stu-nisn" required inputmode="numeric" placeholder="Nomor NISN"
-                                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm font-mono outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+
+                <div class="hidden sm:flex items-center gap-3 shrink-0">
+                    <div class="text-right leading-tight">
+                        <div class="text-[10px] uppercase tracking-wider text-sky-200 font-semibold">Status Server</div>
+                        <div class="text-xs font-bold text-emerald-300 flex items-center justify-end gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> AKTIF &amp; TERENKRIPSI
                         </div>
                     </div>
+                    <div class="w-px h-8 bg-white/20"></div>
+                    <div class="text-right leading-tight">
+                        <div id="header-login-date" class="text-[10px] text-sky-200 font-medium">Selasa</div>
+                        <div id="header-login-clock" class="text-sm font-mono font-bold tracking-wider">00:00:00</div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-wave-bottom"></div>
+        </header>
+
+        <!-- AREA KARTU LOGIN -->
+        <div class="flex-1 flex items-center justify-center p-2 sm:p-4 relative">
+            <!-- Ambient Glowing Orbs -->
+            <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 bg-indigo-400/20 dark:bg-indigo-600/20 rounded-full blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-400/20 dark:bg-emerald-600/15 rounded-full blur-3xl"></div>
+
+            <!-- Visual Ikon Edukasi Melayang -->
+            <i class="ph-duotone ph-graduation-cap edu-icon text-7xl text-indigo-600 dark:text-indigo-400 top-[8%] left-[7%] animate-float-slow hidden sm:block"></i>
+            <i class="ph-duotone ph-book-open-text edu-icon text-6xl text-emerald-600 dark:text-emerald-400 bottom-[10%] left-[10%] animate-float-delayed hidden sm:block"></i>
+            <i class="ph-duotone ph-atom edu-icon text-7xl text-violet-600 dark:text-violet-400 top-[10%] right-[8%] animate-float-reverse hidden sm:block"></i>
+            <i class="ph-duotone ph-pencil-ruler edu-icon text-6xl text-blue-600 dark:text-blue-400 bottom-[10%] right-[11%] animate-float-slow hidden sm:block"></i>
+
+            <!-- KARTU LOGIN -->
+            <div class="login-scale-90 relative z-10 w-full max-w-[430px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-[2rem] shadow-2xl shadow-indigo-950/10 dark:shadow-black/50 border border-white/70 dark:border-slate-700/70 p-6 sm:p-7 mt-2">
+                <div class="text-center mb-5">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold uppercase tracking-wider mb-2">
+                        <i class="ph-fill ph-identification-badge text-xs"></i> Login Peserta Ujian
+                    </div>
+                    <h2 id="login-judul-ujian" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">CBT Nusantara Pro</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masukkan identitas dan Token Sesi aktif untuk memulai ujian</p>
+                </div>
+
+                <!-- Banner Pengumuman -->
+                <div id="login-pengumuman-box" class="hidden mb-4 p-3 rounded-2xl bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2">
+                    <i class="ph-fill ph-megaphone text-base shrink-0 mt-0.5 text-amber-500"></i>
+                    <span id="login-pengumuman-text"></span>
+                </div>
+
+                <!-- Form Login Siswa -->
+                <form onsubmit="handleStudentLogin(event)" class="space-y-3">
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Kelas</label>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Nama Lengkap</label>
                         <div class="relative">
-                            <i class="ph-bold ph-chalkboard absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                            <input type="text" id="stu-kelas" required placeholder="Mis: 7A / 10A"
-                                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm uppercase outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                            <i class="ph-bold ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="stu-nama" required autocomplete="name" placeholder="Nama sesuai absensi"
+                                class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                         </div>
                     </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Jenjang</label>
-                        <select id="stu-jenjang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500 transition">
-                            <option value="SD">SD</option>
-                            <option value="SMP" selected>SMP</option>
-                            <option value="SMA">SMA</option>
-                        </select>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">NISN</label>
+                            <div class="relative">
+                                <i class="ph-bold ph-identification-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text" id="stu-nisn" required inputmode="numeric" placeholder="Nomor NISN"
+                                    class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm font-mono outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Kelas</label>
+                            <div class="relative">
+                                <i class="ph-bold ph-chalkboard absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text" id="stu-kelas" required placeholder="Mis: 7A / 10A"
+                                    class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm uppercase outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Token Ujian</label>
-                        <input type="text" id="stu-token" required placeholder="TOKEN"
-                            class="w-full px-3.5 py-2.5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-900/25 text-sm font-mono font-bold uppercase tracking-widest text-center text-indigo-700 dark:text-indigo-300 outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Jenjang</label>
+                            <select id="stu-jenjang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                <option value="SD">SD</option>
+                                <option value="SMP" selected>SMP</option>
+                                <option value="SMA">SMA</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Token Ujian</label>
+                            <input type="text" id="stu-token" required placeholder="TOKEN"
+                                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-900/25 text-sm font-mono font-bold uppercase tracking-widest text-center text-indigo-700 dark:text-indigo-300 outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        </div>
                     </div>
+
+                    <button type="submit" id="btn-mulai-ujian" class="btn-shimmer w-full mt-2 py-3.5 rounded-2xl bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-600 hover:from-blue-800 hover:to-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-play-circle text-lg"></i> Mulai Ujian Sekarang
+                    </button>
+                </form>
+
+                <div id="login-error" class="hidden mt-3.5 p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-xs text-rose-600 dark:text-rose-400 font-semibold text-center animate-fade-in-up"></div>
+
+                <!-- Footer Mini (TANPA link Panel Admin/Guru) -->
+                <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="inline-flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                        <i class="ph-fill ph-shield-check text-xs"></i> Anti-Curang &amp; Token 3 Menit Aktif
+                    </span>
+                    <button type="button" onclick="toggleDarkMode()" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1 transition">
+                        <i id="theme-icon-login" class="ph-fill ph-moon"></i> Tema
+                    </button>
                 </div>
-
-                <button type="submit" id="btn-mulai-ujian" class="btn-shimmer w-full mt-2 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition active:scale-[0.98] flex items-center justify-center gap-2">
-                    <i class="ph-bold ph-play-circle text-lg"></i> Mulai Ujian Sekarang
-                </button>
-            </form>
-
-            <div id="login-error" class="hidden mt-3.5 p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-xs text-rose-600 dark:text-rose-400 font-semibold text-center animate-fade-in-up"></div>
-
-            <!-- Footer Mini + Info Keamanan -->
-            <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                <a href="admin.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold flex items-center gap-1 transition">
-                    <i class="ph-bold ph-shield-check"></i> Panel Admin/Guru
-                </a>
-                <span class="hidden sm:inline-flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                    <i class="ph-fill ph-lock-simple"></i> Anti-Curang Aktif
-                </span>
-                <button type="button" onclick="toggleDarkMode()" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1 transition">
-                    <i id="theme-icon-login" class="ph-fill ph-moon"></i> Tema
-                </button>
             </div>
         </div>
     </div>
 
-    <!-- 2. HALAMAN UJIAN UTAMA -->
+    <!-- 2. HALAMAN UJIAN UTAMA + HEADER LEMBAGA ALA ANBK TKA PUSMENDIK -->
     <div id="exam-screen" class="hidden min-h-screen flex flex-col">
-        <!-- HEADER UJIAN -->
-        <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <img src="CBT%20Garuda.png" alt="Logo" class="w-9 h-9 rounded-xl bg-white p-1 border border-slate-200 shrink-0 hidden sm:block">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h2 id="exam-mapel-badge" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold uppercase">UMUM</h2>
-                        <p id="exam-student-info" class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">Peserta</p>
+        <!-- HEADER LEMBAGA RESMI DI ATAS HALAMAN SOAL -->
+        <div class="pusmendik-header w-full text-white shadow-lg z-40 shrink-0">
+            <i class="ph-duotone ph-atom header-edu-orb text-4xl top-0.5 left-[34%] animate-float-slow hidden md:block"></i>
+            <i class="ph-duotone ph-sparkle header-edu-orb text-3xl bottom-0.5 right-[28%] animate-float-delayed hidden md:block"></i>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img src="CBT%20Garuda.png" alt="Logo" class="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-xl bg-white p-1 shadow border border-white/60 shrink-0">
+                    <div class="min-w-0 leading-tight">
+                        <div class="font-display font-extrabold text-xs sm:text-sm tracking-wide truncate">PUSAT ASESMEN PENDIDIKAN • CBT NUSANTARA PRO</div>
+                        <div id="exam-judul-sub" class="text-[10px] sm:text-[11px] text-sky-100/90 font-medium truncate">Asesmen Berbasis Komputer</div>
                     </div>
-                    <p id="exam-judul-sub" class="text-[11px] text-slate-400 truncate">CBT Nusantara Pro</p>
                 </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[10px] font-bold tracking-wider">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> SESI BERLANGSUNG
+                    </span>
+                </div>
+            </div>
+            <div class="header-wave-bottom"></div>
+        </div>
+
+        <!-- SUB-HEADER INFO PESERTA & TIMER -->
+        <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <h2 id="exam-mapel-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-[10px] font-bold uppercase shrink-0">UMUM</h2>
+                <p id="exam-student-info" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 truncate">Peserta</p>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -249,7 +344,7 @@
             </div>
         </header>
 
-        <!-- BANNER PENGUMUMAN BROADCAST REAL-TIME -->
+        <!-- BANNER PENGUMUMAN -->
         <div id="exam-pengumuman-bar" class="hidden bg-amber-500 text-white px-4 py-2 text-xs font-semibold flex items-center justify-center gap-2 shadow-sm">
             <i class="ph-fill ph-megaphone text-base shrink-0"></i>
             <span id="exam-pengumuman-text" class="text-center"></span>
@@ -257,7 +352,6 @@
 
         <!-- KONTEN SOAL + NAVIGASI -->
         <div class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
-            <!-- KIRI: KARTU SOAL -->
             <div class="lg:col-span-3 space-y-4">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 min-h-[380px] flex flex-col justify-between">
                     <div class="space-y-5">
@@ -280,7 +374,6 @@
                         <div id="soal-input-area" class="pt-2 space-y-2.5"></div>
                     </div>
 
-                    <!-- TOMBOL NAVIGASI BAWAH -->
                     <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
                         <button onclick="prevSoal()" id="btn-prev" class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-sm font-semibold flex items-center gap-1.5 disabled:opacity-40 transition">
                             <i class="ph-bold ph-arrow-left"></i> Sebelumnya
@@ -295,7 +388,6 @@
                 </div>
             </div>
 
-            <!-- KANAN: NAVIGASI NOMOR (DESKTOP) -->
             <aside class="hidden lg:block bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sticky top-20 space-y-4">
                 <div class="flex items-center justify-between">
                     <h3 class="font-display font-bold text-sm">Navigasi Soal</h3>
@@ -380,6 +472,35 @@
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpZWV5aGR0ZnRsYW95Zm5yYnN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MDY5NzcsImV4cCI6MjExNDA4Mjk3N30.GAiCdy6rnwVprT-fgOKYDJlmA3b7TKAZkxhv3UJ-1y4';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+        // ================= GENERATOR TOKEN OTOMATIS 3 MENIT (SINKRON DENGAN ADMIN) =================
+        function getAutoTokenForBucket(bucket) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let h = (bucket * 2654435761) >>> 0;
+            let token = '';
+            for (let i = 0; i < 6; i++) {
+                h = (Math.imul(h ^ (h >>> 15), 2246822507) + i * 3266489917) >>> 0;
+                token += chars[h % chars.length];
+            }
+            return token;
+        }
+        function isValidAutoToken(inputToken) {
+            const nowBucket = Math.floor(Date.now() / 180000);
+            const t = String(inputToken || '').trim().toUpperCase();
+            // Izinkan token slot sekarang & slot sebelumnya (toleransi 1 slot saat pergantian menit)
+            return t === getAutoTokenForBucket(nowBucket) || t === getAutoTokenForBucket(nowBucket - 1);
+        }
+
+        // Jam real-time di header login
+        function updateHeaderClock() {
+            const now = new Date();
+            const dEl = document.getElementById('header-login-date');
+            const cEl = document.getElementById('header-login-clock');
+            if (dEl) dEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+            if (cEl) cEl.textContent = now.toLocaleTimeString('id-ID', { hour12: false });
+        }
+        updateHeaderClock();
+        setInterval(updateHeaderClock, 1000);
+
         let globalConfig = {
             judul_ujian: 'CBT Nusantara Pro', durasi_menit: 60, token_aktif: '',
             maks_pelanggaran: 3, pengumuman: '', acak_soal: false, acak_opsi: false, tampil_skor: true, batasi_nisn: false
@@ -390,7 +511,6 @@
         let timerSeconds = 3600, timerInterval = null, monitorInterval = null;
         let pelanggaran = 0, isLocked = false, examStarted = false, lastWarningShown = '';
 
-        // Dark mode (Otomatis ikut preferensi jika belum diset)
         if (localStorage.getItem('cbt_stu_theme') === 'dark') document.documentElement.classList.add('dark');
         function syncThemeIcons() {
             const isDark = document.documentElement.classList.contains('dark');
@@ -456,7 +576,6 @@
         }
         fetchGlobalConfig();
 
-        // ================= LOGIN SISWA =================
         async function handleStudentLogin(e) {
             e.preventDefault();
             const errEl = document.getElementById('login-error');
@@ -479,6 +598,9 @@
                     if (jData) matchedJadwal = jData;
                 } catch (e) {}
 
+                const autoOk = isValidAutoToken(token);
+                const manualOk = globalConfig.token_aktif && token === String(globalConfig.token_aktif).toUpperCase();
+
                 if (matchedJadwal) {
                     activeSession = {
                         mapel: String(matchedJadwal.mapel || 'UMUM').toUpperCase(),
@@ -486,12 +608,10 @@
                         durasi: Number(matchedJadwal.durasi_menit) || Number(globalConfig.durasi_menit) || 60,
                         token: token
                     };
-                } else if (globalConfig.token_aktif && token === String(globalConfig.token_aktif).toUpperCase()) {
-                    activeSession = { mapel: 'UMUM', judul: globalConfig.judul_ujian, durasi: Number(globalConfig.durasi_menit) || 60, token: token };
-                } else if (!globalConfig.token_aktif) {
+                } else if (autoOk || manualOk || !globalConfig.token_aktif) {
                     activeSession = { mapel: 'UMUM', judul: globalConfig.judul_ujian, durasi: Number(globalConfig.durasi_menit) || 60, token: token };
                 } else {
-                    errEl.textContent = 'Token Ujian tidak valid atau sesi sudah ditutup!';
+                    errEl.textContent = 'Token Ujian tidak valid atau sudah kadaluarsa (berubah setiap 3 menit)!';
                     errEl.classList.remove('hidden'); btn.disabled = false; return;
                 }
 
@@ -525,7 +645,7 @@
                 });
 
                 if (!filtered.length) {
-                    errEl.textContent = `Belum ada soal aktif untuk Jenjang ${jenjang} / Mapel ${activeSession.mapel} / Token ${token}.`;
+                    errEl.textContent = `Belum ada soal aktif untuk Jenjang ${jenjang} / Mapel ${activeSession.mapel}.`;
                     errEl.classList.remove('hidden'); btn.disabled = false; return;
                 }
 
@@ -566,7 +686,6 @@
             } finally { btn.disabled = false; }
         }
 
-        // ================= RENDER SOAL & NAVIGASI =================
         function renderSoal() {
             const s = soalList[currentIndex]; if (!s) return;
             document.getElementById('soal-nomor-badge').textContent = `Soal No. ${currentIndex + 1} / ${soalList.length}`;
@@ -668,7 +787,6 @@
         function openNavModal() { document.getElementById('modal-nav-mobile').classList.remove('hidden'); document.getElementById('modal-nav-mobile').classList.add('flex'); }
         function closeNavModal() { document.getElementById('modal-nav-mobile').classList.add('hidden'); document.getElementById('modal-nav-mobile').classList.remove('flex'); }
 
-        // ================= TIMER =================
         function startTimer() {
             const disp = document.getElementById('timer-display'), box = document.getElementById('timer-box');
             timerInterval = setInterval(() => {
@@ -681,7 +799,6 @@
             }, 1000);
         }
 
-        // ================= ANTI-CURANG & MONITORING =================
         document.addEventListener('visibilitychange', () => {
             if (document.hidden && examStarted && !isLocked) registerViolation('Terdeteksi keluar tab / berpindah aplikasi!');
         });
@@ -747,7 +864,6 @@
             } catch (e) {}
         }
 
-        // ================= KUMPULKAN UJIAN =================
         function confirmSubmitExam() {
             const done = countAnswered(), total = soalList.length;
             const msg = done < total ? `Masih ada ${total - done} soal yang belum dijawab. Yakin ingin mengumpulkan?` : `Semua soal (${total}) sudah dijawab. Kumpulkan ujian sekarang?`;
