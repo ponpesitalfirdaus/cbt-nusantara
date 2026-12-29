@@ -566,7 +566,7 @@
             if (supabaseClient) {
                 try {
                     const { data, error } = await supabaseClient
-                        .from('soal')
+                        .from('bank_soal')
                         .select('*')
                         .order('id', { ascending: true });
 
