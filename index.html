@@ -397,12 +397,9 @@
     <!-- ================= JAVASCRIPT LOGIC & SUPABASE ================= -->
     <script>
         // =====================================================================
-        // KONFIGURASI SUPABASE (GANTI DENGAN PROJECT URL & ANON KEY ANDA)
+        // KONFIGURASI SUPABASE
         // =====================================================================
-        // 1. Buka dashboard Supabase -> Project Settings -> API (atau API Keys).
-        // 2. Salin "Project URL" dan "anon / public key" (atau "publishable key").
-        // 3. Tempelkan di bawah ini, menggantikan teks di dalam tanda kutip.
-        const SUPABASE_URL = 'https://aieeyhdtftlaoyfnrbst.supabase.co/';
+        const SUPABASE_URL = 'https://aieeyhdtftlaoyfnrbst.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpZWV5aGR0ZnRsYW95Zm5yYnN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MDY5NzcsImV4cCI6MjExNDA4Mjk3N30.GAiCdy6rnwVprT-fgOKYDJlmA3b7TKAZkxhv3UJ-1y4';
         // =====================================================================
 
@@ -410,10 +407,9 @@
         const isSupabaseConfigured =
             SUPABASE_URL &&
             SUPABASE_ANON_KEY &&
-            SUPABASE_URL !== 'https://aieeyhdtftlaoyfnrbst.supabase.co/' &&
-            SUPABASE_ANON_KEY !== 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpZWV5aGR0ZnRsYW95Zm5yYnN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MDY5NzcsImV4cCI6MjExNDA4Mjk3N30.GAiCdy6rnwVprT-fgOKYDJlmA3b7TKAZkxhv3UJ-1y4' &&
+            !SUPABASE_URL.includes('ISI_DENGAN') &&
+            !SUPABASE_ANON_KEY.includes('ISI_DENGAN') &&
             SUPABASE_URL.startsWith('http');
-
         // Inisialisasi Supabase Client jika sudah dikonfigurasi
         let supabaseClient = null;
         if (isSupabaseConfigured && window.supabase) {
